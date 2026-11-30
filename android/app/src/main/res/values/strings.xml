@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">火影社赛事启动器</string>
+    <string name="title_activity_main">火影社赛事启动器</string>
+    <string name="package_name">cn.huoyingshe.tournament</string>
+    <string name="custom_url_scheme">cn.huoyingshe.tournament</string>
+</resources>

@@ -1,0 +1,115 @@
+/*
+ * Design tokens. Colours arrive as custom properties from stores/appearance.ts (compose-miuix's stock palette,
+ * or a Monet scheme). Geometry and type follow compose-miuix by default; [data-ui="material"] swaps in
+ * Material 3's, as the FlClash interface-style PR does for its shared widgets.
+ */
+:root {
+  --font: "MiSans VF", "MiSans", "HarmonyOS Sans SC", "PingFang SC", "Noto Sans SC", "Source Han Sans SC", "Microsoft YaHei UI", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  /* compose-miuix TextStyles */
+  --t-title1: 32px; --t-title2: 24px; --t-title3: 20px; --t-title4: 18px;
+  --t-main: 17px; --t-body1: 16px; --t-body2: 14px; --t-footnote1: 13px; --t-footnote2: 11px;
+  --w-medium: 500; --w-bold: 700;
+  /* shapes */
+  --r-card: 16px; --r-button: 16px; --r-field: 16px; --r-dialog: 32px; --r-sheet: 28px; --r-popup: 16px; --r-tag: 6px;
+  --card-gap: 12px; --page-margin: 12px;
+  --row-min: 56px; --row-pad: 16px;
+  --button-min-h: 40px; --button-pad: 13px 16px;
+  --appbar-h: 52px;
+  --safe-top: env(safe-area-inset-top, 0px); --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px); --safe-right: env(safe-area-inset-right, 0px);
+  --dock-space: 0px; --rail-space: 0px;
+  /* Desktop layout: sidebar width (a rail below 1100) and the width of a drawer page. */
+  --side-w: 248px; --drawer-w: min(640px, calc(100vw - 96px));
+  --ease-out: cubic-bezier(.2, .9, .25, 1);
+  --divider-w: .75px;
+  /* fallbacks until the appearance store writes the palette */
+  --surface: #F7F7F7; --card: #FFFFFF; --on-surface: #000000; --summary: #00000099; --primary: #3482FF;
+}
+
+@media (max-width: 1099px) { :root { --side-w: 84px; } }
+
+[data-ui="material"] {
+  --t-title1: 28px;
+  --r-card: 12px; --r-button: 20px; --r-field: 4px; --r-dialog: 28px; --r-sheet: 28px; --r-popup: 4px; --r-tag: 8px;
+  --card-gap: 12px; --page-margin: 16px;
+  --button-min-h: 40px; --button-pad: 10px 24px;
+  --appbar-h: 64px;
+  --divider-w: 1px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  font-family: var(--font); font-size: var(--t-main); line-height: 1.4; color: var(--on-surface); background: var(--surface);
+  font-synthesis: none; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; min-width: 320px;
+  -webkit-tap-highlight-color: transparent; overscroll-behavior: none;
+}
+#app { height: 100%; zoom: var(--ui-scale, 1); }
+h1, h2, h3, h4, p { margin: 0; font-weight: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: inherit; }
+button:disabled { cursor: default; }
+a { color: var(--primary-text); text-decoration: none; }
+img { display: block; max-width: 100%; }
+ul, ol { margin: 0; padding: 0; }
+::selection { background: color-mix(in srgb, var(--primary) 28%, transparent); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+/* Shown only on the desktop layout, e.g. a heading a side column needs once it stands apart. */
+[data-layout="phone"] .desk-only { display: none !important; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.mono { font-family: var(--mono); }
+.tabular { font-variant-numeric: tabular-nums; }
+.break { overflow-wrap: anywhere; }
+
+/* Miuix's press feedback: an onBackground overlay at 10% (6% hover, 8% focus), no ripple. */
+.pressable { position: relative; isolation: isolate; }
+.pressable::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--on-surface); opacity: 0; pointer-events: none;
+  transition: opacity .3s var(--ease-out); z-index: 1;
+}
+@media (hover: hover) { .pressable:not(:disabled):not([aria-disabled="true"]):hover::after { opacity: .06; } }
+.pressable:not(:disabled):not([aria-disabled="true"]):focus-visible::after { opacity: .08; }
+.pressable:not(:disabled):not([aria-disabled="true"]):active::after { opacity: .1; transition-duration: .08s; }
+
+/*
+ * compose-miuix Checkbox: a 26dp circle, primary with an onPrimary tick when checked, secondary when not; the tick
+ * draws on over 200ms and the box sinks to 0.85 while pressed. Material keeps M3's 18dp rounded square.
+ */
+.check {
+  appearance: none; -webkit-appearance: none; margin: 0; flex-shrink: 0; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--track-off); position: relative; cursor: inherit; transition: background-color .3s cubic-bezier(.4, 0, .2, 1), transform .2s var(--ease-out);
+}
+.check::after {
+  content: ""; position: absolute; inset: 0; background: var(--on-primary);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 23'%3E%3Cpath d='M5 9.4l5.3 5.5 7.6-9.8' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 23 23'%3E%3Cpath d='M5 9.4l5.3 5.5 7.6-9.8' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat;
+  clip-path: inset(0 100% 0 0); transition: clip-path .2s cubic-bezier(.4, 0, .2, 1);
+}
+.check:checked { background: var(--primary); }
+.check:checked::after { clip-path: inset(0 0 0 0); }
+.check:active:not(:disabled) { transform: scale(.85); }
+.check:disabled { background: var(--track-disabled); }
+.check:checked:disabled { background: var(--primary-disabled); }
+.check:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+[data-ui="material"] .check { width: 18px; height: 18px; border-radius: 2px; background: transparent; box-shadow: inset 0 0 0 2px var(--summary); margin: 4px; }
+[data-ui="material"] .check:checked { background: var(--primary); box-shadow: none; }
+
+/* Miuix groups rows into cards without dividers; Material keeps a hairline between them. */
+[data-ui="material"] .row + .row::before { content: ""; position: absolute; top: 0; left: 16px; right: 0; border-top: var(--divider-w) solid var(--divider); pointer-events: none; }
+
+/* Miuix corners are G2-continuous squircles; Chromium 139+ can draw them natively. */
+@supports (corner-shape: superellipse(1.6)) {
+  [data-ui="miuix"] .squircle { corner-shape: superellipse(1.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
+/* Scrollbars stay out of the way on desktop. */
+* { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--on-surface) 22%, transparent) transparent; }

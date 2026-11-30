@@ -1,0 +1,21 @@
+# 统一换行：仓库内保存 LF，检出按平台处理
+* text=auto
+
+# 二进制文件：不做文本转换，避免 diff 噪声
+*.apk binary
+*.png binary
+*.jar binary
+*.zip binary
+*.sqlite binary
+
+# Windows 脚本保持 CRLF，方便直接双击/命令行运行
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell 脚本保持 LF
+*.sh text eol=lf
+
+# 生成物不参与语言统计
+dist/** linguist-generated
+package-lock.json linguist-generated

@@ -1,0 +1,467 @@
+{
+  "version": "2026-11-08",
+  "scrolls": [
+    {
+      "id": "scroll-5c7738273144",
+      "name": "土遁·岩落"
+    },
+    {
+      "id": "scroll-a083b0996214",
+      "name": "水遁·水冲波"
+    },
+    {
+      "id": "scroll-9acdd2029081",
+      "name": "通灵·护手里剑"
+    },
+    {
+      "id": "scroll-125dbc69fdf5",
+      "name": "火遁·鬼灯笼"
+    },
+    {
+      "id": "scroll-cd26e244132d",
+      "name": "雷遁·雷电击"
+    },
+    {
+      "id": "scroll-535645ed7d3e",
+      "name": "通灵·返手里剑"
+    },
+    {
+      "id": "scroll-dfcc3cb10605",
+      "name": "风遁·斩空波"
+    },
+    {
+      "id": "scroll-4953f513617b",
+      "name": "土遁·地动"
+    },
+    {
+      "id": "scroll-2954c3618559",
+      "name": "土遁·土柱爆"
+    },
+    {
+      "id": "scroll-ce2593f01ed7",
+      "name": "雷遁·地走"
+    },
+    {
+      "id": "scroll-07f8f4e084b6",
+      "name": "水遁·水龙卷"
+    },
+    {
+      "id": "scroll-cc74c52d1dae",
+      "name": "土遁·土流枪"
+    },
+    {
+      "id": "scroll-0c39f839dcd4",
+      "name": "风遁·真空波"
+    },
+    {
+      "id": "scroll-a9ab20def044",
+      "name": "水遁·水贻拿原"
+    },
+    {
+      "id": "scroll-09b06e587e01",
+      "name": "火遁·豪炎矢"
+    },
+    {
+      "id": "scroll-c8196d9b94af",
+      "name": "通灵·雷光剑化"
+    },
+    {
+      "id": "scroll-a5acbddb495c",
+      "name": "掌仙术·活"
+    },
+    {
+      "id": "scroll-e956921aca93",
+      "name": "火遁·裂炎弹"
+    },
+    {
+      "id": "scroll-19d17199ceca",
+      "name": "幻术·此处非之术"
+    },
+    {
+      "id": "scroll-c5fe589bda81",
+      "name": "冰遁·冻雪"
+    },
+    {
+      "id": "scroll-adb7ff82829d",
+      "name": "幻术·黑暗行之术"
+    },
+    {
+      "id": "scroll-9df65cbda1c1",
+      "name": "风遁·风杀阵"
+    },
+    {
+      "id": "scroll-9930f82cc89a",
+      "name": "解术·散"
+    },
+    {
+      "id": "scroll-75204cbd1368",
+      "name": "封印术·除魔"
+    },
+    {
+      "id": "scroll-49d70497d05b",
+      "name": "禁术·阴愈伤灭"
+    },
+    {
+      "id": "scroll-72d62159111f",
+      "name": "冰遁·燕吹雪"
+    },
+    {
+      "id": "scroll-f7564264543e",
+      "name": "木遁·一字连柱"
+    },
+    {
+      "id": "scroll-11c104b72050",
+      "name": "水遁·水盾"
+    },
+    {
+      "id": "scroll-50f25d5da3b6",
+      "name": "木遁·扦插之术"
+    },
+    {
+      "id": "scroll-e2304a45bf0e",
+      "name": "封印术·四肢重封印"
+    },
+    {
+      "id": "scroll-1a30ca24f53c",
+      "name": "忍体术·御"
+    },
+    {
+      "id": "scroll-c707e209cb99",
+      "name": "忍体术·怒"
+    },
+    {
+      "id": "scroll-3138ed952518",
+      "name": "解术·复"
+    },
+    {
+      "id": "scroll-12f20b985951",
+      "name": "秘卷·查克拉"
+    },
+    {
+      "id": "scroll-e45495238069",
+      "name": "岚遁·雷云"
+    },
+    {
+      "id": "scroll-07e3d2acde10",
+      "name": "风遁·气旋"
+    },
+    {
+      "id": "scroll-b8e4dda84bfa",
+      "name": "忍体术·反"
+    },
+    {
+      "id": "scroll-2fa4a6dcb5ce",
+      "name": "冰遁·爆雪"
+    },
+    {
+      "id": "scroll-8ce0884cba65",
+      "name": "水遁·雾隐之术"
+    },
+    {
+      "id": "scroll-5e6f7065156b",
+      "name": "时空间忍术"
+    },
+    {
+      "id": "scroll-3d07cb55529a",
+      "name": "水遁·水连弹"
+    },
+    {
+      "id": "scroll-6a1cc2bf2f11",
+      "name": "冰遁·冰牢"
+    },
+    {
+      "id": "scroll-fdcfa2b148ae",
+      "name": "通灵·操手里剑"
+    },
+    {
+      "id": "scroll-20518a778f26",
+      "name": "影分身之术"
+    },
+    {
+      "id": "scroll-dbf0bad457c5",
+      "name": "忍法·蛙变之术"
+    },
+    {
+      "id": "scroll-5d5278aff956",
+      "name": "忍体术·毅力"
+    },
+    {
+      "id": "scroll-417598b990dd",
+      "name": "掌仙术·振奋"
+    },
+    {
+      "id": "scroll-e323a21262bf",
+      "name": "幻术·一叶障"
+    },
+    {
+      "id": "scroll-5477e149d9b6",
+      "name": "雷遁·雷电门"
+    },
+    {
+      "id": "scroll-0f272cd2cba1",
+      "name": "水遁·水气球"
+    },
+    {
+      "id": "scroll-beb95e695e44",
+      "name": "火遁·火炎阵"
+    },
+    {
+      "id": "scroll-56faf306bd0f",
+      "name": "雷遁·磁暴术"
+    },
+    {
+      "id": "scroll-d3aefe3b4186",
+      "name": "细患抽离之术"
+    },
+    {
+      "id": "scroll-1699883e28ed",
+      "name": "雷遁·四柱束缚"
+    },
+    {
+      "id": "scroll-1ffe913bcfd7",
+      "name": "幻术·时间回溯"
+    },
+    {
+      "id": "scroll-eef70b346a8a",
+      "name": "通灵·操袭刃"
+    },
+    {
+      "id": "scroll-0f4baa0a9e73",
+      "name": "手里剑影分身之术"
+    }
+  ],
+  "summons": [
+    {
+      "id": "summon-b8f964c0b01c",
+      "name": "忍犬"
+    },
+    {
+      "id": "summon-16925e484a81",
+      "name": "蓝蛇"
+    },
+    {
+      "id": "summon-2513ef746b94",
+      "name": "蛤蟆吉"
+    },
+    {
+      "id": "summon-7330392ca2ed",
+      "name": "忍龟"
+    },
+    {
+      "id": "summon-f2d5d7938999",
+      "name": "镰鼬"
+    },
+    {
+      "id": "summon-855a20a5872b",
+      "name": "猿魔"
+    },
+    {
+      "id": "summon-9a62cdbe23a2",
+      "name": "山椒鱼"
+    },
+    {
+      "id": "summon-46daec6c21de",
+      "name": "蜃"
+    },
+    {
+      "id": "summon-d6e2a689f7aa",
+      "name": "蛤蟆仙人"
+    },
+    {
+      "id": "summon-c2fe62817bbb",
+      "name": "鲛鲨"
+    },
+    {
+      "id": "summon-9a2651469787",
+      "name": "蛤蟆健"
+    },
+    {
+      "id": "summon-14d073cf0c56",
+      "name": "乌鸦"
+    },
+    {
+      "id": "summon-83bb9c795dc0",
+      "name": "蛤蟆龙"
+    },
+    {
+      "id": "summon-134cffa2ea25",
+      "name": "蛤蟆广"
+    },
+    {
+      "id": "summon-3c7d7028f460",
+      "name": "梦貘"
+    },
+    {
+      "id": "summon-05f589f1aa52",
+      "name": "鹰"
+    },
+    {
+      "id": "summon-0053a539b3db",
+      "name": "蜘蛛"
+    },
+    {
+      "id": "summon-cc350bf8c6a5",
+      "name": "蛤蟆吾郎"
+    },
+    {
+      "id": "summon-3104e25b8323",
+      "name": "蛞蝓"
+    },
+    {
+      "id": "summon-3efc0d87f78e",
+      "name": "螃蟹"
+    },
+    {
+      "id": "summon-274644d57d08",
+      "name": "变色龙"
+    },
+    {
+      "id": "summon-983c9a436768",
+      "name": "熊猫"
+    },
+    {
+      "id": "summon-9439961f2036",
+      "name": "一尾守鹤"
+    },
+    {
+      "id": "summon-6dd9eefd43d9",
+      "name": "蛤蟆文太"
+    },
+    {
+      "id": "summon-e840354b2208",
+      "name": "万蛇"
+    },
+    {
+      "id": "summon-47dd6d6287a7",
+      "name": "二尾又旅"
+    },
+    {
+      "id": "summon-5b09713ac5ae",
+      "name": "公牛"
+    },
+    {
+      "id": "summon-2ae4db1189ef",
+      "name": "怒鬼"
+    },
+    {
+      "id": "summon-69b1bb6f4883",
+      "name": "三尾矶抚"
+    },
+    {
+      "id": "summon-635e5851bab3",
+      "name": "鵺"
+    },
+    {
+      "id": "summon-6edb29e9c586",
+      "name": "砂之守鹤"
+    },
+    {
+      "id": "summon-034ed3dd1e57",
+      "name": "四尾孙悟空"
+    },
+    {
+      "id": "summon-30fac5a347c9",
+      "name": "祥瑞金乌新春限定"
+    },
+    {
+      "id": "summon-eaa6c8b1828e",
+      "name": "巨型三足鸟"
+    },
+    {
+      "id": "summon-da52487c5a8a",
+      "name": "元气忍犬元气夏日"
+    },
+    {
+      "id": "summon-884fb8b25390",
+      "name": "怒鬼无臂"
+    },
+    {
+      "id": "summon-f6760f7c02dd",
+      "name": "五尾穆王"
+    },
+    {
+      "id": "summon-0ba56604b181",
+      "name": "九尾九喇嘛"
+    },
+    {
+      "id": "summon-64502abbcb7d",
+      "name": "怒鬼爪"
+    },
+    {
+      "id": "summon-ca5d0c6bc8d5",
+      "name": "蛞蝓侠隐江湖"
+    },
+    {
+      "id": "summon-efbbeb0af8e1",
+      "name": "六尾犀犬"
+    },
+    {
+      "id": "summon-7a6228f1350a",
+      "name": "守鹤新春限定"
+    },
+    {
+      "id": "summon-ca6b47500e0d",
+      "name": "三头犬"
+    },
+    {
+      "id": "summon-3442a3d33283",
+      "name": "狱阎王"
+    },
+    {
+      "id": "summon-ed20906ea1b0",
+      "name": "乌鸦夏日限定"
+    },
+    {
+      "id": "summon-7f655766a56d",
+      "name": "辛牙"
+    },
+    {
+      "id": "summon-3489e809e7ff",
+      "name": "万蛇新春限定"
+    },
+    {
+      "id": "summon-a90bc1e15b65",
+      "name": "七尾重明"
+    },
+    {
+      "id": "summon-5628adfd4892",
+      "name": "零尾"
+    },
+    {
+      "id": "summon-4c390536edd1",
+      "name": "鹰侠隐江湖"
+    },
+    {
+      "id": "summon-e13c2bd0a4d8",
+      "name": "豚豚"
+    },
+    {
+      "id": "summon-de02ee06f896",
+      "name": "蜈蚣"
+    },
+    {
+      "id": "summon-deebf541cd3a",
+      "name": "威装须佐十周年限定"
+    },
+    {
+      "id": "summon-6968619b10d3",
+      "name": "九喇嘛十周年限定"
+    },
+    {
+      "id": "summon-05cb3e2f1c8e",
+      "name": "梦貘漂泊寻者"
+    },
+    {
+      "id": "summon-bc1694d828e8",
+      "name": "蛤蟆文太侠隐江湖"
+    },
+    {
+      "id": "summon-bef9e88eed48",
+      "name": "蛤蟆力"
+    },
+    {
+      "id": "summon-f5f691fd0483",
+      "name": "犀牛"
+    }
+  ]
+}

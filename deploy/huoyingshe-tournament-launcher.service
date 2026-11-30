@@ -1,0 +1,18 @@
+[Unit]
+Description=Huoyingshe Tournament Launcher
+After=network.target
+
+[Service]
+Type=simple
+DynamicUser=yes
+StateDirectory=huoyingshe-tournament-launcher
+StateDirectoryMode=0700
+WorkingDirectory=/opt/huoyingshe-tournament-launcher
+EnvironmentFile=/etc/huoyingshe-tournament-launcher/app.env
+ExecStart=/usr/bin/node server/index.mjs
+UMask=0077
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=multi-user.target

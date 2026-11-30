@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="game_control_description">仅在你主动启用本机控制后，为本赛事房主复制邀请码，并按裁判授权点击开始。只操作你配置的游戏包，不识别选手身份和空席；可随时在控制页停止。</string>
+</resources>
