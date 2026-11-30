@@ -48,7 +48,7 @@ async function submit() {
           help="字母、数字或下划线，至少 3 位" />
         <TextField v-if="mode === 'register'" v-model="form.displayName" label="显示名称" name="displayName" autocomplete="nickname" required maxlength="24"
           help="裁判核对身份时看到的名字" />
-        <TextField v-if="mode === 'register' && registrationCodeRequired" v-model="form.registrationCode" label="测试注册口令" name="registrationCode"
+        <TextField v-if="mode === 'register' && registrationCodeRequired" v-model="form.registrationCode" label="注册邀请码" name="registrationCode"
           autocomplete="off" required help="由举办方提供，仅注册时需要" />
         <TextField v-model="form.password" label="密码" name="password" type="password" :autocomplete="mode === 'register' ? 'new-password' : 'current-password'"
           required minlength="8" maxlength="128" help="至少 8 位" />

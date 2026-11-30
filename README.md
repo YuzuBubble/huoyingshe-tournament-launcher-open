@@ -182,7 +182,7 @@ npm run android:build
 
 脚本构建 Web、执行 `cap sync android` 并使用 Gradle Wrapper 构建调试包，输出到 `artifacts/huoyingshe-launcher-debug.apk`。Gradle 版本由项目 Wrapper 指定。可用 `NINJA_GRADLE_BIN` 指定本机 Gradle；Google Maven 网络受限时，可按需在当前终端设置 `$env:NINJA_MAVEN_MIRROR = '1'` 再构建。调试包可通过文件传输到手机安装，或在 USB 调试开发设备上执行 `adb install -r artifacts/huoyingshe-launcher-debug.apk`。
 
-发行签名在 Android Studio 打开 `android/` 工程后进行，使用「Generate Signed Bundle / APK」生成签名包。覆盖安装需要相同应用 ID、相同签名和合适的版本号；独立发行时按自己的应用 ID 和渠道配置。本地密钥库和密码放在独立受保护的位置。[Android 签名文档](https://developer.android.com/studio/publish/app-signing)
+发行版可在 Android Studio 的「Generate Signed Bundle / APK」中生成，也可运行 `npm run android:build:release`。该命令输出 `artifacts/huoyingshe-launcher-release-unsigned.apk`，交给 Android SDK 的 `apksigner` 使用自己的发行密钥签名。如果需要调整 ZIP 对齐，先运行 `zipalign` 再签名。签名后使用 `apksigner verify --verbose --print-certs` 核对 APK 和签名证书，再向参赛者分发。覆盖安装需要相同应用 ID、相同签名和合适的版本号；独立发行时按自己的应用 ID 和渠道配置。签名密钥库与密码保存在仓库之外。[Android 签名文档](https://developer.android.com/studio/publish/app-signing)
 
 开启同包房主功能时，用举办方账号打开「房主」，选择游戏、启用系统无障碍，并在实际横屏截图中标记游戏的邀请、复制与开始位置。启用后保持正确房间在前台，等待服务器预热就绪。[Android 房主操作](docs/native-control.md)
 

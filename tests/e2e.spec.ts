@@ -15,7 +15,7 @@ async function register(page: Page, username: string, name: string) {
   await page.getByRole('radio', { name: '注册', exact: true }).click();
   await page.getByLabel('账号', { exact: true }).fill(username);
   await page.getByLabel('显示名称', { exact: true }).fill(name);
-  await page.getByLabel('测试注册口令', { exact: true }).fill('Browser-only-register');
+  await page.getByLabel('注册邀请码', { exact: true }).fill('Browser-only-register');
   await page.getByLabel('密码', { exact: true }).fill(password);
   await page.getByRole('button', { name: '创建账号并进入', exact: true }).click();
   await expect(page.getByRole('heading', { name: '我的赛事', exact: true })).toBeVisible();
