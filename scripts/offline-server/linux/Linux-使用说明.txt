@@ -1,46 +1,60 @@
 火影社赛事服务 · Linux 快速开始
 
-适用于使用 systemd 的 64 位 Ubuntu、Debian 等服务器。安装包内含网页、服务端、数据库引擎和 Node.js，无需安装 npm 或上传源码。
+适用于使用 systemd 的 64 位 Ubuntu、Debian、Rocky 等服务器。
+安装包已内嵌网页、服务端、SQLite、577 张本地 BP 图片和 Node.js 24，无需安装 npm 或上传源码。
 
 一、选一个包，上传到服务器
 
-在服务器终端输入 uname -m。根据输出选择下方对应的包，进入上传目录，执行对应的一行命令。
+在服务器终端输入 uname -m，根据结果选择对应的包并运行一行命令：
 
-x86_64（常见的 Intel / AMD 服务器）
-sudo bash hys-linux-x64.run
+  x86_64（常见 Intel / AMD 服务器）
+  sudo bash hys-linux-x64.run
 
-aarch64（ARM 服务器）
-sudo bash hys-linux-arm64.run
+  aarch64（ARM 服务器）
+  sudo bash hys-linux-arm64.run
 
-已用 root 登录时可以省略 sudo。安装完成后会自动启动并设置开机运行，终端显示访问地址和本机生成的注册邀请码。
+  新手不知道怎么选参数？直接跑 3 步交互向导：
+  sudo bash hys-linux-x64.run --wizard
 
-二、进入比赛
+已用 root 登录时可省略 sudo。安装完成后会自动启动并开启开机自启，终端会直接打印访问地址、注册邀请码以及可直接复制的发群通知。
 
-同一局域网内，用浏览器打开终端显示的网卡地址。云服务器可能只显示内网地址，请用控制台里的公网 IP 替换地址中的 IP，端口默认是 8787。访问示例为 http://服务器IP:8787。
+二、放行端口并进入比赛
 
-连接不上时先执行 sudo hys-server status，再检查云安全组和系统防火墙是否允许参赛网络访问对应的 TCP 端口。安装包不会更改防火墙或其他网站。
+• 云服务器请用控制台里的【公网 IP】替换终端中的内网 IP，默认访问地址为 http://你的公网IP:8787。
+• 安装包不会改动云安全组或系统防火墙。若外部无法访问，请先执行 sudo hys-server doctor 一键体检，再在云控制台安全组（以及 ufw/firewalld）放行对应 TCP 端口。
+• HTTP 不加密，正式公网办赛建议配合域名使用 HTTPS：
+  1. 首次安装加 --local（或在安装后运行 sudo hys-server config 切为仅本机反代）；
+  2. 运行 sudo hys-server proxy-config 你的域名，直接获取现成的 Caddy / Nginx 反代配置。
 
-首次使用时，举办方和选手分别注册账号。把注册地址和注册邀请码发给参与者。创建比赛后，选手使用选手加入码，工作人员使用裁判加入码。
+三、分清三个码
 
-HTTP 不加密。公网正式办赛请使用受信任的 HTTPS 域名。已有网站或反向代理时，首次安装可在命令末尾加 --local，只监听本机，将反向代理指向 http://127.0.0.1:8787。
+  注册邀请码   全站注册账号的门槛（终端中查看，可用 sudo hys-server config 随时修改或开放注册）
+  选手加入码   主办方登录网页建赛后生成，发给参赛选手
+  裁判加入码   主办方登录网页建赛后生成，单独发给工作人员（切勿发选手群）
 
-三、日常管理
+四、常用管理命令（安装后随处可用，无需保留 .run 文件）
 
-查看状态、地址和注册邀请码    sudo hys-server status
-在线备份数据库                sudo hys-server backup
-查看近期日志                  sudo hys-server logs
-停止服务                      sudo hys-server stop
-启动服务                      sudo hys-server start
-重启服务                      sudo hys-server restart
+  查看状态、地址和发群文案        sudo hys-server status
+  一键体检（健康/库/空间/防火墙） sudo hys-server doctor
+  交互式改端口 / 邀请码 / 反代    sudo hys-server config
+  生成 Nginx / Caddy HTTPS 配置   sudo hys-server proxy-config [域名]
+  在线热备份数据库                sudo hys-server backup
+  从历史备份安全恢复              sudo hys-server restore
+  查看近期运行日志                sudo hys-server logs
+  启动 / 停止 / 重启服务          sudo hys-server start|stop|restart
+  移除程序（保留数据库和备份）    sudo hys-server uninstall
 
-首次安装时可在命令末尾加 --port 8788 更换端口，或加 --open 开放注册。安装后可执行 sudo nano /etc/hys-server/server.env 修改设置，再重启服务。PUBLIC_REGISTRATION_CODE 留空即开放注册。
+首次安装也可直接传参：--port 8788（自选端口）、--local（仅本机）、--code HYS2026（指定邀请码）、--open（开放注册）。若端口被占用，安装脚本会自动检测下一个空闲端口并给出可直接复制的命令。
 
-请在没有进行中对局时升级。上传新版安装包，再次执行第一步的安装命令即可。升级会短暂重启服务，保留配置及数据，已有数据库会先备份。若新版本启动验证失败，安装程序会尝试切回原版。
+五、升级与数据路径
 
-数据文件       /var/lib/hys-server/ninja.sqlite
-备份目录       /var/backups/hys-server/
-配置文件       /etc/hys-server/server.env
+• 原地升级：在没有进行中对局时，上传新版 .run 文件再执行第一步命令即可。升级前会自动备份数据库，保留全部配置与数据；若新版自检失败会自动回滚到旧版。
+• 已安装时可重复传入与现有配置相同的 --local、--port、--open 或 --code。参数冲突时不会更新，请用 sudo hys-server config 修改设置。
+• 从备份恢复会先校验文件并暂停服务。当前数据自动保存为 pre-restore 备份。启动校验失败时会尝试恢复原库。
+• 仅解包查看：bash hys-linux-x64.run --extract ./hys（目标目录须为空，不安装不启动）。
 
-请定期将备份下载到其他设备。备份包含账号和赛事数据，请妥善保管。
+  数据文件   /var/lib/hys-server/ninja.sqlite
+  备份目录   /var/backups/hys-server/
+  配置文件   /etc/hys-server/server.env
 
-仅解包查看时，可用 bash hys-linux-x64.run --extract ./hys，ARM 版本请替换文件名。目标目录须为空，这一步不会安装或启动服务。
+请定期把备份下载到其他设备妥善保管。

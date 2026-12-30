@@ -77,6 +77,7 @@ copy(join(nodeDir,'LICENSE'),join(output,'licenses/node-LICENSE.txt'));
 const avatar=readFileSync(join(root,'public/icons/icon-192.png'));
 const header=Buffer.alloc(22);header[2]=1;header[4]=1;header[6]=192;header[7]=192;header[10]=1;header[12]=32;header.writeUInt32LE(avatar.length,14);header[18]=22;
 put(join(work,'app.ico'),Buffer.concat([header,avatar]));
+put(join(work,'app-icon.png'),avatar);
 const built=readdirSync(join(output,'dist/assets')).filter(n=>/^(qq-ninja|scroll-|summon-)/.test(n));
 assert.equal(built.length,roster.length);
 console.log('Web app built, '+used.size+' server packages, '+built.length+' embedded images.');
