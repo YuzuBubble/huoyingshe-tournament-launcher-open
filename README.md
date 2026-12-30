@@ -2,7 +2,7 @@
 
 ## 服务端一键部署
 
-[下载服务端 1.1.0 · Windows 与 Linux 安装包](https://github.com/YuzuBubble/huoyingshe-tournament-launcher-open/releases/tag/server-v1.1.0) · [开服与备份指南](scripts/offline-server/README.md)
+[下载服务端 1.1.1 · Windows 与 Linux 安装包](https://github.com/YuzuBubble/huoyingshe-tournament-launcher-open/releases/tag/server-v1.1.1) · [开服与备份指南](scripts/offline-server/README.md)
 
 主办方在 Windows 电脑上双击安装，或在 Linux 服务器上运行一条命令。选手和裁判用浏览器打开同一个比赛网址。安装包内含运行环境、赛事网页、462 个忍者头像、57 个秘卷图标和 58 个通灵图标。
 

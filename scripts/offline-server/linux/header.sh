@@ -689,9 +689,9 @@ prepare_host() {
     (( ! wizard )) || die '已安装，请运行 sudo hys-server config 进行修改'
     local requested_host=$host requested_port=$port requested_code=$code
     read_config
-    if (( set_host )) && [[ $requested_host != "$host" ]] ||
-       (( set_port )) && [[ $requested_port != "$port" ]] ||
-       (( set_code )) && [[ $requested_code != "$code" ]]; then
+    if [[ ( $set_host == 1 && $requested_host != "$host" ) ||
+          ( $set_port == 1 && $requested_port != "$port" ) ||
+          ( $set_code == 1 && $requested_code != "$code" ) ]]; then
       die '参数与当前配置不一致，升级已取消。修改配置请使用 sudo hys-server config'
     fi
     if exists "$base/current"; then

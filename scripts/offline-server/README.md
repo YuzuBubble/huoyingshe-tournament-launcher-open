@@ -1,6 +1,6 @@
 # 服务端一键部署
 
-[下载服务端 1.1.0](https://github.com/YuzuBubble/huoyingshe-tournament-launcher-open/releases/tag/server-v1.1.0) · [开服说明](先看这里.txt) · [Linux 管理说明](linux/Linux-使用说明.txt)
+[下载服务端 1.1.1](https://github.com/YuzuBubble/huoyingshe-tournament-launcher-open/releases/tag/server-v1.1.1) · [开服说明](先看这里.txt) · [Linux 管理说明](linux/Linux-使用说明.txt)
 
 只需主办方开服。选手和裁判可用手机浏览器访问同一个比赛网址，无需安装服务端。两个不同的服务器各自保存赛事。
 
@@ -20,7 +20,7 @@ Linux 使用 systemd、glibc 和常用 GNU 工具，提供 `sudo hys-server stat
 
 ## 从源码重新打包
 
-以下步骤供维护者使用。发行用源码取自[公开仓库的服务端标签](https://github.com/YuzuBubble/huoyingshe-tournament-launcher-open/tree/server-v1.1.0)，在该仓库根目录操作。准备 Windows x64、PowerShell（5.1 或 7）、.NET Framework 4.8、Node.js 24、npm、系统 tar 和带 Bash 的 Git for Windows。
+以下步骤供维护者使用。发行用源码取自[公开仓库的服务端标签](https://github.com/YuzuBubble/huoyingshe-tournament-launcher-open/tree/server-v1.1.1)，在该仓库根目录操作。准备 Windows x64、PowerShell（5.1 或 7）、.NET Framework 4.8、Node.js 24、npm、系统 tar 和带 Bash 的 Git for Windows。
 
 在仓库根目录新建 `artifacts/private/input`，放入同一版的三个安装包和 `SHA256SUMS.txt`。先按校验清单核对三个文件。下面的命令只解包，不安装，不启动服务。导入步骤复用随包分发的运行时、二维码库与图片，服务端程序和网页从源码重新构建。请使用全新的构建目录。
 
@@ -28,7 +28,7 @@ Linux 使用 systemd、glibc 和常用 GNU 工具，提供 `sudo hys-server stat
 $inputDir = 'artifacts/private/input'
 $work = 'artifacts/private/offline-server'
 $outDir = 'output/火影社赛事服务端-离线安装包'
-$release = 'output/server-v1.1.0'
+$release = 'output/server-v1.1.1'
 $bash = 'C:/Program Files/Git/bin/bash.exe'
 $exe = Join-Path $inputDir 'hys-server-windows-x64.exe'
 Start-Process -FilePath $exe -ArgumentList '--extract', "$inputDir/windows" -Wait -WindowStyle Hidden
