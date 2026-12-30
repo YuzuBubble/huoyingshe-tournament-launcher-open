@@ -10,4 +10,4 @@
 
 依赖的版本由 `package-lock.json`、Gradle 工程和 `ios/App/Podfile` 指定。安装依赖时，请保留各上游项目提供的许可证和声明。
 
-《火影忍者》及相关游戏名称属于各自权利人。本项目为独立办赛工具。选择目录仅保留用于识别比赛选项的名称和稳定标识，参考 [腾讯手游资料站](https://hyrz.qq.com/) 和 [Naruto Mobile Hub 社区目录](https://narutomobilehub.com/zh/)。
+《火影忍者》及相关游戏名称属于各自权利人。本项目为独立办赛工具。选择目录保留用于识别和筛选比赛选项的名称、别名、稳定标识、评级和上架日期，参考[腾讯手游资料站](https://hyrz.qq.com/cp/a20260622ninja/index.html) 和 [Naruto Mobile Hub 社区目录](https://narutomobilehub.com/zh/)。

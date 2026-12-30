@@ -1,80 +1,116 @@
 [
   {
+    "id": "qq-ninja-90557",
+    "name": "旗木卡卡西·宇智波带土[神威连结]",
+    "quality": "S",
+    "releaseDate": "2026-12-18",
+    "aliases": [
+      "神威卡带"
+    ]
+  },
+  {
+    "id": "qq-ninja-90553",
+    "name": "千手扉间[永夜逐光]",
+    "quality": "A",
+    "releaseDate": "2026-11-20",
+    "aliases": []
+  },
+  {
+    "id": "qq-ninja-90556",
+    "name": "金角[尾兽状态]",
+    "quality": "S",
+    "releaseDate": "2026-11-13",
+    "aliases": []
+  },
+  {
     "id": "qq-ninja-99104",
     "name": "川木[楔二]",
     "quality": "A",
+    "releaseDate": "2026-11-06",
     "aliases": []
   },
   {
     "id": "qq-ninja-90505",
     "name": "老紫[奇拉比落风传]",
     "quality": "B",
+    "releaseDate": "2026-11-01",
     "aliases": []
   },
   {
     "id": "qq-ninja-99201",
     "name": "风祭萌黄[古堡奇遇]",
     "quality": "B",
+    "releaseDate": "2026-10-23",
     "aliases": []
   },
   {
     "id": "qq-ninja-99058",
     "name": "迪鲁达",
     "quality": "A",
+    "releaseDate": "2026-10-16",
     "aliases": []
   },
   {
     "id": "qq-ninja-90529",
     "name": "宇智波佐助[篮球之星]",
     "quality": "A",
+    "releaseDate": "2026-09-29",
     "aliases": []
   },
   {
     "id": "qq-ninja-90552",
     "name": "白[中秋限定]",
     "quality": "B",
+    "releaseDate": "2026-09-24",
     "aliases": []
   },
   {
     "id": "qq-ninja-90546",
     "name": "角都[晓·北]",
     "quality": "A",
+    "releaseDate": "2026-09-24",
     "aliases": []
   },
   {
     "id": "qq-ninja-90524",
     "name": "大蛇丸[传说中的三忍]",
     "quality": "S",
+    "releaseDate": "2026-09-24",
     "aliases": []
   },
   {
     "id": "qq-ninja-90543",
     "name": "宇智波鼬[晓·朱]",
     "quality": "S",
+    "releaseDate": "2026-09-11",
     "aliases": []
   },
   {
     "id": "qq-ninja-90186",
     "name": "阿茨伊",
     "quality": "C",
+    "releaseDate": "2026-09-01",
     "aliases": []
   },
   {
     "id": "qq-ninja-90520",
     "name": "不立土",
     "quality": "A",
+    "releaseDate": "2026-08-28",
     "aliases": []
   },
   {
     "id": "qq-ninja-90545",
     "name": "飞段[晓·三]",
     "quality": "A",
+    "releaseDate": "2026-08-21",
     "aliases": []
   },
   {
     "id": "qq-ninja-90539",
     "name": "枫[夏日限定]",
     "quality": "B",
+    "releaseDate": "2026-08-14",
     "aliases": [
       "夏日枫"
     ]
@@ -83,6 +119,7 @@
     "id": "qq-ninja-90530",
     "name": "千手柱间[侠隐江湖]",
     "quality": "A",
+    "releaseDate": "2026-07-29",
     "aliases": [
       "侠柱",
       "侠隐柱间"
@@ -92,6 +129,7 @@
     "id": "qq-ninja-90532",
     "name": "波风水门[侠隐江湖]",
     "quality": "A",
+    "releaseDate": "2026-07-21",
     "aliases": [
       "侠水",
       "侠隐水门"
@@ -101,6 +139,7 @@
     "id": "qq-ninja-90538",
     "name": "药师兜[少年]",
     "quality": "C",
+    "releaseDate": "2026-07-17",
     "aliases": [
       "少年兜"
     ]
@@ -109,6 +148,7 @@
     "id": "qq-ninja-90495",
     "name": "宇智波佐助[兄弟之战]",
     "quality": "A",
+    "releaseDate": "2026-07-09",
     "aliases": [
       "兄弟佐助"
     ]
@@ -117,6 +157,7 @@
     "id": "qq-ninja-90504",
     "name": "矢仓[奇拉比落风传]",
     "quality": "B",
+    "releaseDate": "2026-06-30",
     "aliases": [
       "落风传矢仓"
     ]
@@ -125,6 +166,7 @@
     "id": "qq-ninja-90534",
     "name": "春野樱[沙滩排球]",
     "quality": "A",
+    "releaseDate": "2026-06-18",
     "aliases": [
       "排球小樱"
     ]
@@ -133,6 +175,7 @@
     "id": "qq-ninja-90525",
     "name": "日向雏田[八极宗师]",
     "quality": "B",
+    "releaseDate": "2026-06-18",
     "aliases": [
       "八极雏田",
       "功夫雏田"
@@ -142,6 +185,7 @@
     "id": "qq-ninja-99057",
     "name": "勘九郎[指导上忍]",
     "quality": "A",
+    "releaseDate": "2026-05-31",
     "aliases": [
       "博人传勘九郎"
     ]
@@ -150,6 +194,7 @@
     "id": "qq-ninja-99052",
     "name": "大筒木浦式[异星钓者]",
     "quality": "S",
+    "releaseDate": "2026-05-31",
     "aliases": [
       "外星人"
     ]
@@ -158,6 +203,7 @@
     "id": "qq-ninja-90519",
     "name": "惠比寿[少年]",
     "quality": "C",
+    "releaseDate": "2026-05-28",
     "aliases": [
       "小惠比寿"
     ]
@@ -166,6 +212,7 @@
     "id": "qq-ninja-90537",
     "name": "漩涡鸣人·自来也[修行之旅]",
     "quality": "S",
+    "releaseDate": "2026-05-21",
     "aliases": [
       "师徒鸣自",
       "修行鸣自",
@@ -176,6 +223,7 @@
     "id": "qq-ninja-90523",
     "name": "纲手[传说中的三忍]",
     "quality": "S",
+    "releaseDate": "2026-05-14",
     "aliases": [
       "三忍纲手"
     ]
@@ -184,6 +232,7 @@
     "id": "qq-ninja-90536",
     "name": "油女取根[漂泊寻者]",
     "quality": "B",
+    "releaseDate": "2026-04-30",
     "aliases": [
       "漂泊取根"
     ]
@@ -192,6 +241,7 @@
     "id": "qq-ninja-90518",
     "name": "夕日红[少女]",
     "quality": "B",
+    "releaseDate": "2026-04-30",
     "aliases": [
       "小红",
       "少女红"
@@ -201,6 +251,7 @@
     "id": "qq-ninja-90512",
     "name": "志村团藏[漂泊寻者]",
     "quality": "A",
+    "releaseDate": "2026-04-23",
     "aliases": [
       "漂团",
       "漂泊团藏"
@@ -210,6 +261,7 @@
     "id": "qq-ninja-90517",
     "name": "干柿鬼鲛[青年]",
     "quality": "A",
+    "releaseDate": "2026-04-09",
     "aliases": [
       "青年鬼鲛"
     ]
@@ -218,12 +270,14 @@
     "id": "qq-ninja-99018",
     "name": "奈良鹿台",
     "quality": "C",
+    "releaseDate": "2026-03-26",
     "aliases": []
   },
   {
     "id": "qq-ninja-90289",
     "name": "迪达拉[晓创生]",
     "quality": "A",
+    "releaseDate": "2026-03-19",
     "aliases": [
       "晓创生迪达拉"
     ]
@@ -232,12 +286,14 @@
     "id": "qq-ninja-90503",
     "name": "二位由木人[奇拉比落风传]",
     "quality": "B",
+    "releaseDate": "2026-02-28",
     "aliases": []
   },
   {
     "id": "qq-ninja-90482",
     "name": "猿飞阿斯玛[神驹佑将]",
     "quality": "A",
+    "releaseDate": "2026-02-14",
     "aliases": [
       "神驹阿斯玛"
     ]
@@ -246,6 +302,7 @@
     "id": "qq-ninja-90493",
     "name": "天天[神驹佑将]",
     "quality": "B",
+    "releaseDate": "2026-02-12",
     "aliases": [
       "神驹天天"
     ]
@@ -254,12 +311,14 @@
     "id": "qq-ninja-90479",
     "name": "雨乃",
     "quality": "B",
+    "releaseDate": "2026-01-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90485",
     "name": "宇智波斑[神驹佑将]",
     "quality": "S",
+    "releaseDate": "2026-01-29",
     "aliases": [
       "神驹斑",
       "马斑"
@@ -269,6 +328,7 @@
     "id": "qq-ninja-90480",
     "name": "旗木卡卡西[神威对决]",
     "quality": "A",
+    "releaseDate": "2026-01-29",
     "aliases": [
       "神威对决卡卡西"
     ]
@@ -277,6 +337,7 @@
     "id": "qq-ninja-90487",
     "name": "小南[神驹佑将]",
     "quality": "A",
+    "releaseDate": "2026-01-18",
     "aliases": [
       "神驹南",
       "神驹小南",
@@ -287,6 +348,7 @@
     "id": "qq-ninja-90511",
     "name": "宇智波带土[十尾人柱力]",
     "quality": "S",
+    "releaseDate": "2026-01-08",
     "aliases": [
       "十尾带土"
     ]
@@ -295,6 +357,7 @@
     "id": "qq-ninja-90472",
     "name": "秋道丁次[赛事限定]",
     "quality": "C",
+    "releaseDate": "2026-01-01",
     "aliases": [
       "赛事丁次"
     ]
@@ -303,12 +366,14 @@
     "id": "qq-ninja-99017",
     "name": "荒谷",
     "quality": "C",
+    "releaseDate": "2025-12-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90468",
     "name": "静音[冬日睡衣]",
     "quality": "B",
+    "releaseDate": "2025-12-18",
     "aliases": [
       "冬日静音"
     ]
@@ -317,6 +382,7 @@
     "id": "qq-ninja-90484",
     "name": "迈特凯[青春爆炸]",
     "quality": "A",
+    "releaseDate": "2025-12-05",
     "aliases": [
       "青春凯",
       "青春爆炸凯"
@@ -326,6 +392,7 @@
     "id": "qq-ninja-90500",
     "name": "漩涡鸣人·宇智波佐助",
     "quality": "S",
+    "releaseDate": "2025-12-04",
     "aliases": [
       "赛博鸣佐",
       "十周年鸣佐"
@@ -335,6 +402,7 @@
     "id": "qq-ninja-90475",
     "name": "纲手[妖怪奇谭]",
     "quality": "A",
+    "releaseDate": "2025-11-15",
     "aliases": [
       "妖怪纲手"
     ]
@@ -343,6 +411,7 @@
     "id": "qq-ninja-99103",
     "name": "巳月[仙人模式]",
     "quality": "A",
+    "releaseDate": "2025-11-06",
     "aliases": [
       "仙人巳月"
     ]
@@ -351,6 +420,7 @@
     "id": "qq-ninja-90466",
     "name": "佩恩[畜生道]（男）",
     "quality": "B",
+    "releaseDate": "2025-10-31",
     "aliases": [
       "男畜生道"
     ]
@@ -359,12 +429,14 @@
     "id": "qq-ninja-90476",
     "name": "圈圈脸[大和]",
     "quality": "A",
+    "releaseDate": "2025-10-23",
     "aliases": []
   },
   {
     "id": "qq-ninja-90469",
     "name": "大野木[侠隐江湖]",
     "quality": "A",
+    "releaseDate": "2025-10-16",
     "aliases": [
       "侠隐大野木"
     ]
@@ -373,6 +445,7 @@
     "id": "qq-ninja-90464",
     "name": "宇智波佐助[侠隐江湖]",
     "quality": "A",
+    "releaseDate": "2025-10-08",
     "aliases": [
       "侠佐",
       "侠隐佐助"
@@ -382,6 +455,7 @@
     "id": "qq-ninja-90462",
     "name": "重吾[忍界大战]",
     "quality": "B",
+    "releaseDate": "2025-10-02",
     "aliases": [
       "忍战重吾"
     ]
@@ -390,6 +464,7 @@
     "id": "qq-ninja-90460",
     "name": "“宇智波斑”[五影会谈]",
     "quality": "S",
+    "releaseDate": "2025-09-28",
     "aliases": [
       "五影斑",
       "五影带土"
@@ -399,12 +474,14 @@
     "id": "qq-ninja-90269",
     "name": "机械鸣人[初始形态]",
     "quality": "A",
+    "releaseDate": "2025-09-28",
     "aliases": []
   },
   {
     "id": "qq-ninja-90316",
     "name": "波风水门[九喇嘛连结]",
     "quality": "S",
+    "releaseDate": "2025-09-04",
     "aliases": [
       "金水",
       "金身水门",
@@ -415,12 +492,14 @@
     "id": "qq-ninja-99015",
     "name": "新希",
     "quality": "C",
+    "releaseDate": "2025-08-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90467",
     "name": "土台[忍界大战]",
     "quality": "A",
+    "releaseDate": "2025-08-14",
     "aliases": [
       "忍战土台"
     ]
@@ -429,6 +508,7 @@
     "id": "qq-ninja-90458",
     "name": "卯月夕颜[忍界大战]",
     "quality": "B",
+    "releaseDate": "2025-08-07",
     "aliases": [
       "忍战夕颜"
     ]
@@ -437,6 +517,7 @@
     "id": "qq-ninja-90459",
     "name": "日向花火[武当宗师]",
     "quality": "B",
+    "releaseDate": "2025-08-01",
     "aliases": [
       "武当花火",
       "功夫花火"
@@ -446,6 +527,7 @@
     "id": "qq-ninja-99056",
     "name": "香燐[夏日限定]",
     "quality": "B",
+    "releaseDate": "2025-07-24",
     "aliases": [
       "夏日香燐"
     ]
@@ -454,6 +536,7 @@
     "id": "qq-ninja-99055",
     "name": "黑土[夏日限定]",
     "quality": "A",
+    "releaseDate": "2025-07-24",
     "aliases": [
       "夏日黑土"
     ]
@@ -462,6 +545,7 @@
     "id": "qq-ninja-90249",
     "name": "桃地再不斩[秽土转生]",
     "quality": "A",
+    "releaseDate": "2025-07-03",
     "aliases": [
       "秽土再不斩"
     ]
@@ -470,18 +554,21 @@
     "id": "qq-ninja-90152",
     "name": "佩恩[地狱道]",
     "quality": "B",
+    "releaseDate": "2025-06-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90457",
     "name": "雨琉[羁绊]",
     "quality": "B",
+    "releaseDate": "2025-06-26",
     "aliases": []
   },
   {
     "id": "qq-ninja-90465",
     "name": "烈斗[初代目风影]",
     "quality": "S",
+    "releaseDate": "2025-06-12",
     "aliases": [
       "一代风影",
       "初代风影"
@@ -491,6 +578,7 @@
     "id": "qq-ninja-90474",
     "name": "漩涡鸣人[暴怒·第六尾]",
     "quality": "S",
+    "releaseDate": "2025-05-31",
     "aliases": [
       "六尾鸣人",
       "暴怒鸣人"
@@ -500,12 +588,14 @@
     "id": "qq-ninja-90456",
     "name": "神农[羁绊]",
     "quality": "A",
+    "releaseDate": "2025-05-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90306",
     "name": "宇智波斑[少年]",
     "quality": "C",
+    "releaseDate": "2025-05-29",
     "aliases": [
       "少年斑",
       "小斑"
@@ -515,6 +605,7 @@
     "id": "qq-ninja-90454",
     "name": "自来也[传说中的三忍]",
     "quality": "S",
+    "releaseDate": "2025-05-15",
     "aliases": [
       "传说自来也",
       "传说三忍自来也"
@@ -524,6 +615,7 @@
     "id": "qq-ninja-90453",
     "name": "野原琳[漂泊浪客]",
     "quality": "B",
+    "releaseDate": "2025-04-29",
     "aliases": [
       "漂泊琳"
     ]
@@ -532,6 +624,7 @@
     "id": "qq-ninja-90448",
     "name": "宇智波带土[漂泊浪客]",
     "quality": "A",
+    "releaseDate": "2025-04-24",
     "aliases": [
       "漂带",
       "漂泊带土"
@@ -541,18 +634,21 @@
     "id": "qq-ninja-90372",
     "name": "宇智波泉奈",
     "quality": "A",
+    "releaseDate": "2025-04-10",
     "aliases": []
   },
   {
     "id": "qq-ninja-90450",
     "name": "阿三",
     "quality": "B",
+    "releaseDate": "2025-04-03",
     "aliases": []
   },
   {
     "id": "qq-ninja-90214",
     "name": "药师野乃宇",
     "quality": "C",
+    "releaseDate": "2025-03-27",
     "aliases": [
       "孤儿院院长"
     ]
@@ -561,6 +657,7 @@
     "id": "qq-ninja-90322",
     "name": "蝎[绯流琥]",
     "quality": "A",
+    "releaseDate": "2025-03-20",
     "aliases": [
       "绯流琥蝎"
     ]
@@ -569,6 +666,7 @@
     "id": "qq-ninja-90449",
     "name": "佐井[最终章]",
     "quality": "B",
+    "releaseDate": "2025-02-28",
     "aliases": [
       "终章佐井"
     ]
@@ -577,24 +675,28 @@
     "id": "qq-ninja-90444",
     "name": "油女龙马",
     "quality": "B",
+    "releaseDate": "2025-02-27",
     "aliases": []
   },
   {
     "id": "qq-ninja-90436",
     "name": "不动",
     "quality": "A",
+    "releaseDate": "2025-02-13",
     "aliases": []
   },
   {
     "id": "qq-ninja-90443",
     "name": "大筒木舍人[最终章]",
     "quality": "S",
+    "releaseDate": "2025-01-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90445",
     "name": "药师兜[新春限定]",
     "quality": "B",
+    "releaseDate": "2025-01-30",
     "aliases": [
       "新春兜"
     ]
@@ -603,6 +705,7 @@
     "id": "qq-ninja-90446",
     "name": "大蛇丸[新春限定]",
     "quality": "A",
+    "releaseDate": "2025-01-26",
     "aliases": [
       "新春蛇"
     ]
@@ -611,6 +714,7 @@
     "id": "qq-ninja-90432",
     "name": "御手洗红豆[新春限定]",
     "quality": "B",
+    "releaseDate": "2025-01-16",
     "aliases": [
       "新春红豆"
     ]
@@ -619,6 +723,7 @@
     "id": "qq-ninja-90244",
     "name": "旗木卡卡西[须佐能乎]",
     "quality": "S",
+    "releaseDate": "2025-01-09",
     "aliases": [
       "须佐卡卡西",
       "双神威卡卡西"
@@ -628,6 +733,7 @@
     "id": "qq-ninja-90427",
     "name": "月光疾风[秽土转生]",
     "quality": "B",
+    "releaseDate": "2024-12-31",
     "aliases": [
       "秽土疾风"
     ]
@@ -636,6 +742,7 @@
     "id": "qq-ninja-90423",
     "name": "山中井野[赛事限定]",
     "quality": "C",
+    "releaseDate": "2024-12-31",
     "aliases": [
       "赛事井野"
     ]
@@ -644,6 +751,7 @@
     "id": "qq-ninja-90437",
     "name": "夕日红[冬日限定]",
     "quality": "B",
+    "releaseDate": "2024-12-19",
     "aliases": [
       "冬日红"
     ]
@@ -652,18 +760,21 @@
     "id": "qq-ninja-90447",
     "name": "马基",
     "quality": "B",
+    "releaseDate": "2024-11-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90442",
     "name": "黑绝",
     "quality": "A",
+    "releaseDate": "2024-11-28",
     "aliases": []
   },
   {
     "id": "qq-ninja-90238",
     "name": "李洛克[忍界大战]",
     "quality": "A",
+    "releaseDate": "2024-11-07",
     "aliases": [
       "忍战李",
       "忍战小李"
@@ -673,12 +784,14 @@
     "id": "qq-ninja-90150",
     "name": "佩恩[饿鬼道]",
     "quality": "B",
+    "releaseDate": "2024-10-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90439",
     "name": "药师兜[侠隐江湖]",
     "quality": "A",
+    "releaseDate": "2024-10-17",
     "aliases": [
       "侠兜",
       "侠隐兜"
@@ -688,6 +801,7 @@
     "id": "qq-ninja-90315",
     "name": "宇智波止水[须佐能乎]",
     "quality": "S",
+    "releaseDate": "2024-09-29",
     "aliases": [
       "须佐止水"
     ]
@@ -696,6 +810,7 @@
     "id": "qq-ninja-90422",
     "name": "犬塚花",
     "quality": "B",
+    "releaseDate": "2024-09-26",
     "aliases": [
       "犬冢花"
     ]
@@ -704,6 +819,7 @@
     "id": "qq-ninja-90431",
     "name": "艾[忍界大战]",
     "quality": "S",
+    "releaseDate": "2024-09-05",
     "aliases": [
       "断臂雷",
       "忍战雷",
@@ -714,6 +830,7 @@
     "id": "qq-ninja-99013",
     "name": "笕堇",
     "quality": "C",
+    "releaseDate": "2024-08-31",
     "aliases": [
       "班长"
     ]
@@ -722,6 +839,7 @@
     "id": "qq-ninja-90426",
     "name": "奈良鹿丸[最终章]",
     "quality": "B",
+    "releaseDate": "2024-08-22",
     "aliases": [
       "最终章鹿丸"
     ]
@@ -730,6 +848,7 @@
     "id": "qq-ninja-90419",
     "name": "旗木卡卡西[幻之真容]",
     "quality": "A",
+    "releaseDate": "2024-08-15",
     "aliases": [
       "幻卡",
       "真容卡卡西"
@@ -739,6 +858,7 @@
     "id": "qq-ninja-90425",
     "name": "日向雏田[最终章]",
     "quality": "A",
+    "releaseDate": "2024-08-08",
     "aliases": [
       "最终章雏田"
     ]
@@ -747,6 +867,7 @@
     "id": "qq-ninja-90405",
     "name": "宇智波鼬[夏日限定]",
     "quality": "A",
+    "releaseDate": "2024-07-18",
     "aliases": [
       "夏日鼬"
     ]
@@ -755,6 +876,7 @@
     "id": "qq-ninja-99101",
     "name": "漩涡博人[桃式显现]",
     "quality": "A",
+    "releaseDate": "2024-07-04",
     "aliases": [
       "桃博"
     ]
@@ -763,12 +885,14 @@
     "id": "qq-ninja-90151",
     "name": "佩恩[人间道]",
     "quality": "B",
+    "releaseDate": "2024-06-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90424",
     "name": "天天[峨眉宗师]",
     "quality": "B",
+    "releaseDate": "2024-06-27",
     "aliases": [
       "峨眉天天",
       "功夫天天"
@@ -778,6 +902,7 @@
     "id": "qq-ninja-90370",
     "name": "白[秽土转生]",
     "quality": "B",
+    "releaseDate": "2024-06-27",
     "aliases": [
       "秽土白"
     ]
@@ -786,6 +911,7 @@
     "id": "qq-ninja-90420",
     "name": "千手扉间[少年]",
     "quality": "C",
+    "releaseDate": "2024-06-09",
     "aliases": [
       "少年扉间"
     ]
@@ -794,6 +920,7 @@
     "id": "qq-ninja-90410",
     "name": "春野樱[赛事限定]",
     "quality": "C",
+    "releaseDate": "2024-06-06",
     "aliases": [
       "赛事小樱",
       "赛事樱"
@@ -803,6 +930,7 @@
     "id": "qq-ninja-99050",
     "name": "大筒木桃式",
     "quality": "S",
+    "releaseDate": "2024-05-31",
     "aliases": [
       "桃式",
       "外星人"
@@ -812,6 +940,7 @@
     "id": "qq-ninja-90421",
     "name": "宇智波斑[秽土转生·解]",
     "quality": "S",
+    "releaseDate": "2024-05-16",
     "aliases": [
       "解斑",
       "秽土解斑"
@@ -821,6 +950,7 @@
     "id": "qq-ninja-90418",
     "name": "君麻吕[漂泊浪客]",
     "quality": "B",
+    "releaseDate": "2024-04-30",
     "aliases": [
       "漂泊君麻吕"
     ]
@@ -829,6 +959,7 @@
     "id": "qq-ninja-90417",
     "name": "小南[漂泊浪客]",
     "quality": "A",
+    "releaseDate": "2024-04-25",
     "aliases": [
       "漂泊小南",
       "漂南",
@@ -840,6 +971,7 @@
     "id": "qq-ninja-90250",
     "name": "角都[秽土转生]",
     "quality": "A",
+    "releaseDate": "2024-04-11",
     "aliases": [
       "秽土角都"
     ]
@@ -848,6 +980,7 @@
     "id": "qq-ninja-90416",
     "name": "壹·叁[火之意志继承者]",
     "quality": "B",
+    "releaseDate": "2024-04-01",
     "aliases": [
       "一三",
       "13"
@@ -857,6 +990,7 @@
     "id": "qq-ninja-90340",
     "name": "枫[新佩恩六道]",
     "quality": "B",
+    "releaseDate": "2024-02-29",
     "aliases": [
       "六道枫"
     ]
@@ -865,6 +999,7 @@
     "id": "qq-ninja-90237",
     "name": "日向宁次[忍界大战]",
     "quality": "A",
+    "releaseDate": "2024-02-29",
     "aliases": [
       "忍战宁次"
     ]
@@ -873,6 +1008,7 @@
     "id": "qq-ninja-90412",
     "name": "我爱罗[新春限定]",
     "quality": "A",
+    "releaseDate": "2024-02-08",
     "aliases": [
       "新春我爱罗",
       "新春沙娃"
@@ -882,6 +1018,7 @@
     "id": "qq-ninja-90414",
     "name": "大和[新春限定]",
     "quality": "B",
+    "releaseDate": "2024-02-06",
     "aliases": [
       "新春大和"
     ]
@@ -890,6 +1027,7 @@
     "id": "qq-ninja-90411",
     "name": "千手柱间[木叶创立]",
     "quality": "S",
+    "releaseDate": "2024-02-01",
     "aliases": [
       "创立柱间"
     ]
@@ -898,6 +1036,7 @@
     "id": "qq-ninja-90413",
     "name": "萨姆伊[新春限定]",
     "quality": "B",
+    "releaseDate": "2024-01-25",
     "aliases": [
       "新春萨姆依"
     ]
@@ -906,6 +1045,7 @@
     "id": "qq-ninja-90313",
     "name": "宇智波佐助[永恒万花筒]",
     "quality": "S",
+    "releaseDate": "2024-01-04",
     "aliases": [
       "永恒佐助"
     ]
@@ -914,6 +1054,7 @@
     "id": "qq-ninja-90409",
     "name": "日向花火[冬日限定]",
     "quality": "B",
+    "releaseDate": "2023-12-28",
     "aliases": [
       "冬日花火"
     ]
@@ -922,18 +1063,21 @@
     "id": "qq-ninja-90165",
     "name": "鬼灯满月[忍刀七人众]",
     "quality": "B",
+    "releaseDate": "2023-11-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90407",
     "name": "不缘",
     "quality": "A",
+    "releaseDate": "2023-11-23",
     "aliases": []
   },
   {
     "id": "qq-ninja-99079",
     "name": "长十郎[六代目水影]",
     "quality": "A",
+    "releaseDate": "2023-11-09",
     "aliases": [
       "普通人",
       "六代水影"
@@ -943,6 +1087,7 @@
     "id": "qq-ninja-90406",
     "name": "宇智波鼬[红夜之刃]",
     "quality": "B",
+    "releaseDate": "2023-10-31",
     "aliases": [
       "红夜鼬"
     ]
@@ -951,6 +1096,7 @@
     "id": "qq-ninja-90404",
     "name": "纲手[侠隐江湖]",
     "quality": "A",
+    "releaseDate": "2023-10-26",
     "aliases": [
       "侠隐纲手"
     ]
@@ -959,6 +1105,7 @@
     "id": "qq-ninja-90402",
     "name": "漩涡鸣人[中秋限定]",
     "quality": "B",
+    "releaseDate": "2023-09-28",
     "aliases": [
       "中秋鸣人"
     ]
@@ -967,6 +1114,7 @@
     "id": "qq-ninja-90403",
     "name": "神秘面具男[红夜之刃]",
     "quality": "S",
+    "releaseDate": "2023-09-24",
     "aliases": [
       "红面具",
       "红夜带土",
@@ -977,6 +1125,7 @@
     "id": "qq-ninja-90401",
     "name": "春野樱[忍界大战]",
     "quality": "S",
+    "releaseDate": "2023-09-07",
     "aliases": [
       "忍战樱"
     ]
@@ -985,12 +1134,14 @@
     "id": "qq-ninja-99012",
     "name": "尤鲁伊",
     "quality": "C",
+    "releaseDate": "2023-08-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90400",
     "name": "贰[火之意志继承者]",
     "quality": "B",
+    "releaseDate": "2023-08-17",
     "aliases": [
       "二",
       "2"
@@ -1000,18 +1151,21 @@
     "id": "qq-ninja-90399",
     "name": "卑留呼[火之意志继承者]",
     "quality": "A",
+    "releaseDate": "2023-08-03",
     "aliases": []
   },
   {
     "id": "qq-ninja-90277",
     "name": "山中风",
     "quality": "B",
+    "releaseDate": "2023-07-20",
     "aliases": []
   },
   {
     "id": "qq-ninja-90294",
     "name": "长门[青年]",
     "quality": "A",
+    "releaseDate": "2023-07-13",
     "aliases": [
       "青年长门"
     ]
@@ -1020,6 +1174,7 @@
     "id": "qq-ninja-90396",
     "name": "李洛克[截拳宗师]",
     "quality": "B",
+    "releaseDate": "2023-06-30",
     "aliases": [
       "截拳李"
     ]
@@ -1028,6 +1183,7 @@
     "id": "qq-ninja-90339",
     "name": "羽高[新佩恩六道]",
     "quality": "B",
+    "releaseDate": "2023-06-29",
     "aliases": [
       "六道羽高"
     ]
@@ -1036,6 +1192,7 @@
     "id": "qq-ninja-90395",
     "name": "帕库拉[元气夏日]",
     "quality": "B",
+    "releaseDate": "2023-06-15",
     "aliases": [
       "夏日帕库拉"
     ]
@@ -1044,6 +1201,7 @@
     "id": "qq-ninja-99051",
     "name": "大筒木金式",
     "quality": "S",
+    "releaseDate": "2023-05-31",
     "aliases": [
       "外星人"
     ]
@@ -1052,6 +1210,7 @@
     "id": "qq-ninja-90305",
     "name": "千手柱间[少年]",
     "quality": "C",
+    "releaseDate": "2023-05-31",
     "aliases": [
       "少年柱间"
     ]
@@ -1060,6 +1219,7 @@
     "id": "qq-ninja-90312",
     "name": "漩涡鸣人[九喇嘛连结]",
     "quality": "S",
+    "releaseDate": "2023-05-18",
     "aliases": [
       "九喇嘛鸣人"
     ]
@@ -1068,12 +1228,14 @@
     "id": "qq-ninja-99010",
     "name": "梅塔尔·李",
     "quality": "C",
+    "releaseDate": "2023-04-28",
     "aliases": []
   },
   {
     "id": "qq-ninja-90393",
     "name": "佩恩·六道[漂泊浪客]",
     "quality": "A",
+    "releaseDate": "2023-04-27",
     "aliases": [
       "漂泊佩恩",
       "漂佩"
@@ -1083,6 +1245,7 @@
     "id": "qq-ninja-90291",
     "name": "飞段[晓创生]",
     "quality": "A",
+    "releaseDate": "2023-04-13",
     "aliases": [
       "晓创生飞段"
     ]
@@ -1091,6 +1254,7 @@
     "id": "qq-ninja-90394",
     "name": "宇智波佐助[忍者之路]",
     "quality": "B",
+    "releaseDate": "2023-04-06",
     "aliases": [
       "花花公子佐助",
       "忍者之路佐助"
@@ -1100,6 +1264,7 @@
     "id": "qq-ninja-90376",
     "name": "三船[青年]",
     "quality": "A",
+    "releaseDate": "2023-03-16",
     "aliases": [
       "青年三船"
     ]
@@ -1108,12 +1273,14 @@
     "id": "qq-ninja-99011",
     "name": "秋道蝶蝶",
     "quality": "C",
+    "releaseDate": "2023-03-09",
     "aliases": []
   },
   {
     "id": "qq-ninja-90326",
     "name": "艾[青年]",
     "quality": "A",
+    "releaseDate": "2023-03-02",
     "aliases": [
       "青雷",
       "青年雷影",
@@ -1124,6 +1291,7 @@
     "id": "qq-ninja-90338",
     "name": "汉[新佩恩六道]",
     "quality": "B",
+    "releaseDate": "2023-02-28",
     "aliases": [
       "六道汉"
     ]
@@ -1132,12 +1300,14 @@
     "id": "qq-ninja-90346",
     "name": "紫阳花",
     "quality": "B",
+    "releaseDate": "2023-02-23",
     "aliases": []
   },
   {
     "id": "qq-ninja-90320",
     "name": "三代目风影[秽土转生]",
     "quality": "S",
+    "releaseDate": "2023-02-16",
     "aliases": [
       "三代风影"
     ]
@@ -1146,6 +1316,7 @@
     "id": "qq-ninja-90392",
     "name": "大野木[忍界大战]",
     "quality": "S",
+    "releaseDate": "2023-01-31",
     "aliases": [
       "忍战大野木"
     ]
@@ -1154,6 +1325,7 @@
     "id": "qq-ninja-90388",
     "name": "迪达拉[新春限定]",
     "quality": "A",
+    "releaseDate": "2023-01-20",
     "aliases": [
       "新春迪达拉"
     ]
@@ -1162,6 +1334,7 @@
     "id": "qq-ninja-90387",
     "name": "赤土[新春限定]",
     "quality": "B",
+    "releaseDate": "2023-01-19",
     "aliases": [
       "新春赤土"
     ]
@@ -1170,6 +1343,7 @@
     "id": "qq-ninja-90386",
     "name": "黑土[新春限定]",
     "quality": "B",
+    "releaseDate": "2023-01-12",
     "aliases": [
       "新春黑土"
     ]
@@ -1178,6 +1352,7 @@
     "id": "qq-ninja-90390",
     "name": "宇智波佐助[赛事限定]",
     "quality": "C",
+    "releaseDate": "2023-01-05",
     "aliases": [
       "赛事佐助"
     ]
@@ -1186,6 +1361,7 @@
     "id": "qq-ninja-90245",
     "name": "迈特凯[死门]",
     "quality": "S",
+    "releaseDate": "2023-01-05",
     "aliases": [
       "死门凯"
     ]
@@ -1194,6 +1370,7 @@
     "id": "qq-ninja-90287",
     "name": "御手洗红豆[冬日限定]",
     "quality": "B",
+    "releaseDate": "2022-12-22",
     "aliases": [
       "冬日红豆"
     ]
@@ -1202,6 +1379,7 @@
     "id": "qq-ninja-90348",
     "name": "迈特戴",
     "quality": "C",
+    "releaseDate": "2022-12-01",
     "aliases": [
       "凯爹"
     ]
@@ -1210,6 +1388,7 @@
     "id": "qq-ninja-90389",
     "name": "照美冥[侠隐江湖]",
     "quality": "A",
+    "releaseDate": "2022-11-17",
     "aliases": [
       "侠照",
       "侠隐照美冥"
@@ -1219,6 +1398,7 @@
     "id": "qq-ninja-99091",
     "name": "达鲁伊[五代目雷影]",
     "quality": "A",
+    "releaseDate": "2022-11-03",
     "aliases": [
       "博人传达鲁伊",
       "五代雷影"
@@ -1228,6 +1408,7 @@
     "id": "qq-ninja-90337",
     "name": "老紫[新佩恩六道]",
     "quality": "B",
+    "releaseDate": "2022-10-31",
     "aliases": [
       "六道老紫"
     ]
@@ -1236,12 +1417,14 @@
     "id": "qq-ninja-90385",
     "name": "不风",
     "quality": "A",
+    "releaseDate": "2022-10-27",
     "aliases": []
   },
   {
     "id": "qq-ninja-90317",
     "name": "宇智波斑[木叶创立]",
     "quality": "S",
+    "releaseDate": "2022-09-30",
     "aliases": [
       "创立斑"
     ]
@@ -1250,6 +1433,7 @@
     "id": "qq-ninja-90299",
     "name": "弥彦[少年]",
     "quality": "C",
+    "releaseDate": "2022-09-22",
     "aliases": [
       "小弥彦"
     ]
@@ -1258,6 +1442,7 @@
     "id": "qq-ninja-90231",
     "name": "奈良鹿丸[忍界大战]",
     "quality": "B",
+    "releaseDate": "2022-09-15",
     "aliases": [
       "忍战鹿丸"
     ]
@@ -1266,6 +1451,7 @@
     "id": "qq-ninja-90114",
     "name": "宇智波带土[忍界大战]",
     "quality": "S",
+    "releaseDate": "2022-09-08",
     "aliases": [
       "破面",
       "忍战带土"
@@ -1275,18 +1461,21 @@
     "id": "qq-ninja-90383",
     "name": "丸星古介",
     "quality": "C",
+    "releaseDate": "2022-08-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90384",
     "name": "海野伊鲁卡[西装]",
     "quality": "B",
+    "releaseDate": "2022-08-25",
     "aliases": []
   },
   {
     "id": "qq-ninja-90381",
     "name": "神秘面具男[忍者之路]",
     "quality": "A",
+    "releaseDate": "2022-08-18",
     "aliases": [
       "漩涡面麻"
     ]
@@ -1295,6 +1484,7 @@
     "id": "qq-ninja-90380",
     "name": "日向雏田[忍者之路]",
     "quality": "B",
+    "releaseDate": "2022-08-04",
     "aliases": [
       "大姐大雏田",
       "忍者之路雏田"
@@ -1304,6 +1494,7 @@
     "id": "qq-ninja-90379",
     "name": "日向宁次[咏春宗师]",
     "quality": "B",
+    "releaseDate": "2022-07-21",
     "aliases": [
       "咏春宁次"
     ]
@@ -1312,6 +1503,7 @@
     "id": "qq-ninja-90307",
     "name": "香燐[忍界大战]",
     "quality": "B",
+    "releaseDate": "2022-07-21",
     "aliases": [
       "忍战香燐"
     ]
@@ -1320,6 +1512,7 @@
     "id": "qq-ninja-90324",
     "name": "波风水门[青年]",
     "quality": "A",
+    "releaseDate": "2022-07-14",
     "aliases": [
       "青水",
       "青年水门"
@@ -1329,6 +1522,7 @@
     "id": "qq-ninja-90377",
     "name": "静音[元气夏日]",
     "quality": "B",
+    "releaseDate": "2022-06-09",
     "aliases": [
       "夏日静音"
     ]
@@ -1337,6 +1531,7 @@
     "id": "qq-ninja-90378",
     "name": "旗木卡卡西[元气夏日]",
     "quality": "A",
+    "releaseDate": "2022-06-02",
     "aliases": [
       "夏日卡卡西",
       "泳卡"
@@ -1346,12 +1541,14 @@
     "id": "qq-ninja-99008",
     "name": "山中井阵",
     "quality": "C",
+    "releaseDate": "2022-05-26",
     "aliases": []
   },
   {
     "id": "qq-ninja-90102",
     "name": "千手柱间[秽土转生]",
     "quality": "S",
+    "releaseDate": "2022-05-12",
     "aliases": [
       "秽土柱间",
       "植物人"
@@ -1361,18 +1558,21 @@
     "id": "qq-ninja-90333",
     "name": "猿飞日斩[三忍之师]",
     "quality": "A",
+    "releaseDate": "2022-05-05",
     "aliases": []
   },
   {
     "id": "qq-ninja-90336",
     "name": "矢仓[新佩恩六道]",
     "quality": "B",
+    "releaseDate": "2022-04-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90334",
     "name": "千手扉间[漂泊武士]",
     "quality": "A",
+    "releaseDate": "2022-04-28",
     "aliases": [
       "漂泊二代",
       "漂二"
@@ -1382,6 +1582,7 @@
     "id": "qq-ninja-90256",
     "name": "罗砂[四代目风影]",
     "quality": "S",
+    "releaseDate": "2022-03-31",
     "aliases": [
       "四代风影",
       "价值哥"
@@ -1391,6 +1592,7 @@
     "id": "qq-ninja-90350",
     "name": "春野樱[忍者少女]",
     "quality": "B",
+    "releaseDate": "2022-03-24",
     "aliases": [
       "女团樱"
     ]
@@ -1399,6 +1601,7 @@
     "id": "qq-ninja-90181",
     "name": "奇拉比[忍界大战]",
     "quality": "A",
+    "releaseDate": "2022-03-17",
     "aliases": [
       "忍战奇拉比"
     ]
@@ -1407,6 +1610,7 @@
     "id": "qq-ninja-90301",
     "name": "纲手[少女]",
     "quality": "C",
+    "releaseDate": "2022-03-03",
     "aliases": [
       "小纲手",
       "少女纲手"
@@ -1416,12 +1620,14 @@
     "id": "qq-ninja-90332",
     "name": "摩托伊",
     "quality": "B",
+    "releaseDate": "2022-02-28",
     "aliases": []
   },
   {
     "id": "qq-ninja-99007",
     "name": "伊势乌冬[木叶上忍]",
     "quality": "B",
+    "releaseDate": "2022-02-24",
     "aliases": [
       "博人传乌冬"
     ]
@@ -1430,6 +1636,7 @@
     "id": "qq-ninja-90331",
     "name": "宇智波止水[新春限定]",
     "quality": "A",
+    "releaseDate": "2022-01-30",
     "aliases": [
       "新春止水"
     ]
@@ -1438,6 +1645,7 @@
     "id": "qq-ninja-90329",
     "name": "秋道丁次[新春限定]",
     "quality": "B",
+    "releaseDate": "2022-01-27",
     "aliases": [
       "新春丁次"
     ]
@@ -1446,6 +1654,7 @@
     "id": "qq-ninja-90330",
     "name": "佐井[新春限定]",
     "quality": "B",
+    "releaseDate": "2022-01-20",
     "aliases": [
       "新春佐井"
     ]
@@ -1454,6 +1663,7 @@
     "id": "qq-ninja-90356",
     "name": "漩涡鸣人[赛事限定]",
     "quality": "C",
+    "releaseDate": "2022-01-06",
     "aliases": [
       "赛事鸣人"
     ]
@@ -1462,6 +1672,7 @@
     "id": "qq-ninja-90084",
     "name": "宇智波鼬[秽土转生]",
     "quality": "S",
+    "releaseDate": "2022-01-06",
     "aliases": [
       "秽土鼬",
       "死鼬"
@@ -1471,6 +1682,7 @@
     "id": "qq-ninja-99006",
     "name": "伊豆野山葵",
     "quality": "C",
+    "releaseDate": "2021-12-31",
     "aliases": [
       "小猫"
     ]
@@ -1479,6 +1691,7 @@
     "id": "qq-ninja-90222",
     "name": "漩涡玖辛奈[冬日限定]",
     "quality": "B",
+    "releaseDate": "2021-12-23",
     "aliases": [
       "冬日鸣妈"
     ]
@@ -1487,6 +1700,7 @@
     "id": "qq-ninja-90239",
     "name": "天天[忍界大战]",
     "quality": "A",
+    "releaseDate": "2021-12-09",
     "aliases": [
       "忍战天天"
     ]
@@ -1495,6 +1709,7 @@
     "id": "qq-ninja-90335",
     "name": "二位由木人[新佩恩六道]",
     "quality": "B",
+    "releaseDate": "2021-12-02",
     "aliases": [
       "六道由木人"
     ]
@@ -1503,6 +1718,7 @@
     "id": "qq-ninja-90210",
     "name": "自来也[舞之豪杰]",
     "quality": "S",
+    "releaseDate": "2021-11-25",
     "aliases": [
       "舞自"
     ]
@@ -1511,6 +1727,7 @@
     "id": "qq-ninja-99177",
     "name": "黑土[四代目土影]",
     "quality": "A",
+    "releaseDate": "2021-11-11",
     "aliases": [
       "博人传黑土",
       "四代土影黑土"
@@ -1520,12 +1737,14 @@
     "id": "qq-ninja-90187",
     "name": "赤土",
     "quality": "B",
+    "releaseDate": "2021-10-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90361",
     "name": "飞段[恶灵之影]",
     "quality": "A",
+    "releaseDate": "2021-10-28",
     "aliases": [
       "恶灵飞段"
     ]
@@ -1534,6 +1753,7 @@
     "id": "qq-ninja-90302",
     "name": "大蛇丸[少年]",
     "quality": "C",
+    "releaseDate": "2021-10-21",
     "aliases": [
       "少年大蛇丸"
     ]
@@ -1542,6 +1762,7 @@
     "id": "qq-ninja-90321",
     "name": "佩恩·天道[超]",
     "quality": "S",
+    "releaseDate": "2021-09-30",
     "aliases": [
       "超哥",
       "天道超"
@@ -1551,12 +1772,14 @@
     "id": "qq-ninja-99094",
     "name": "猿飞未来",
     "quality": "B",
+    "releaseDate": "2021-09-29",
     "aliases": []
   },
   {
     "id": "qq-ninja-90270",
     "name": "药师兜[仙人模式]",
     "quality": "S",
+    "releaseDate": "2021-09-09",
     "aliases": [
       "仙人兜"
     ]
@@ -1565,6 +1788,7 @@
     "id": "qq-ninja-90198",
     "name": "多由也[秽土转生]",
     "quality": "C",
+    "releaseDate": "2021-08-31",
     "aliases": [
       "秽土多由也"
     ]
@@ -1573,6 +1797,7 @@
     "id": "qq-ninja-90359",
     "name": "夕日红[七夕限定]",
     "quality": "B",
+    "releaseDate": "2021-08-12",
     "aliases": [
       "七夕红"
     ]
@@ -1581,6 +1806,7 @@
     "id": "qq-ninja-90358",
     "name": "猿飞阿斯玛[七夕限定]",
     "quality": "A",
+    "releaseDate": "2021-08-12",
     "aliases": [
       "爱情哥",
       "七夕阿斯玛"
@@ -1590,6 +1816,7 @@
     "id": "qq-ninja-90360",
     "name": "李洛克[木叶飞人]",
     "quality": "B",
+    "releaseDate": "2021-08-05",
     "aliases": [
       "飞人李"
     ]
@@ -1598,6 +1825,7 @@
     "id": "qq-ninja-90351",
     "name": "日向雏田[忍者少女]",
     "quality": "B",
+    "releaseDate": "2021-07-22",
     "aliases": [
       "女团雏田"
     ]
@@ -1606,6 +1834,7 @@
     "id": "qq-ninja-90097",
     "name": "宇智波佐助[须佐能乎]",
     "quality": "A",
+    "releaseDate": "2021-07-08",
     "aliases": [
       "骨架",
       "须佐佐助"
@@ -1615,12 +1844,14 @@
     "id": "qq-ninja-90159",
     "name": "西瓜山河豚鬼[忍刀七人众]",
     "quality": "B",
+    "releaseDate": "2021-06-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90357",
     "name": "野原琳[元气少女]",
     "quality": "B",
+    "releaseDate": "2021-06-17",
     "aliases": [
       "泳装琳"
     ]
@@ -1629,12 +1860,14 @@
     "id": "qq-ninja-90194",
     "name": "加藤断",
     "quality": "A",
+    "releaseDate": "2021-06-10",
     "aliases": []
   },
   {
     "id": "qq-ninja-90300",
     "name": "长门[少年]",
     "quality": "C",
+    "releaseDate": "2021-05-31",
     "aliases": [
       "小长门",
       "少年长门"
@@ -1644,6 +1877,7 @@
     "id": "qq-ninja-90106",
     "name": "宇智波斑[秽土转生]",
     "quality": "S",
+    "releaseDate": "2021-05-13",
     "aliases": [
       "秽土斑",
       "死斑"
@@ -1653,12 +1887,14 @@
     "id": "qq-ninja-99005",
     "name": "结乃岩部",
     "quality": "C",
+    "releaseDate": "2021-04-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90282",
     "name": "大和[木叶工匠]",
     "quality": "B",
+    "releaseDate": "2021-04-30",
     "aliases": [
       "工匠大和"
     ]
@@ -1667,6 +1903,7 @@
     "id": "qq-ninja-90323",
     "name": "迈特凯[忍界大战]",
     "quality": "A",
+    "releaseDate": "2021-04-22",
     "aliases": [
       "青春哥",
       "忍战凯"
@@ -1676,6 +1913,7 @@
     "id": "qq-ninja-90255",
     "name": "艾[三代目雷影]",
     "quality": "S",
+    "releaseDate": "2021-04-15",
     "aliases": [
       "三代雷",
       "三雷"
@@ -1685,12 +1923,14 @@
     "id": "qq-ninja-99004",
     "name": "风祭萌黄[木叶上忍]",
     "quality": "B",
+    "releaseDate": "2021-04-08",
     "aliases": []
   },
   {
     "id": "qq-ninja-90251",
     "name": "桃地再不斩[漂泊武士]",
     "quality": "A",
+    "releaseDate": "2021-04-01",
     "aliases": [
       "漂泊再不斩"
     ]
@@ -1699,6 +1939,7 @@
     "id": "qq-ninja-90248",
     "name": "迪达拉[秽土转生]",
     "quality": "A",
+    "releaseDate": "2021-03-11",
     "aliases": [
       "死迪",
       "秽土迪达拉"
@@ -1708,18 +1949,21 @@
     "id": "qq-ninja-99002",
     "name": "宇智波佐良娜",
     "quality": "C",
+    "releaseDate": "2021-03-04",
     "aliases": []
   },
   {
     "id": "qq-ninja-90278",
     "name": "油女取根",
     "quality": "B",
+    "releaseDate": "2021-02-28",
     "aliases": []
   },
   {
     "id": "qq-ninja-90355",
     "name": "小南[新春限定]",
     "quality": "A",
+    "releaseDate": "2021-02-11",
     "aliases": [
       "新南",
       "新春小南"
@@ -1729,6 +1973,7 @@
     "id": "qq-ninja-90354",
     "name": "日向宁次[新春限定]",
     "quality": "B",
+    "releaseDate": "2021-02-04",
     "aliases": [
       "新春宁次"
     ]
@@ -1737,6 +1982,7 @@
     "id": "qq-ninja-90353",
     "name": "奈良鹿丸[新春限定]",
     "quality": "B",
+    "releaseDate": "2021-02-04",
     "aliases": [
       "新春鹿丸"
     ]
@@ -1745,6 +1991,7 @@
     "id": "qq-ninja-90288",
     "name": "蝎[晓创生]",
     "quality": "A",
+    "releaseDate": "2021-01-21",
     "aliases": [
       "晓创生蝎"
     ]
@@ -1753,6 +2000,7 @@
     "id": "qq-ninja-90081",
     "name": "“宇智波斑”[白面具]",
     "quality": "S",
+    "releaseDate": "2021-01-07",
     "aliases": [
       "杨戬"
     ]
@@ -1761,12 +2009,14 @@
     "id": "qq-ninja-90148",
     "name": "并足雷同",
     "quality": "C",
+    "releaseDate": "2020-12-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90352",
     "name": "春野樱[冬日限定]",
     "quality": "B",
+    "releaseDate": "2020-12-24",
     "aliases": [
       "冬日樱"
     ]
@@ -1775,6 +2025,7 @@
     "id": "qq-ninja-90243",
     "name": "旗木卡卡西[忍界大战]",
     "quality": "A",
+    "releaseDate": "2020-12-10",
     "aliases": [
       "忍战卡卡西",
       "斩首大刀卡卡西"
@@ -1784,6 +2035,7 @@
     "id": "qq-ninja-90180",
     "name": "狩[秽土转生]",
     "quality": "B",
+    "releaseDate": "2020-11-30",
     "aliases": [
       "秽土狩"
     ]
@@ -1792,6 +2044,7 @@
     "id": "qq-ninja-90110",
     "name": "宇智波带土[暴怒]",
     "quality": "A",
+    "releaseDate": "2020-11-19",
     "aliases": [
       "小孩",
       "暴怒带土"
@@ -1801,6 +2054,7 @@
     "id": "qq-ninja-90349",
     "name": "天天[忍者少女]",
     "quality": "B",
+    "releaseDate": "2020-11-12",
     "aliases": [
       "女团天天"
     ]
@@ -1809,6 +2063,7 @@
     "id": "qq-ninja-99009",
     "name": "猿飞木叶丸",
     "quality": "A",
+    "releaseDate": "2020-11-05",
     "aliases": [
       "疾风传木叶丸"
     ]
@@ -1817,6 +2072,7 @@
     "id": "qq-ninja-90193",
     "name": "半藏[秽土转生]",
     "quality": "S",
+    "releaseDate": "2020-10-15",
     "aliases": [
       "秽土半藏"
     ]
@@ -1825,6 +2081,7 @@
     "id": "qq-ninja-90284",
     "name": "佐井[中秋限定]",
     "quality": "B",
+    "releaseDate": "2020-09-30",
     "aliases": [
       "中秋佐井"
     ]
@@ -1833,6 +2090,7 @@
     "id": "qq-ninja-90201",
     "name": "左近右近[秽土转生]",
     "quality": "C",
+    "releaseDate": "2020-09-30",
     "aliases": [
       "秽土左近右近"
     ]
@@ -1841,12 +2099,14 @@
     "id": "qq-ninja-99003",
     "name": "巳月",
     "quality": "C",
+    "releaseDate": "2020-09-24",
     "aliases": []
   },
   {
     "id": "qq-ninja-90283",
     "name": "山中井野[忍者少女]",
     "quality": "B",
+    "releaseDate": "2020-09-18",
     "aliases": [
       "女团井野"
     ]
@@ -1855,6 +2115,7 @@
     "id": "qq-ninja-90183",
     "name": "千手扉间[秽土转生]",
     "quality": "S",
+    "releaseDate": "2020-09-03",
     "aliases": [
       "死二",
       "秽土二代",
@@ -1865,12 +2126,14 @@
     "id": "qq-ninja-90090",
     "name": "枫[七尾人柱力]",
     "quality": "B",
+    "releaseDate": "2020-08-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90310",
     "name": "卯月夕颜[七夕限定]",
     "quality": "B",
+    "releaseDate": "2020-08-20",
     "aliases": [
       "七夕夕颜"
     ]
@@ -1879,6 +2142,7 @@
     "id": "qq-ninja-90309",
     "name": "月光疾风[七夕限定]",
     "quality": "B",
+    "releaseDate": "2020-08-20",
     "aliases": [
       "七夕疾风"
     ]
@@ -1887,6 +2151,7 @@
     "id": "qq-ninja-90252",
     "name": "白[漂泊武士]",
     "quality": "B",
+    "releaseDate": "2020-08-06",
     "aliases": [
       "漂泊白"
     ]
@@ -1895,6 +2160,7 @@
     "id": "qq-ninja-90286",
     "name": "照美冥[夏日泳装]",
     "quality": "A",
+    "releaseDate": "2020-07-16",
     "aliases": [
       "夏日照美冥",
       "泳装照美冥"
@@ -1904,6 +2170,7 @@
     "id": "qq-ninja-90099",
     "name": "漩涡鸣人[九尾查克拉]",
     "quality": "A",
+    "releaseDate": "2020-07-09",
     "aliases": [
       "金鸣",
       "金身鸣人",
@@ -1914,6 +2181,7 @@
     "id": "qq-ninja-90290",
     "name": "角都[晓创生]",
     "quality": "A",
+    "releaseDate": "2020-06-11",
     "aliases": [
       "晓创生角都"
     ]
@@ -1922,6 +2190,7 @@
     "id": "qq-ninja-90298",
     "name": "奇拉比[少年]",
     "quality": "C",
+    "releaseDate": "2020-05-31",
     "aliases": [
       "小奇拉比",
       "少年奇拉比"
@@ -1931,24 +2200,28 @@
     "id": "qq-ninja-90295",
     "name": "静香",
     "quality": "C",
+    "releaseDate": "2020-05-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90254",
     "name": "千代[近松十人卫]",
     "quality": "A",
+    "releaseDate": "2020-05-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-99001",
     "name": "漩涡博人",
     "quality": "C",
+    "releaseDate": "2020-05-14",
     "aliases": []
   },
   {
     "id": "qq-ninja-90083",
     "name": "纲手[百豪]",
     "quality": "S",
+    "releaseDate": "2020-05-14",
     "aliases": [
       "百豪纲手"
     ]
@@ -1957,12 +2230,14 @@
     "id": "qq-ninja-90161",
     "name": "林檎雨由利[忍刀七人众]",
     "quality": "B",
+    "releaseDate": "2020-05-07",
     "aliases": []
   },
   {
     "id": "qq-ninja-90185",
     "name": "黄土[忍界大战]",
     "quality": "A",
+    "releaseDate": "2020-04-30",
     "aliases": [
       "忍战黄土"
     ]
@@ -1971,6 +2246,7 @@
     "id": "qq-ninja-90104",
     "name": "无[二代目土影]",
     "quality": "S",
+    "releaseDate": "2020-04-09",
     "aliases": [
       "二代土影"
     ]
@@ -1979,6 +2255,7 @@
     "id": "qq-ninja-90218",
     "name": "香燐[鹰]",
     "quality": "B",
+    "releaseDate": "2020-04-02",
     "aliases": [
       "鹰香燐"
     ]
@@ -1987,6 +2264,7 @@
     "id": "qq-ninja-90166",
     "name": "干柿鬼鲛[鲛肌融合]",
     "quality": "A",
+    "releaseDate": "2020-03-26",
     "aliases": [
       "鲨鱼鬼鲛"
     ]
@@ -1995,6 +2273,7 @@
     "id": "qq-ninja-90082",
     "name": "药师兜[半蛇斗篷]",
     "quality": "A",
+    "releaseDate": "2020-03-12",
     "aliases": [
       "半蛇兜",
       "蛇兜"
@@ -2004,6 +2283,7 @@
     "id": "qq-ninja-90296",
     "name": "漩涡玖辛奈[少女]",
     "quality": "C",
+    "releaseDate": "2020-03-05",
     "aliases": [
       "少女玖辛奈"
     ]
@@ -2012,6 +2292,7 @@
     "id": "qq-ninja-90235",
     "name": "犬塚牙[忍界大战]",
     "quality": "B",
+    "releaseDate": "2020-02-29",
     "aliases": [
       "忍战牙",
       "忍战犬塚牙",
@@ -2022,12 +2303,14 @@
     "id": "qq-ninja-90147",
     "name": "山城青叶",
     "quality": "C",
+    "releaseDate": "2020-02-11",
     "aliases": []
   },
   {
     "id": "qq-ninja-90281",
     "name": "日向雏田[新春限定]",
     "quality": "B",
+    "releaseDate": "2020-02-06",
     "aliases": [
       "新春雏田"
     ]
@@ -2036,6 +2319,7 @@
     "id": "qq-ninja-90280",
     "name": "油女志乃[新春限定]",
     "quality": "B",
+    "releaseDate": "2020-01-16",
     "aliases": [
       "新春志乃"
     ]
@@ -2044,6 +2328,7 @@
     "id": "qq-ninja-90279",
     "name": "宇智波鼬[新春限定]",
     "quality": "A",
+    "releaseDate": "2020-01-13",
     "aliases": [
       "新春鼬"
     ]
@@ -2052,6 +2337,7 @@
     "id": "qq-ninja-90101",
     "name": "波风水门[秽土转生]",
     "quality": "S",
+    "releaseDate": "2020-01-09",
     "aliases": [
       "死水",
       "秽土水门"
@@ -2061,12 +2347,14 @@
     "id": "qq-ninja-90197",
     "name": "地陆",
     "quality": "A",
+    "releaseDate": "2019-12-26",
     "aliases": []
   },
   {
     "id": "qq-ninja-90276",
     "name": "黑土[冬日限定]",
     "quality": "B",
+    "releaseDate": "2019-12-19",
     "aliases": [
       "冬日黑土"
     ]
@@ -2075,6 +2363,7 @@
     "id": "qq-ninja-90274",
     "name": "宇智波佐助[疾风传咒印]",
     "quality": "A",
+    "releaseDate": "2019-12-13",
     "aliases": [
       "咒印鸡翅"
     ]
@@ -2083,6 +2372,7 @@
     "id": "qq-ninja-90275",
     "name": "萨姆伊[忍界大战]",
     "quality": "B",
+    "releaseDate": "2019-11-30",
     "aliases": [
       "忍战萨姆伊",
       "忍战萨摩伊"
@@ -2092,6 +2382,7 @@
     "id": "qq-ninja-90240",
     "name": "我爱罗[忍界大战]",
     "quality": "A",
+    "releaseDate": "2019-11-14",
     "aliases": [
       "忍战沙娃"
     ]
@@ -2100,6 +2391,7 @@
     "id": "qq-ninja-90268",
     "name": "日向花火[和服]",
     "quality": "B",
+    "releaseDate": "2019-10-31",
     "aliases": [
       "和服花火"
     ]
@@ -2108,6 +2400,7 @@
     "id": "qq-ninja-90200",
     "name": "鬼童丸[秽土转生]",
     "quality": "C",
+    "releaseDate": "2019-10-31",
     "aliases": [
       "秽土鬼童丸"
     ]
@@ -2116,6 +2409,7 @@
     "id": "qq-ninja-90182",
     "name": "金角·银角[秽土转生]",
     "quality": "S",
+    "releaseDate": "2019-10-13",
     "aliases": [
       "金银角",
       "金角银角",
@@ -2126,6 +2420,7 @@
     "id": "qq-ninja-90207",
     "name": "宇智波止水[忍者新秀]",
     "quality": "C",
+    "releaseDate": "2019-10-02",
     "aliases": [
       "小止水"
     ]
@@ -2134,18 +2429,21 @@
     "id": "qq-ninja-90089",
     "name": "羽高[六尾人柱力]",
     "quality": "B",
+    "releaseDate": "2019-09-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90271",
     "name": "天天[中华面点师]",
     "quality": "B",
+    "releaseDate": "2019-09-12",
     "aliases": []
   },
   {
     "id": "qq-ninja-90272",
     "name": "猿飞日斩[秽土转生]",
     "quality": "S",
+    "releaseDate": "2019-09-05",
     "aliases": [
       "死三代",
       "秽土三代"
@@ -2155,6 +2453,7 @@
     "id": "qq-ninja-90265",
     "name": "小南[夏日泳装]",
     "quality": "A",
+    "releaseDate": "2019-08-08",
     "aliases": [
       "夏日小南",
       "泳南",
@@ -2165,6 +2464,7 @@
     "id": "qq-ninja-90233",
     "name": "秋道丁次[忍界大战]",
     "quality": "A",
+    "releaseDate": "2019-07-31",
     "aliases": [
       "忍战丁次"
     ]
@@ -2173,12 +2473,14 @@
     "id": "qq-ninja-90189",
     "name": "麻布伊",
     "quality": "C",
+    "releaseDate": "2019-07-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90241",
     "name": "手鞠[忍界大战]",
     "quality": "B",
+    "releaseDate": "2019-07-25",
     "aliases": [
       "忍战手鞠"
     ]
@@ -2187,6 +2489,7 @@
     "id": "qq-ninja-90264",
     "name": "李洛克[夏日泳装]",
     "quality": "B",
+    "releaseDate": "2019-07-18",
     "aliases": [
       "夏日李",
       "泳装李"
@@ -2196,6 +2499,7 @@
     "id": "qq-ninja-90191",
     "name": "大蛇丸[晓]",
     "quality": "A",
+    "releaseDate": "2019-07-11",
     "aliases": [
       "晓蛇"
     ]
@@ -2204,6 +2508,7 @@
     "id": "qq-ninja-90246",
     "name": "猿飞阿斯玛[秽土转生]",
     "quality": "A",
+    "releaseDate": "2019-06-06",
     "aliases": [
       "秽土阿斯玛",
       "秽土老马"
@@ -2213,6 +2518,7 @@
     "id": "qq-ninja-90267",
     "name": "自来也[少年]",
     "quality": "C",
+    "releaseDate": "2019-05-31",
     "aliases": [
       "小自来也"
     ]
@@ -2221,6 +2527,7 @@
     "id": "qq-ninja-90219",
     "name": "重吾[鹰]",
     "quality": "B",
+    "releaseDate": "2019-05-31",
     "aliases": [
       "鹰重吾"
     ]
@@ -2229,6 +2536,7 @@
     "id": "qq-ninja-90098",
     "name": "长门[秽土转生]",
     "quality": "S",
+    "releaseDate": "2019-05-16",
     "aliases": [
       "秽土长门",
       "死长门"
@@ -2238,6 +2546,7 @@
     "id": "qq-ninja-90266",
     "name": "野原琳[特别护理]",
     "quality": "B",
+    "releaseDate": "2019-05-10",
     "aliases": [
       "护士琳"
     ]
@@ -2246,6 +2555,7 @@
     "id": "qq-ninja-90199",
     "name": "次郎坊[秽土转生]",
     "quality": "C",
+    "releaseDate": "2019-04-30",
     "aliases": [
       "秽土次郎坊"
     ]
@@ -2254,6 +2564,7 @@
     "id": "qq-ninja-90103",
     "name": "鬼灯幻月[二代目水影]",
     "quality": "S",
+    "releaseDate": "2019-04-28",
     "aliases": [
       "小胡子",
       "二代水影"
@@ -2263,6 +2574,7 @@
     "id": "qq-ninja-90062",
     "name": "大野木[三代目土影]",
     "quality": "S",
+    "releaseDate": "2019-04-03",
     "aliases": [
       "土影大野木",
       "三代土影"
@@ -2272,6 +2584,7 @@
     "id": "qq-ninja-90232",
     "name": "山中井野[忍界大战]",
     "quality": "B",
+    "releaseDate": "2019-03-31",
     "aliases": [
       "忍战井野"
     ]
@@ -2280,6 +2593,7 @@
     "id": "qq-ninja-90236",
     "name": "油女志乃[忍界大战]",
     "quality": "B",
+    "releaseDate": "2019-03-28",
     "aliases": [
       "忍战志乃"
     ]
@@ -2288,6 +2602,7 @@
     "id": "qq-ninja-90230",
     "name": "春野樱[百豪]",
     "quality": "A",
+    "releaseDate": "2019-03-15",
     "aliases": [
       "百豪樱"
     ]
@@ -2296,12 +2611,14 @@
     "id": "qq-ninja-90157",
     "name": "无梨甚八[忍刀七人众]",
     "quality": "B",
+    "releaseDate": "2019-02-28",
     "aliases": []
   },
   {
     "id": "qq-ninja-90263",
     "name": "波风水门[新春限定]",
     "quality": "A",
+    "releaseDate": "2019-02-03",
     "aliases": [
       "新水",
       "新春水门"
@@ -2311,6 +2628,7 @@
     "id": "qq-ninja-90262",
     "name": "漩涡玖辛奈[新春限定]",
     "quality": "B",
+    "releaseDate": "2019-01-31",
     "aliases": [
       "新春玖辛奈",
       "新春鸣妈"
@@ -2320,6 +2638,7 @@
     "id": "qq-ninja-90261",
     "name": "静音[新春限定]",
     "quality": "B",
+    "releaseDate": "2019-01-31",
     "aliases": [
       "新春静音"
     ]
@@ -2328,12 +2647,14 @@
     "id": "qq-ninja-90146",
     "name": "不知火玄间",
     "quality": "C",
+    "releaseDate": "2019-01-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90100",
     "name": "宇智波斑",
     "quality": "S",
+    "releaseDate": "2019-01-10",
     "aliases": [
       "老斑",
       "活斑"
@@ -2343,12 +2664,14 @@
     "id": "qq-ninja-90088",
     "name": "汉[五尾人柱力]",
     "quality": "B",
+    "releaseDate": "2018-12-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90228",
     "name": "香燐[冬日限定]",
     "quality": "B",
+    "releaseDate": "2018-12-21",
     "aliases": [
       "冬日香燐"
     ]
@@ -2357,6 +2680,7 @@
     "id": "qq-ninja-90079",
     "name": "长十郎",
     "quality": "B",
+    "releaseDate": "2018-11-30",
     "aliases": [
       "小长十郎"
     ]
@@ -2365,6 +2689,7 @@
     "id": "qq-ninja-90061",
     "name": "照美冥[五代目水影]",
     "quality": "A",
+    "releaseDate": "2018-11-17",
     "aliases": [
       "水影照美冥",
       "五代水影"
@@ -2374,6 +2699,7 @@
     "id": "qq-ninja-90092",
     "name": "三船",
     "quality": "A",
+    "releaseDate": "2018-11-13",
     "aliases": [
       "老三船"
     ]
@@ -2382,18 +2708,21 @@
     "id": "qq-ninja-90155",
     "name": "栗霰串丸[忍刀七人众]",
     "quality": "B",
+    "releaseDate": "2018-10-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90080",
     "name": "青",
     "quality": "C",
+    "releaseDate": "2018-10-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90227",
     "name": "君麻吕[恶灵之影]",
     "quality": "B",
+    "releaseDate": "2018-10-26",
     "aliases": [
       "恶灵君麻吕"
     ]
@@ -2402,6 +2731,7 @@
     "id": "qq-ninja-90242",
     "name": "勘九郎[忍界大战]",
     "quality": "A",
+    "releaseDate": "2018-10-12",
     "aliases": [
       "忍战勘九郎"
     ]
@@ -2410,6 +2740,7 @@
     "id": "qq-ninja-90206",
     "name": "宇智波鼬[忍者新秀]",
     "quality": "C",
+    "releaseDate": "2018-10-04",
     "aliases": [
       "新秀鼬"
     ]
@@ -2418,12 +2749,14 @@
     "id": "qq-ninja-90179",
     "name": "帕库拉",
     "quality": "B",
+    "releaseDate": "2018-09-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90223",
     "name": "日向宁次[中秋限定]",
     "quality": "B",
+    "releaseDate": "2018-09-20",
     "aliases": [
       "中秋宁次"
     ]
@@ -2432,6 +2765,7 @@
     "id": "qq-ninja-90024",
     "name": "千手柱间",
     "quality": "S",
+    "releaseDate": "2018-09-13",
     "aliases": [
       "老柱间",
       "活柱间"
@@ -2441,6 +2775,7 @@
     "id": "qq-ninja-90229",
     "name": "佐井[忍界大战]",
     "quality": "B",
+    "releaseDate": "2018-08-31",
     "aliases": [
       "忍战佐井"
     ]
@@ -2449,6 +2784,7 @@
     "id": "qq-ninja-90225",
     "name": "纲手[夏日泳装]",
     "quality": "B",
+    "releaseDate": "2018-08-29",
     "aliases": [
       "夏日纲手",
       "泳装纲手"
@@ -2458,6 +2794,7 @@
     "id": "qq-ninja-90220",
     "name": "猿飞日斩[火影继承人]",
     "quality": "A",
+    "releaseDate": "2018-08-16",
     "aliases": [
       "青年日斩",
       "青年三代"
@@ -2467,18 +2804,21 @@
     "id": "qq-ninja-90177",
     "name": "黑土",
     "quality": "B",
+    "releaseDate": "2018-07-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90144",
     "name": "神月出云",
     "quality": "C",
+    "releaseDate": "2018-07-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90059",
     "name": "宇智波佐助[万花筒写轮眼]",
     "quality": "A",
+    "releaseDate": "2018-07-19",
     "aliases": [
       "鹰佐"
     ]
@@ -2487,6 +2827,7 @@
     "id": "qq-ninja-90224",
     "name": "萨姆伊[夏日泳装]",
     "quality": "B",
+    "releaseDate": "2018-07-12",
     "aliases": [
       "泳装萨姆依",
       "泳装萨摩伊",
@@ -2498,6 +2839,7 @@
     "id": "qq-ninja-90217",
     "name": "鬼灯水月[鹰]",
     "quality": "B",
+    "releaseDate": "2018-06-30",
     "aliases": [
       "鹰水月"
     ]
@@ -2506,24 +2848,28 @@
     "id": "qq-ninja-90063",
     "name": "志村团藏",
     "quality": "A",
+    "releaseDate": "2018-06-21",
     "aliases": []
   },
   {
     "id": "qq-ninja-90226",
     "name": "我爱罗[凭依体]",
     "quality": "B",
+    "releaseDate": "2018-05-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90184",
     "name": "希",
     "quality": "C",
+    "releaseDate": "2018-05-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90173",
     "name": "小南[青蛙小队]",
     "quality": "C",
+    "releaseDate": "2018-05-31",
     "aliases": [
       "青蛙小南"
     ]
@@ -2532,6 +2878,7 @@
     "id": "qq-ninja-90060",
     "name": "艾[四代目雷影]",
     "quality": "S",
+    "releaseDate": "2018-05-18",
     "aliases": [
       "老雷影",
       "四代雷影"
@@ -2541,18 +2888,21 @@
     "id": "qq-ninja-90190",
     "name": "红莲",
     "quality": "B",
+    "releaseDate": "2018-05-11",
     "aliases": []
   },
   {
     "id": "qq-ninja-90162",
     "name": "奥摩伊",
     "quality": "B",
+    "releaseDate": "2018-04-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90096",
     "name": "迈特凯[惊门]",
     "quality": "A",
+    "releaseDate": "2018-04-19",
     "aliases": [
       "惊门凯"
     ]
@@ -2561,30 +2911,35 @@
     "id": "qq-ninja-90091",
     "name": "达鲁伊",
     "quality": "A",
+    "releaseDate": "2018-04-13",
     "aliases": []
   },
   {
     "id": "qq-ninja-90188",
     "name": "卡鲁伊",
     "quality": "C",
+    "releaseDate": "2018-03-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90149",
     "name": "佩恩[修罗道]",
     "quality": "B",
+    "releaseDate": "2018-03-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90143",
     "name": "森乃伊比喜",
     "quality": "B",
+    "releaseDate": "2018-03-29",
     "aliases": []
   },
   {
     "id": "qq-ninja-90056",
     "name": "奇拉比",
     "quality": "A",
+    "releaseDate": "2018-03-15",
     "aliases": [
       "老奇拉比"
     ]
@@ -2593,6 +2948,7 @@
     "id": "qq-ninja-90205",
     "name": "山中井野[新春限定]",
     "quality": "B",
+    "releaseDate": "2018-02-28",
     "aliases": [
       "新春井野"
     ]
@@ -2601,6 +2957,7 @@
     "id": "qq-ninja-90203",
     "name": "旗木卡卡西[新春限定]",
     "quality": "B",
+    "releaseDate": "2018-02-14",
     "aliases": [
       "新春卡卡西"
     ]
@@ -2609,6 +2966,7 @@
     "id": "qq-ninja-90204",
     "name": "犬塚牙[新春限定]",
     "quality": "B",
+    "releaseDate": "2018-02-08",
     "aliases": [
       "新春牙",
       "新春犬塚牙",
@@ -2619,6 +2977,7 @@
     "id": "qq-ninja-90154",
     "name": "佩恩[畜生道]（女）",
     "quality": "B",
+    "releaseDate": "2018-01-31",
     "aliases": [
       "女畜生道"
     ]
@@ -2627,6 +2986,7 @@
     "id": "qq-ninja-90066",
     "name": "水木[咒印]",
     "quality": "C",
+    "releaseDate": "2018-01-31",
     "aliases": [
       "咒印水木"
     ]
@@ -2635,6 +2995,7 @@
     "id": "qq-ninja-90111",
     "name": "漩涡鸣人[第四尾]",
     "quality": "B",
+    "releaseDate": "2018-01-25",
     "aliases": [
       "四尾鸣人"
     ]
@@ -2643,6 +3004,7 @@
     "id": "qq-ninja-90025",
     "name": "千手扉间",
     "quality": "S",
+    "releaseDate": "2018-01-04",
     "aliases": [
       "老二代",
       "活二"
@@ -2652,12 +3014,14 @@
     "id": "qq-ninja-90087",
     "name": "老紫[四尾人柱力]",
     "quality": "B",
+    "releaseDate": "2017-12-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90052",
     "name": "自来也[仙人模式]",
     "quality": "S",
+    "releaseDate": "2017-12-24",
     "aliases": [
       "仙自"
     ]
@@ -2666,6 +3030,7 @@
     "id": "qq-ninja-90202",
     "name": "天天[冬日限定]",
     "quality": "B",
+    "releaseDate": "2017-12-21",
     "aliases": [
       "冬日天天"
     ]
@@ -2674,26 +3039,32 @@
     "id": "qq-ninja-90124",
     "name": "绝",
     "quality": "A",
+    "releaseDate": "2017-12-14",
     "aliases": []
   },
   {
     "id": "qq-ninja-90176",
     "name": "夕日红[和服]",
     "quality": "B",
+    "releaseDate": "2017-11-30",
     "aliases": [
       "和服红"
     ]
   },
   {
     "id": "qq-ninja-90140",
-    "name": "托斯砧",
+    "name": "托斯·砧",
     "quality": "C",
-    "aliases": []
+    "releaseDate": "2017-11-30",
+    "aliases": [
+      "托斯砧"
+    ]
   },
   {
     "id": "qq-ninja-90058",
     "name": "漩涡鸣人[仙人模式]",
     "quality": "A",
+    "releaseDate": "2017-11-09",
     "aliases": [
       "仙鸣"
     ]
@@ -2702,12 +3073,14 @@
     "id": "qq-ninja-90156",
     "name": "通草野饵人[忍刀七人众]",
     "quality": "B",
+    "releaseDate": "2017-10-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90221",
     "name": "药师兜[恶灵之影]",
     "quality": "B",
+    "releaseDate": "2017-10-26",
     "aliases": [
       "恶灵兜"
     ]
@@ -2716,6 +3089,7 @@
     "id": "qq-ninja-90171",
     "name": "大蛇丸[木叶三忍]",
     "quality": "B",
+    "releaseDate": "2017-09-30",
     "aliases": [
       "木叶三忍大蛇丸"
     ]
@@ -2724,12 +3098,14 @@
     "id": "qq-ninja-90141",
     "name": "金槌",
     "quality": "C",
+    "releaseDate": "2017-09-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90174",
     "name": "神秘面具男",
     "quality": "S",
+    "releaseDate": "2017-09-14",
     "aliases": [
       "虎皮"
     ]
@@ -2738,6 +3114,7 @@
     "id": "qq-ninja-90142",
     "name": "惠比寿",
     "quality": "B",
+    "releaseDate": "2017-09-07",
     "aliases": [
       "黑色闪光"
     ]
@@ -2746,12 +3123,14 @@
     "id": "qq-ninja-90086",
     "name": "矢仓[三尾人柱力]",
     "quality": "B",
+    "releaseDate": "2017-08-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90175",
     "name": "御手洗红豆[夏日泳装]",
     "quality": "B",
+    "releaseDate": "2017-08-24",
     "aliases": [
       "夏日红豆",
       "泳装红豆"
@@ -2761,6 +3140,7 @@
     "id": "qq-ninja-90169",
     "name": "李洛克[醉拳]",
     "quality": "B",
+    "releaseDate": "2017-08-03",
     "aliases": [
       "醉拳李",
       "醉拳小李"
@@ -2770,6 +3150,7 @@
     "id": "qq-ninja-90163",
     "name": "纲手[木叶三忍]",
     "quality": "B",
+    "releaseDate": "2017-07-31",
     "aliases": [
       "木叶三忍纲手"
     ]
@@ -2778,12 +3159,14 @@
     "id": "qq-ninja-90145",
     "name": "钢子铁",
     "quality": "C",
+    "releaseDate": "2017-07-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90095",
     "name": "旗木卡卡西[万花筒写轮眼]",
     "quality": "A",
+    "releaseDate": "2017-07-20",
     "aliases": [
       "神卡"
     ]
@@ -2792,6 +3175,7 @@
     "id": "qq-ninja-90168",
     "name": "日向雏田[元气夏日]",
     "quality": "B",
+    "releaseDate": "2017-07-07",
     "aliases": [
       "夏日雏田",
       "泳装雏田"
@@ -2801,24 +3185,28 @@
     "id": "qq-ninja-90139",
     "name": "萨克镫",
     "quality": "C",
+    "releaseDate": "2017-06-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90120",
     "name": "卯月夕颜",
     "quality": "B",
+    "releaseDate": "2017-06-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90132",
     "name": "野原琳",
     "quality": "B",
+    "releaseDate": "2017-06-22",
     "aliases": []
   },
   {
     "id": "qq-ninja-90045",
     "name": "角都[地怨虞]",
     "quality": "A",
+    "releaseDate": "2017-06-16",
     "aliases": [
       "地怨虞角都"
     ]
@@ -2827,6 +3215,7 @@
     "id": "qq-ninja-90085",
     "name": "二位由木人[二尾人柱力]",
     "quality": "B",
+    "releaseDate": "2017-05-31",
     "aliases": [
       "二尾由木人"
     ]
@@ -2835,6 +3224,7 @@
     "id": "qq-ninja-90117",
     "name": "木叶丸[疾风传]",
     "quality": "B",
+    "releaseDate": "2017-05-18",
     "aliases": [
       "疾风传木叶丸"
     ]
@@ -2843,6 +3233,7 @@
     "id": "qq-ninja-90054",
     "name": "宇智波鼬[须佐能乎]",
     "quality": "S",
+    "releaseDate": "2017-05-18",
     "aliases": [
       "须佐鼬"
     ]
@@ -2851,6 +3242,7 @@
     "id": "qq-ninja-90172",
     "name": "春野樱[忍者新秀]",
     "quality": "C",
+    "releaseDate": "2017-04-30",
     "aliases": [
       "新秀樱"
     ]
@@ -2859,6 +3251,7 @@
     "id": "qq-ninja-90164",
     "name": "自来也[木叶三忍]",
     "quality": "B",
+    "releaseDate": "2017-04-30",
     "aliases": [
       "木叶三忍自来也"
     ]
@@ -2867,6 +3260,7 @@
     "id": "qq-ninja-90040",
     "name": "蝎[百机操演]",
     "quality": "A",
+    "releaseDate": "2017-04-26",
     "aliases": [
       "百机蝎"
     ]
@@ -2875,6 +3269,7 @@
     "id": "qq-ninja-90129",
     "name": "飞段[死司凭血]",
     "quality": "A",
+    "releaseDate": "2017-04-14",
     "aliases": [
       "死司飞段"
     ]
@@ -2883,6 +3278,7 @@
     "id": "qq-ninja-90170",
     "name": "大和[暗部]",
     "quality": "B",
+    "releaseDate": "2017-03-31",
     "aliases": [
       "暗部大和"
     ]
@@ -2891,6 +3287,7 @@
     "id": "qq-ninja-90094",
     "name": "宇智波止水",
     "quality": "A",
+    "releaseDate": "2017-03-23",
     "aliases": [
       "老止水"
     ]
@@ -2899,6 +3296,7 @@
     "id": "qq-ninja-90041",
     "name": "千代",
     "quality": "B",
+    "releaseDate": "2017-03-09",
     "aliases": [
       "老千代"
     ]
@@ -2907,6 +3305,7 @@
     "id": "qq-ninja-90138",
     "name": "漩涡鸣人[忍者学员]",
     "quality": "C",
+    "releaseDate": "2017-02-28",
     "aliases": [
       "学员鸣人"
     ]
@@ -2915,6 +3314,7 @@
     "id": "qq-ninja-90115",
     "name": "犬塚牙[疾风传]",
     "quality": "B",
+    "releaseDate": "2017-02-28",
     "aliases": [
       "疾风传牙",
       "疾风传犬塚牙",
@@ -2925,6 +3325,7 @@
     "id": "qq-ninja-90136",
     "name": "春野樱[新春限定]",
     "quality": "B",
+    "releaseDate": "2017-02-11",
     "aliases": [
       "新春小樱"
     ]
@@ -2933,6 +3334,7 @@
     "id": "qq-ninja-90134",
     "name": "漩涡鸣人[新春限定]",
     "quality": "B",
+    "releaseDate": "2017-01-31",
     "aliases": [
       "新春鸣人"
     ]
@@ -2941,6 +3343,7 @@
     "id": "qq-ninja-90135",
     "name": "宇智波佐助[新春限定]",
     "quality": "B",
+    "releaseDate": "2017-01-15",
     "aliases": [
       "新春佐助"
     ]
@@ -2949,24 +3352,28 @@
     "id": "qq-ninja-90055",
     "name": "佩恩[天道]",
     "quality": "S",
+    "releaseDate": "2017-01-05",
     "aliases": []
   },
   {
     "id": "qq-ninja-90072",
     "name": "月光疾风",
     "quality": "C",
+    "releaseDate": "2016-12-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90049",
     "name": "鬼灯水月",
     "quality": "B",
+    "releaseDate": "2016-12-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90026",
     "name": "猿飞日斩",
     "quality": "S",
+    "releaseDate": "2016-12-26",
     "aliases": [
       "老三代"
     ]
@@ -2975,6 +3382,7 @@
     "id": "qq-ninja-90133",
     "name": "日向雏田[冬日限定]",
     "quality": "B",
+    "releaseDate": "2016-12-22",
     "aliases": [
       "冬日雏田"
     ]
@@ -2983,6 +3391,7 @@
     "id": "qq-ninja-90077",
     "name": "手鞠[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-12-15",
     "aliases": [
       "疾风传手鞠"
     ]
@@ -2991,6 +3400,7 @@
     "id": "qq-ninja-90130",
     "name": "角都",
     "quality": "A",
+    "releaseDate": "2016-12-09",
     "aliases": [
       "晓角都"
     ]
@@ -2999,6 +3409,7 @@
     "id": "qq-ninja-90131",
     "name": "日向花火",
     "quality": "C",
+    "releaseDate": "2016-11-30",
     "aliases": [
       "小花火"
     ]
@@ -3007,6 +3418,7 @@
     "id": "qq-ninja-90116",
     "name": "油女志乃[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-11-30",
     "aliases": [
       "疾风传志乃"
     ]
@@ -3015,12 +3427,14 @@
     "id": "qq-ninja-90048",
     "name": "香燐",
     "quality": "B",
+    "releaseDate": "2016-11-24",
     "aliases": []
   },
   {
     "id": "qq-ninja-90057",
     "name": "小南",
     "quality": "A",
+    "releaseDate": "2016-11-10",
     "aliases": [
       "老小南"
     ]
@@ -3029,6 +3443,7 @@
     "id": "qq-ninja-90137",
     "name": "手鞠[镰多利]",
     "quality": "C",
+    "releaseDate": "2016-11-05",
     "aliases": [
       "镰鼬手鞠"
     ]
@@ -3037,12 +3452,14 @@
     "id": "qq-ninja-90050",
     "name": "重吾",
     "quality": "B",
+    "releaseDate": "2016-10-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90108",
     "name": "天天[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-10-27",
     "aliases": [
       "疾风传天天"
     ]
@@ -3051,6 +3468,7 @@
     "id": "qq-ninja-90044",
     "name": "飞段",
     "quality": "A",
+    "releaseDate": "2016-10-13",
     "aliases": [
       "老飞段"
     ]
@@ -3059,6 +3477,7 @@
     "id": "qq-ninja-90112",
     "name": "秋道丁次[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-10-06",
     "aliases": [
       "疾风传丁次"
     ]
@@ -3067,6 +3486,7 @@
     "id": "qq-ninja-90125",
     "name": "宇智波鼬[暗部]",
     "quality": "B",
+    "releaseDate": "2016-09-30",
     "aliases": [
       "暗部鼬"
     ]
@@ -3075,12 +3495,14 @@
     "id": "qq-ninja-90068",
     "name": "多由也",
     "quality": "C",
+    "releaseDate": "2016-09-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90011",
     "name": "波风水门",
     "quality": "S",
+    "releaseDate": "2016-09-14",
     "aliases": [
       "老水门"
     ]
@@ -3089,6 +3511,7 @@
     "id": "qq-ninja-90070",
     "name": "左近右近",
     "quality": "C",
+    "releaseDate": "2016-08-31",
     "aliases": [
       "左右近",
       "双生丸"
@@ -3098,6 +3521,7 @@
     "id": "qq-ninja-90051",
     "name": "日向雏田[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-08-31",
     "aliases": [
       "疾风传雏田"
     ]
@@ -3106,12 +3530,14 @@
     "id": "qq-ninja-90053",
     "name": "阿飞",
     "quality": "A",
+    "releaseDate": "2016-08-25",
     "aliases": []
   },
   {
     "id": "qq-ninja-90128",
     "name": "山中井野[夏日泳装]",
     "quality": "B",
+    "releaseDate": "2016-08-11",
     "aliases": [
       "夏日井野",
       "泳装井野"
@@ -3121,6 +3547,7 @@
     "id": "qq-ninja-90126",
     "name": "旗木卡卡西[暗部]",
     "quality": "B",
+    "releaseDate": "2016-07-31",
     "aliases": [
       "暗部卡卡西",
       "暗卡"
@@ -3130,12 +3557,14 @@
     "id": "qq-ninja-90067",
     "name": "鬼童丸",
     "quality": "C",
+    "releaseDate": "2016-07-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90127",
     "name": "春野樱[夏日泳装]",
     "quality": "B",
+    "releaseDate": "2016-07-21",
     "aliases": [
       "夏日樱",
       "泳装樱"
@@ -3145,6 +3574,7 @@
     "id": "qq-ninja-90038",
     "name": "迪达拉",
     "quality": "A",
+    "releaseDate": "2016-07-14",
     "aliases": [
       "晓迪"
     ]
@@ -3153,6 +3583,7 @@
     "id": "qq-ninja-90109",
     "name": "李洛克[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-07-08",
     "aliases": [
       "疾风传小李"
     ]
@@ -3161,6 +3592,7 @@
     "id": "qq-ninja-90107",
     "name": "日向宁次[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-06-30",
     "aliases": [
       "疾风传宁次"
     ]
@@ -3169,6 +3601,7 @@
     "id": "qq-ninja-90069",
     "name": "次郎坊",
     "quality": "C",
+    "releaseDate": "2016-06-30",
     "aliases": [
       "少年次郎坊"
     ]
@@ -3177,6 +3610,7 @@
     "id": "qq-ninja-90034",
     "name": "我爱罗[疾风传]",
     "quality": "A",
+    "releaseDate": "2016-06-17",
     "aliases": [
       "疾风传我爱罗"
     ]
@@ -3185,6 +3619,7 @@
     "id": "qq-ninja-90113",
     "name": "山中井野[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-06-16",
     "aliases": [
       "疾风传井野"
     ]
@@ -3193,6 +3628,7 @@
     "id": "qq-ninja-90078",
     "name": "勘九郎[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-06-08",
     "aliases": [
       "疾风传勘九郎"
     ]
@@ -3201,6 +3637,7 @@
     "id": "qq-ninja-90046",
     "name": "奈良鹿丸[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-06-08",
     "aliases": [
       "疾风传鹿丸"
     ]
@@ -3209,12 +3646,14 @@
     "id": "qq-ninja-90105",
     "name": "海野伊鲁卡",
     "quality": "C",
+    "releaseDate": "2016-05-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90043",
     "name": "大和",
     "quality": "B",
+    "releaseDate": "2016-05-31",
     "aliases": [
       "老大和"
     ]
@@ -3223,6 +3662,7 @@
     "id": "qq-ninja-90036",
     "name": "宇智波佐助[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-05-26",
     "aliases": [
       "疾风传佐助"
     ]
@@ -3231,6 +3671,7 @@
     "id": "qq-ninja-90037",
     "name": "春野樱[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-05-19",
     "aliases": [
       "疾风传小樱"
     ]
@@ -3239,6 +3680,7 @@
     "id": "qq-ninja-90039",
     "name": "蝎",
     "quality": "A",
+    "releaseDate": "2016-05-18",
     "aliases": [
       "老蝎"
     ]
@@ -3247,6 +3689,7 @@
     "id": "qq-ninja-90035",
     "name": "漩涡鸣人[疾风传]",
     "quality": "B",
+    "releaseDate": "2016-05-18",
     "aliases": [
       "疾风传鸣人"
     ]
@@ -3255,12 +3698,14 @@
     "id": "qq-ninja-90042",
     "name": "佐井",
     "quality": "B",
+    "releaseDate": "2016-04-30",
     "aliases": []
   },
   {
     "id": "qq-ninja-90021",
     "name": "大蛇丸",
     "quality": "S",
+    "releaseDate": "2016-04-30",
     "aliases": [
       "老大蛇丸"
     ]
@@ -3269,6 +3714,7 @@
     "id": "qq-ninja-90123",
     "name": "宇智波佐助[写轮眼]",
     "quality": "C",
+    "releaseDate": "2016-03-31",
     "aliases": [
       "写轮眼佐助"
     ]
@@ -3277,6 +3723,7 @@
     "id": "qq-ninja-90121",
     "name": "天天[新春风旗袍]",
     "quality": "C",
+    "releaseDate": "2016-03-31",
     "aliases": [
       "旗袍天天"
     ]
@@ -3285,6 +3732,7 @@
     "id": "qq-ninja-90076",
     "name": "漩涡玖辛奈",
     "quality": "B",
+    "releaseDate": "2016-03-31",
     "aliases": [
       "鸣妈"
     ]
@@ -3293,6 +3741,7 @@
     "id": "qq-ninja-90023",
     "name": "干柿鬼鲛",
     "quality": "A",
+    "releaseDate": "2016-03-24",
     "aliases": [
       "鬼鲛"
     ]
@@ -3301,6 +3750,7 @@
     "id": "qq-ninja-90022",
     "name": "宇智波鼬",
     "quality": "A",
+    "releaseDate": "2016-03-24",
     "aliases": [
       "晓鼬",
       "A鼬"
@@ -3310,6 +3760,7 @@
     "id": "qq-ninja-90122",
     "name": "李洛克[杜门]",
     "quality": "B",
+    "releaseDate": "2016-03-17",
     "aliases": [
       "杜门李",
       "杜门小李"
@@ -3319,18 +3770,21 @@
     "id": "qq-ninja-90071",
     "name": "静音",
     "quality": "C",
+    "releaseDate": "2016-02-29",
     "aliases": []
   },
   {
     "id": "qq-ninja-90031",
     "name": "药师兜",
     "quality": "B",
+    "releaseDate": "2016-02-29",
     "aliases": []
   },
   {
     "id": "qq-ninja-90074",
     "name": "旗木卡卡西[少年]",
     "quality": "B",
+    "releaseDate": "2016-02-19",
     "aliases": [
       "少年卡卡西"
     ]
@@ -3339,6 +3793,7 @@
     "id": "qq-ninja-90065",
     "name": "宇智波带土[少年]",
     "quality": "B",
+    "releaseDate": "2016-01-31",
     "aliases": [
       "少年带土"
     ]
@@ -3347,12 +3802,14 @@
     "id": "qq-ninja-90029",
     "name": "君麻吕",
     "quality": "B",
+    "releaseDate": "2016-01-31",
     "aliases": []
   },
   {
     "id": "qq-ninja-90020",
     "name": "勘九郎",
     "quality": "C",
+    "releaseDate": "2016-01-31",
     "aliases": [
       "小勘九郎"
     ]
@@ -3361,6 +3818,7 @@
     "id": "qq-ninja-90014",
     "name": "秋道丁次",
     "quality": "C",
+    "releaseDate": "2016-01-28",
     "aliases": [
       "小丁次"
     ]
@@ -3369,6 +3827,7 @@
     "id": "qq-ninja-90064",
     "name": "木叶丸军团",
     "quality": "C",
+    "releaseDate": "2016-01-14",
     "aliases": [
       "小木叶丸"
     ]
@@ -3377,18 +3836,21 @@
     "id": "qq-ninja-90075",
     "name": "夕日红",
     "quality": "B",
+    "releaseDate": "2016-01-07",
     "aliases": []
   },
   {
     "id": "qq-ninja-90073",
     "name": "御手洗红豆",
     "quality": "B",
+    "releaseDate": "2016-01-07",
     "aliases": []
   },
   {
     "id": "qq-ninja-90047",
     "name": "猿飞阿斯玛",
     "quality": "A",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "老马"
     ]
@@ -3397,12 +3859,14 @@
     "id": "qq-ninja-90033",
     "name": "白",
     "quality": "B",
+    "releaseDate": "2016-01-07",
     "aliases": []
   },
   {
     "id": "qq-ninja-90032",
     "name": "桃地再不斩",
     "quality": "A",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "老再不斩"
     ]
@@ -3411,6 +3875,7 @@
     "id": "qq-ninja-90030",
     "name": "君麻吕[咒印]",
     "quality": "B",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "咒印君麻吕"
     ]
@@ -3419,6 +3884,7 @@
     "id": "qq-ninja-90028",
     "name": "宇智波佐助[咒印]",
     "quality": "B",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "咒印佐助",
       "咒佐",
@@ -3429,6 +3895,7 @@
     "id": "qq-ninja-90027",
     "name": "漩涡鸣人[第一尾]",
     "quality": "B",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "一尾鸣人"
     ]
@@ -3437,6 +3904,7 @@
     "id": "qq-ninja-90019",
     "name": "手鞠",
     "quality": "C",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "小手鞠"
     ]
@@ -3445,12 +3913,14 @@
     "id": "qq-ninja-90018",
     "name": "油女志乃",
     "quality": "C",
+    "releaseDate": "2016-01-07",
     "aliases": []
   },
   {
     "id": "qq-ninja-90017",
     "name": "天天",
     "quality": "C",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "小天天"
     ]
@@ -3459,6 +3929,7 @@
     "id": "qq-ninja-90016",
     "name": "犬塚牙",
     "quality": "C",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "犬冢牙"
     ]
@@ -3467,6 +3938,7 @@
     "id": "qq-ninja-90015",
     "name": "日向宁次",
     "quality": "C",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "小宁次"
     ]
@@ -3475,6 +3947,7 @@
     "id": "qq-ninja-90013",
     "name": "迈特凯",
     "quality": "A",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "老凯"
     ]
@@ -3483,6 +3956,7 @@
     "id": "qq-ninja-90012",
     "name": "纲手",
     "quality": "S",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "老纲手"
     ]
@@ -3491,6 +3965,7 @@
     "id": "qq-ninja-90010",
     "name": "自来也",
     "quality": "S",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "老自来也"
     ]
@@ -3499,12 +3974,14 @@
     "id": "qq-ninja-90009",
     "name": "旗木卡卡西",
     "quality": "A",
+    "releaseDate": "2016-01-07",
     "aliases": []
   },
   {
     "id": "qq-ninja-90008",
     "name": "我爱罗",
     "quality": "B",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "小我爱罗"
     ]
@@ -3513,6 +3990,7 @@
     "id": "qq-ninja-90007",
     "name": "奈良鹿丸",
     "quality": "C",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "小鹿丸"
     ]
@@ -3521,6 +3999,7 @@
     "id": "qq-ninja-90006",
     "name": "日向雏田",
     "quality": "C",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "小雏田"
     ]
@@ -3529,6 +4008,7 @@
     "id": "qq-ninja-90005",
     "name": "李洛克",
     "quality": "C",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "小李"
     ]
@@ -3537,12 +4017,14 @@
     "id": "qq-ninja-90004",
     "name": "山中井野",
     "quality": "C",
+    "releaseDate": "2016-01-07",
     "aliases": []
   },
   {
     "id": "qq-ninja-90003",
     "name": "宇智波佐助",
     "quality": "C",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "二柱子"
     ]
@@ -3551,6 +4033,7 @@
     "id": "qq-ninja-90002",
     "name": "春野樱",
     "quality": "C",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "小樱"
     ]
@@ -3559,6 +4042,7 @@
     "id": "qq-ninja-90001",
     "name": "漩涡鸣人",
     "quality": "C",
+    "releaseDate": "2016-01-07",
     "aliases": [
       "小鸣人"
     ]

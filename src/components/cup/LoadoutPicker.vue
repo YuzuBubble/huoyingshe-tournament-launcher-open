@@ -121,7 +121,7 @@ function slotLabel(kind: Kind, index: number) {
         <div v-for="index in SLOTS" :key="index" class="slot" :class="{ active: isActive(kind, index), filled: !!entryAt(kind, index) }">
           <button type="button" class="slot-button pressable" :data-slot="`${kind}-${index}`" :aria-pressed="isActive(kind, index)" :aria-label="slotLabel(kind, index)" :disabled="disabled" @click="activate(kind, index)">
             <span class="slot-icon">
-              <NinjaPortrait v-if="entryAt(kind, index)" :name="shortName(entryAt(kind, index)!.name)" />
+              <NinjaPortrait v-if="entryAt(kind, index)" :asset-id="entryAt(kind, index)!.id" :name="shortName(entryAt(kind, index)!.name)" />
               <Icon v-else name="plus" :size="20" />
             </span>
             <strong class="slot-name">{{ entryAt(kind, index)?.name ?? '待选择' }}</strong>
@@ -141,7 +141,7 @@ function slotLabel(kind: Kind, index: number) {
       <div class="tiles">
         <button v-for="entry in palette" :key="entry.id" type="button" class="tile pressable" :class="{ chosen: slotOf(entry.id) >= 0 }"
           :aria-pressed="slotOf(entry.id) >= 0" :aria-label="`${LABEL[active.kind]} ${entry.name}`" :title="entry.name" :disabled="disabled" @click="pick(entry.id, $event)">
-          <span class="tile-icon"><NinjaPortrait :name="shortName(entry.name)" /><span v-if="slotOf(entry.id) >= 0" class="tile-badge tabular" aria-hidden="true">{{ slotOf(entry.id) + 1 }}</span></span>
+          <span class="tile-icon"><NinjaPortrait :asset-id="entry.id" :name="shortName(entry.name)" /><span v-if="slotOf(entry.id) >= 0" class="tile-badge tabular" aria-hidden="true">{{ slotOf(entry.id) + 1 }}</span></span>
           <span class="tile-name">{{ entry.name }}</span>
         </button>
       </div>

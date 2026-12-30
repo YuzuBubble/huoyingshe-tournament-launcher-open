@@ -3,7 +3,7 @@ import { ApiError, request } from '../api';
 import { GameControl, isNative } from '../native';
 import { forget, store, stored } from '../lib/storage';
 import type { EventListItem, RefereeRoom, Snapshot, TournamentConfig, UnchangedSnapshot, User } from '../types';
-import { syncServerTime } from './clock';
+import { serverNow, syncServerTime } from './clock';
 import { busy, run, setRecovery, toast } from './feedback';
 import { forgetToken, normaliseServer, registrationCodeRequired, rememberServer, rememberToken, server, token, user } from './session';
 
@@ -46,7 +46,10 @@ export async function refresh(force = false) {
     try {
       if (requestedEvent) {
         // `since` asks for a 135-byte summary when nothing changed; a forced refresh always takes the full snapshot.
-        const since = !force && snapshot.value?.event.id === requestedEvent ? `?since=${snapshot.value.version}` : '';
+        // A new release can become eligible at midnight without changing the stored event revision.
+        const day = (ms: number) => Math.floor((ms + 8 * 3600_000) / 86_400_000);
+        const newDay = snapshot.value?.bpConfig?.canConfigure && day(snapshot.value.serverTime) !== day(serverNow.value);
+        const since = !force && !newDay && snapshot.value?.event.id === requestedEvent ? `?since=${snapshot.value.version}` : '';
         const value = await request<Snapshot | UnchangedSnapshot>(server.value, `/events/${requestedEvent}${since}`, requestedToken);
         if (eventId.value !== requestedEvent || token.value !== requestedToken) return;
         if ('unchanged' in value) {

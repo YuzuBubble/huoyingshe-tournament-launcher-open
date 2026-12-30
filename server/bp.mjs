@@ -12,9 +12,21 @@ const publicBanNames = event => event.tournament ? (event.cupRules?.publicBans ?
 const publicKeys = event => new Set(publicBanNames(event).map(canonicalNinja));
 const technicalKeys = (event) => new Set((event.cupRules?.technicalBans || []).map(canonicalNinja));
 const isForbidden = (entry, keys) => entryNames(entry).some((name) => keys.has(name));
-export function initBpConfig() {
-  return { mode: 'arena-v1', pool: defaultPool.map(storedEntry), confirmedAt: null, confirmedBy: null, loadoutCatalogVersion: loadoutCatalog.version,
-    source: 'builtin', sourceCatalog: '随项目附带的文字忍者名单，赛前由裁判核对' };
+// Release dates are calendar days in mainland China, independent of the server's OS timezone.
+const chinaDay = now => new Date(now + 8 * 3600_000).toISOString().slice(0, 10);
+function releasedPool(now) {
+  const today = chinaDay(now);
+  return defaultPool.filter(ninja => ninja.releaseDate <= today);
+}
+function additionsFor(config, now) {
+  const known = new Set(config.pool.map(ninja => ninja.id));
+  return releasedPool(now).filter(ninja => !known.has(ninja.id));
+}
+const sourceLabel = latest => latest ? `内置名单 · 最近上架日期 ${latest.releaseDate}` : '内置名单';
+export function initBpConfig(now = Date.now()) {
+  const released = releasedPool(now);
+  return { mode: 'arena-v1', pool: released.map(storedEntry), confirmedAt: null, confirmedBy: null, loadoutCatalogVersion: loadoutCatalog.version,
+    source: 'builtin', sourceCatalog: sourceLabel(released[0]) };
 }
 export function fixedCupRules(publicBans = PUBLIC_BANS) {
   return { phase: 'locked', candidates: [], votes: {}, nominationDeadline: null, votingDeadline: null,
@@ -130,10 +142,26 @@ export function applyBpAction(event, user, input, now) {
     event.bpConfig.confirmedAt = null; event.bpConfig.confirmedBy = null;
     return `裁判更新 ${selected.length} 项公共禁用，等待重新核对规则`;
   }
-  if (['bp-configure-pool', 'bp-confirm-pool'].includes(input.type)) {
+  if (['bp-configure-pool', 'bp-confirm-pool', 'bp-refresh-pool'].includes(input.type)) {
     requireStaff(event, user.id);
     check(event.status === 'lobby' && !event.cup.locked, '忍者池只允许在赛前封盘前修改');
-    if (!isArena(event)) { event.bpConfig = initBpConfig(); event.cupRules = fixedCupRules(); }
+    if (!isArena(event)) {
+      event.bpConfig = initBpConfig(now);
+      event.cupRules = fixedCupRules();
+      if (input.type === 'bp-refresh-pool') return '已改用选手 BP，请重新核对内置忍者池';
+    }
+    if (input.type === 'bp-refresh-pool') {
+      const config = event.bpConfig;
+      check(config.source === 'builtin', '自定义忍者池请由裁判手动编辑', 'BP_CUSTOM_POOL');
+      const additions = additionsFor(config, now);
+      check(additions.length && Array.isArray(input.expectedIds) && input.expectedIds.length === additions.length
+        && additions.every((ninja, i) => ninja.id === input.expectedIds[i]), '待补入名单已变化，请刷新后重新核对', 'BP_CATALOG_CHANGED');
+      // Retain previous names and aliases, including the exact identities used by existing bans.
+      config.pool.unshift(...additions.map(storedEntry));
+      config.sourceCatalog = sourceLabel(releasedPool(now)[0]);
+      config.confirmedAt = null; config.confirmedBy = null;
+      return `裁判补入 ${additions.map(ninja => ninja.name).join('、')}，等待重新核对忍者池`;
+    }
     if (input.type === 'bp-configure-pool') {
       check(Array.isArray(input.names) && input.names.length >= 1 && input.names.length <= 600, '忍者池须包含 1–600 个完整名称', 'INVALID_INPUT', 400);
       const names = input.names.map((name) => text(name, '忍者完整名称及形态', 1, 80).normalize('NFKC'));
@@ -145,14 +173,17 @@ export function applyBpAction(event, user, input, now) {
         if (!matches.some((match) => match.id === entry.id)) matches.push(entry);
         lookup.set(name, matches);
       }
-      event.bpConfig.pool = names.map((name) => {
+      const today = chinaDay(now);
+      const pool = names.map((name) => {
         const matches = lookup.get(canonicalNinja(name)) || [];
         check(matches.length <= 1, `名称 ${name} 对应多个形态，请使用带完整形态的名称`, 'INVALID_INPUT', 400);
         const known = matches[0];
+        if (known) check(known.releaseDate <= today, `${known.name} 将于 ${known.releaseDate} 开放`, 'BP_NOT_RELEASED', 400);
         // A recognized alias retains the official identity and full form name, including fixed-ban matching.
         return known ? storedEntry(known) : { id: `custom-${hash(canonicalNinja(name)).slice(0, 24)}`, name };
       });
-      check(new Set(event.bpConfig.pool.map((entry) => entry.id)).size === names.length, '忍者池包含同一忍者的不同别名', 'INVALID_INPUT', 400);
+      check(new Set(pool.map((entry) => entry.id)).size === names.length, '忍者池包含同一忍者的不同别名', 'INVALID_INPUT', 400);
+      event.bpConfig.pool = pool;
       event.bpConfig.source = 'custom'; event.bpConfig.sourceCatalog = '裁判赛前导入并核对的本届忍者池';
       event.bpConfig.confirmedAt = null; event.bpConfig.confirmedBy = null;
       return `裁判更新 ${names.length} 名忍者，等待重新核对确认`;
@@ -203,11 +234,14 @@ export function applyBpAction(event, user, input, now) {
   }
   check(false, '不支持的 BP 操作', 'UNKNOWN_ACTION', 400);
 }
-export function bpSnapshot(event, user) {
+export function bpSnapshot(event, user, now = Date.now()) {
   if (!isArena(event)) return {};
   const config = event.bpConfig; const round = event.round; const match = matchOf(event);
   const bpConfig = { ...config, pool: config.pool.map(({ id, name, quality }) => ({ id, name, ...(quality ? { quality } : {}) })), publicBans: [...publicBanNames(event)], canConfigure: isStaff(event, user.id) && event.status === 'lobby' && !event.cup.locked,
     minimumPoolSize: minimumPoolSize(event), availableCount: bpAvailableCount(event), loadoutCatalogVersion: loadoutCatalog.version, alternatingPicks: true };
+  if (bpConfig.canConfigure && config.source === 'builtin') {
+    bpConfig.poolAdditions = additionsFor(config, now).map(({ id, name, quality, releaseDate }) => ({ id, name, quality, releaseDate }));
+  }
   if (!round || !match) return { bpConfig, bp: null };
   const state = round.bp; const step = stepOf(round); const mySide = match.players.indexOf(user.id); const { bans, used } = currentForbidden(event);
   const status = !state ? 'waiting_ready' : state.completedAt ? 'complete' : step?.action === 'BAN' ? 'banning' : step ? 'picking' : 'loadout';

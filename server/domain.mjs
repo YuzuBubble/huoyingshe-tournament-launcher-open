@@ -66,7 +66,7 @@ export function createEvent(input, user, now) {
   return {
     id: id(), name, format: input.format, bestOf: tournament?.regularBestOf ?? input.bestOf, countdownSeconds,
     ...(tournament ? { tournament } : {}), ...(cup ? { cup } : {}),
-    ...(tournament?.bpEnabled ? { cupRules: fixedCupRules([]), bpConfig: initBpConfig() } : {}),
+    ...(tournament?.bpEnabled ? { cupRules: fixedCupRules([]), bpConfig: initBpConfig(now) } : {}),
     status: 'lobby', paused: false, pauseReason: '', revision: 1, createdAt: now,
     ownerId: user.id, members: { [user.id]: 'owner' },
     joinCode: randomBytes(5).toString('hex').toUpperCase(), refereeCode: randomBytes(7).toString('hex').toUpperCase(),
@@ -443,7 +443,7 @@ export function snapshot(event, user, now, audit = []) {
   }
   return {
     serverTime: now, version: event.revision, pollAfterMs: pollAfterMs(event),
-    ...(event.cup ? { cup: snapshotCup(event, user), ...cupRulesSnapshot(event, user, now), ...bpSnapshot(event, user) } : {}),
+    ...(event.cup ? { cup: snapshotCup(event, user), ...cupRulesSnapshot(event, user, now), ...bpSnapshot(event, user, now) } : {}),
     event: { id: event.id, name: event.name, format: event.format, bestOf: event.bestOf, countdownSeconds: event.countdownSeconds,
       status: event.status, paused: event.paused, pauseReason: event.pauseReason, ownerId: event.ownerId, joinCode: event.joinCode,
       ...(event.tournament ? { tournament: event.tournament } : {}),

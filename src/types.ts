@@ -36,6 +36,7 @@ export interface RoundPreparation {
 export interface BpNinja { id: string; name: string; quality?: string; aliases?: string[] }
 export interface BpConfig {
   loadoutCatalogVersion?: string; alternatingPicks?: boolean;
+  poolAdditions?: (BpNinja & { releaseDate: string })[];
   mode: 'arena-v1'; pool: BpNinja[]; publicBans: string[]; confirmedAt: number | null;
   source: 'builtin' | 'custom'; sourceCatalog: string; canConfigure: boolean; minimumPoolSize: number; availableCount: number;
 }

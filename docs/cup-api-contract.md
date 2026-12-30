@@ -46,6 +46,7 @@ TeamMatch：`{id,code,bracket:'upper'|'lower'|'final'|'reset',stage:number,index
 BP 继续走同一赛事、账号和 actions 版本校验，无第二个登录或 Supabase 房间。
 
 - `bp-configure-pool {names:string[]}`：举办方／裁判，仅大厅未封盘；完整名一行一项，1–600 项；保留已知官方身份、拒绝等价名称和别名重复，修改后清除确认。
+- `bp-refresh-pool {expectedIds:string[]}` 仅向未封盘的内置池补入服务端给出的 `bpConfig.poolAdditions`。按北京时间筛选已到日期的条目，保留原有公共和技术禁用，清空核对状态。已有赛事不会自动更新。未启用新版 BP 的旧大厅可直接调用，无需传 ID。
 - `bp-confirm-pool`：举办方／裁判赛前确认池。旧未封盘赛事也可由此主动切换到默认新 BP。`bp-configure-pool` 同样能升级旧大厅，进行中赛事不可升级。
 - `bp-select {ninjaId}`：仅本局轮到行动的本人，一次一名；禁止裁判或队长代选。当前阶段决定禁用还是选择，客户端不能指定行动方、阶段或跳步。
 - `bp-submit-loadout {scrollIds,summonIds}`：忍者全部选完后，本人按顺序锁定三项秘卷和三项通灵。双方完成后同时公开，裁判即可取码。

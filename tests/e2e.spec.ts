@@ -98,8 +98,11 @@ async function prepareArenaGameInUi(judge: Page, pages: Page[], eventId: string)
       const first = state.bpConfig.pool.find((entry: { quality?: string }) => entry.quality === 'S');
       await expect(visible(page, '.ninja-card').first()).toHaveAttribute('aria-label', `选择 ${first.name}`);
     }
-    const ninja = state.bpConfig.pool.find((entry: { id: string }) => !state.bp.unavailable[entry.id]);
-    await page.getByLabel('搜索忍者', { exact: true }).fill(ninja.name);
+    const target = actions === 1 ? 'qq-ninja-90556' : actions === 5 ? 'qq-ninja-90553' : '';
+    const ninja = state.bpConfig.pool.find((entry: { id: string }) => !state.bp.unavailable[entry.id]
+      && (target ? entry.id === target : entry.id !== 'qq-ninja-90553'));
+    const query = actions === 1 ? '尾兽 金角' : actions === 5 ? '永夜 扉间' : ninja.name;
+    await page.getByLabel('搜索忍者', { exact: true }).fill(query);
     const card = page.getByRole('button', { name: `选择 ${ninja.name}`, exact: true });
     await expect(card).toBeEnabled();
     await card.click();
@@ -451,6 +454,15 @@ test('通用团队擂台：选手轮流BP、刷新恢复、裁判后置取码与
     await judge.setViewportSize({ width: 390, height: 844 });
     await assertNoOverflow(judge);
     await judge.screenshot({ path: resolve(screenshots, 'mobile-cup-teams.png') });
+    await judge.getByRole('button', { name: /查看完整忍者池/ }).click();
+    const search = judge.getByLabel('搜索名单中的忍者', { exact: true });
+    await search.fill('永夜 扉间');
+    await expect(judge.locator('.pool-list li')).toHaveCount(1);
+    await expect(judge.locator('.pool-list li')).toContainText('千手扉间[永夜逐光]');
+    await search.fill('侠柱');
+    await expect(judge.locator('.pool-list li')).toContainText('千手柱间[侠隐江湖]');
+    await assertNoOverflow(judge);
+    await judge.getByRole('button', { name: '完成核对' }).click();
     await judge.setViewportSize({ width: 1440, height: 1000 });
 
     await expect(judge.getByText('本届未指定公共禁用。', { exact: true }).filter({ visible: true })).toBeVisible();

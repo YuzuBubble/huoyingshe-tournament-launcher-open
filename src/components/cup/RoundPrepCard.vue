@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, useId, watch } from 'vue';
-import builtinPool from '../../../shared/bp-default-pool.json';
+import { ninjaQuery, recentReleases, searchablePool } from './ninja-catalog';
 import loadoutCatalog from '../../../shared/loadout-catalog.json';
 import { serverNow } from '../../stores/clock';
 import { action, connected, snapshot } from '../../stores/event';
@@ -15,8 +15,9 @@ import Tag from '../../ui/Tag.vue';
 import TextField from '../../ui/TextField.vue';
 import LegacyRoundPrepCard from './LegacyRoundPrepCard.vue';
 import LoadoutPicker from './LoadoutPicker.vue';
+import { bpIcon } from './bp-icons';
 import NinjaPortrait from './NinjaPortrait.vue';
-import { QUALITIES, byQuality, isQuality } from './quality';
+import { QUALITIES, isQuality } from './quality';
 
 /** Every BP step shares one 60-second turn (BAN_TURN_MS in shared/bp-rules.mjs); only used to draw the time bar. */
 const TURN_MS = 60_000;
@@ -27,10 +28,7 @@ const SHORT_REASON: Record<string, string> = { 公共禁用: '公禁', 技术禁
 const uid = useId();
 const bp = computed(() => snapshot.value?.bp);
 const config = computed(() => snapshot.value?.bpConfig);
-const builtinById = new Map(builtinPool.map(ninja => [ninja.id, ninja]));
-// Names and eligibility come from this event; bundled display metadata avoids repeating image URLs in every poll.
-// Highest in-game grade first (S → A → B → C), each grade keeping the catalogue's newest-first order.
-const pool = computed(() => byQuality((config.value?.pool ?? []).map(ninja => ({ ...builtinById.get(ninja.id), ...ninja }))));
+const pool = computed(() => searchablePool(config.value?.pool ?? []));
 type Ninja = (typeof pool.value)[number];
 const byId = computed(() => new Map(pool.value.map(ninja => [ninja.id, ninja])));
 const ninjaName = (id: string) => byId.value.get(id)?.name || id;
@@ -44,6 +42,8 @@ const selectedId = ref('');
 const search = ref('');
 const quality = ref('');
 const availableOnly = ref(false);
+const recentOnly = ref(false);
+const recent = computed(() => recentReleases(snapshot.value?.serverTime ?? serverNow.value));
 const visibleCount = ref(BATCH);
 const scrollIds = ref<string[]>(['', '', '']);
 const summonIds = ref<string[]>(['', '', '']);
@@ -75,12 +75,12 @@ const qualityOptions = computed(() => [{ value: '', label: '全部' },
   ...QUALITIES.filter(grade => pool.value.some(ninja => ninja.quality === grade)).map(grade => ({ value: grade, label: `${grade} 级` }))]);
 const gradeOf = (ninja: Ninja) => isQuality(ninja.quality) ? ninja.quality : '';
 const gradeLabel = (grade: string) => grade ? `${grade} 级忍者` : '未标注评级';
-const normalize = (value: string) => value.normalize('NFKC').replace(/[\s【】\[\]·・]/g, '').toLocaleLowerCase();
 const filtered = computed(() => {
-  const query = normalize(search.value);
+  const matches = ninjaQuery(search.value);
   return pool.value.filter(ninja => (!quality.value || ninja.quality === quality.value)
     && (!availableOnly.value || !blocked(ninja.id))
-    && (!query || [ninja.name, ...(ninja.aliases ?? [])].some(name => normalize(name).includes(query))));
+    && (!recentOnly.value || recent.value(ninja))
+    && matches(ninja));
 });
 const availableTotal = computed(() => pool.value.filter(ninja => !blocked(ninja.id)).length);
 /** The sorted list cut into its runs of one grade, limited to the cards rendered so far; totals count every match. */
@@ -139,7 +139,7 @@ const barTitle = computed(() => {
 });
 watch(() => bp.value?.phaseKey, () => { selectedId.value = ''; });
 watch(() => round.value?.id, () => { selectedId.value = ''; search.value = ''; scrollIds.value = ['', '', '']; summonIds.value = ['', '', '']; });
-watch([search, quality, availableOnly], () => { visibleCount.value = BATCH; });
+watch([search, quality, availableOnly, recentOnly], () => { visibleCount.value = BATCH; });
 watch(() => !!selectedId.value && !!blocked(selectedId.value), taken => { if (taken) selectedId.value = ''; });
 
 const more = ref<HTMLElement | null>(null);
@@ -198,27 +198,33 @@ async function submitLoadout() {
         <article v-for="(side, index) in bp.sides" :key="side.playerId" class="player-panel" :class="{ red: index === 1, acting: drafting && bp.side === index }" :aria-label="`${index === 0 ? '蓝方' : '红方'}阵容`">
           <header><span class="side-label">{{ index === 0 ? '蓝方' : '红方' }}</span><h3>{{ side.name }}</h3><Tag v-if="bp.mySide === index">我</Tag></header>
           <div class="banned-row"><span class="row-label">禁用</span>
-            <ul v-if="side.bans.length" class="ban-list"><li v-for="id in side.bans" :key="id"><span class="mini"><NinjaPortrait :name="ninjaName(id)" /></span>{{ ninjaName(id) }}</li></ul>
+            <ul v-if="side.bans.length" class="ban-list"><li v-for="id in side.bans" :key="id"><span class="mini"><NinjaPortrait :asset-id="id" :name="ninjaName(id)" /></span>{{ ninjaName(id) }}</li></ul>
             <span v-else>暂无</span>
           </div>
           <ol class="picks" aria-label="忍者出场顺序">
             <li v-for="slot in 3" :key="slot" :class="{ filled: side.picks[slot - 1] }"><span class="slot-index">{{ slot }}</span>
-              <NinjaPortrait v-if="side.picks[slot - 1]" :name="ninjaName(side.picks[slot - 1]!)" />
+              <NinjaPortrait v-if="side.picks[slot - 1]" :asset-id="side.picks[slot - 1]" :name="ninjaName(side.picks[slot - 1]!)" />
               <span v-else class="empty-slot">待选</span><strong>{{ side.picks[slot - 1] ? ninjaName(side.picks[slot - 1]!) : '—' }}</strong>
-              <small v-if="canViewLoadout(side, index) && scrollName(side, slot - 1)" class="pick-scroll">{{ scrollName(side, slot - 1) }}</small>
+              <small v-if="canViewLoadout(side, index) && scrollName(side, slot - 1)" class="pick-scroll">
+                <img v-if="bpIcon(side.scrollIds?.[slot - 1])" class="equipment-icon" :src="bpIcon(side.scrollIds?.[slot - 1])" alt="" />{{ scrollName(side, slot - 1) }}
+              </small>
             </li>
           </ol>
           <p v-if="bp.status === 'loadout'" class="muted loadout-wait">{{ side.loadoutSubmitted ? '秘卷与通灵已确认' : '秘卷与通灵待确认' }}</p>
-          <dl v-if="canViewLoadout(side, index)" class="loadout"><div v-if="!side.scrollIds?.length"><dt>秘卷</dt><dd>{{ side.scroll }}</dd></div><div><dt>通灵</dt><dd>{{ side.summon }}</dd></div></dl>
+          <dl v-if="canViewLoadout(side, index)" class="loadout"><div v-if="!side.scrollIds?.length"><dt>秘卷</dt><dd>{{ side.scroll }}</dd></div><div><dt>通灵</dt><dd>
+              <span v-if="side.summonIds?.some(id => bpIcon(id))" class="summon-icons" aria-hidden="true">
+                <template v-for="id in side.summonIds" :key="id"><img v-if="bpIcon(id)" class="equipment-icon" :src="bpIcon(id)" alt="" /></template>
+              </span>{{ side.summon }}</dd></div></dl>
         </article>
       </div>
       <template v-if="drafting">
         <div class="pool-tools">
-          <TextField v-model="search" label="搜索忍者" type="search" maxlength="80" help="支持名称、形态及别名" />
+          <TextField v-model="search" label="搜索忍者" type="search" maxlength="80" help="支持名称、形态和别名，可输入「永夜 扉间」" />
           <TabRow v-if="qualityOptions.length > 2" v-model="quality" :options="qualityOptions" label="按游戏评级筛选忍者" />
           <div class="filters">
             <label class="available-filter"><input v-model="availableOnly" type="checkbox" class="check" />只看可选</label>
-            <span class="pool-count tabular">{{ availableOnly || search || quality ? `${filtered.length} 名` : `可选 ${availableTotal} · 共 ${pool.length} 名` }}</span>
+            <label v-if="recentOnly || pool.some(recent)" class="available-filter"><input v-model="recentOnly" type="checkbox" class="check" />近 60 天上架</label>
+            <span class="pool-count tabular">{{ availableOnly || search || quality || recentOnly ? `${filtered.length} 名` : `可选 ${availableTotal} · 共 ${pool.length} 名` }}</span>
           </div>
         </div>
         <div class="pool" role="group" aria-label="忍者池">
@@ -228,7 +234,7 @@ async function submitLoadout() {
               <button v-for="ninja in group.ninjas" :key="ninja.id" type="button" class="ninja-card pressable" :class="{ selected: selectedId === ninja.id, blocked: cardStates.has(ninja.id), ban: bp.action === 'BAN' }"
                 :disabled="!canChoose || cardStates.has(ninja.id)" :aria-pressed="selectedId === ninja.id" :aria-label="`选择 ${ninja.name}`"
                 :title="cardStates.get(ninja.id) ? `${ninja.name}：${cardStates.get(ninja.id)!.reason}` : ninja.name" @click="toggle(ninja.id, $event)">
-                <span class="ninja-picture"><NinjaPortrait :name="ninja.name" />
+                <span class="ninja-picture"><NinjaPortrait :asset-id="ninja.id" :name="ninja.name" />
                   <span v-if="ninja.quality" class="quality-tag" :class="`q-${ninja.quality}`">{{ ninja.quality }}</span>
                   <span v-if="cardStates.get(ninja.id)" class="state-strip" :class="cardStates.get(ninja.id)!.tone">{{ cardStates.get(ninja.id)!.text }}</span>
                   <span v-else-if="selectedId === ninja.id" class="state-strip pending">{{ bp.action === 'BAN' ? '待禁用' : '待选择' }}</span>
@@ -238,7 +244,7 @@ async function submitLoadout() {
             </div>
           </section>
         </div>
-        <p v-if="!filtered.length" class="empty">没有匹配的忍者，请调整搜索或筛选。</p>
+        <div v-if="!filtered.length" class="empty">没有匹配的忍者。<MiButton small @click="search = ''; quality = ''; recentOnly = false; availableOnly = false">清空筛选</MiButton></div>
         <div v-if="filtered.length > visibleCount" ref="more" class="more"><MiButton small @click="showMore">显示更多（还剩 {{ filtered.length - visibleCount }} 名）</MiButton></div>
       </template>
       <section v-if="needLoadout && mySide" class="loadout-form" :aria-labelledby="`${uid}-loadout`">
@@ -248,7 +254,7 @@ async function submitLoadout() {
       <!-- Before the rules and records in reading order, so Tab reaches it right after the choices; it still sticks while they scroll. -->
       <div v-if="drafting || needLoadout" class="action-bar" :class="{ mine: needLoadout || myTurn, ban: drafting && bp.action === 'BAN', urgent: drafting && urgent }">
         <span v-if="drafting && remainingMs !== null" class="time-track" aria-hidden="true"><span :style="{ transform: `scaleX(${timeFraction})` }" /></span>
-        <span v-if="myTurn && selected" class="bar-portrait"><NinjaPortrait :name="selected.name" /></span>
+        <span v-if="myTurn && selected" class="bar-portrait"><NinjaPortrait :asset-id="selected.id" :name="selected.name" /></span>
         <div class="bar-copy" :class="{ solo: !barTitle }" aria-live="polite"><span class="bar-eyebrow">{{ barEyebrow }}</span><strong v-if="barTitle">{{ barTitle }}</strong></div>
         <span v-if="drafting && seconds !== null" class="bar-timer tabular" :class="{ urgent }" aria-hidden="true">{{ paused ? '暂停' : `${seconds}s` }}</span>
         <MiButton v-if="myTurn" ref="confirmButton" :variant="bp.action === 'BAN' ? 'danger' : 'primary'" :disabled="!canChoose || !selected || !!blocked(selectedId)" @click="submitSelection">{{ bp.action === 'BAN' ? '确认禁用' : '确认选择' }}</MiButton>
@@ -280,6 +286,9 @@ async function submitLoadout() {
 .mini { width: 18px; flex: 0 0 18px; }.mini :deep(.portrait) { border-radius: 5px; filter: grayscale(1); }.mini :deep(.portrait > span) { font-size: 8px; letter-spacing: 0; }
 .picks { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }.picks li { position: relative; min-width: 0; }.slot-index { position: absolute; top: 2px; left: 2px; z-index: 1; font-size: 9px; color: var(--on-primary); background: var(--side-accent); min-width: 14px; border-radius: 4px; text-align: center; padding: 1px; }
 .empty-slot { display: grid; place-items: center; width: 100%; aspect-ratio: 1; border-radius: 8px; border: 1px dashed var(--divider); background: var(--field); color: var(--field-label); font-size: 10px; }.picks strong { display: block; font-size: 11px; font-weight: var(--w-medium); overflow-wrap: anywhere; line-height: 1.4; margin-top: 4px; }.picks :deep(.portrait > span) { font-size: 12px; }
+.equipment-icon { display: inline-block; width: 22px; height: 22px; object-fit: contain; border-radius: 5px; vertical-align: middle; }
+.pick-scroll .equipment-icon { display: block; margin: 4px auto 2px; }
+.summon-icons { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 3px; }
 .pick-scroll { display: block; margin-top: 2px; font-size: 10px; line-height: 1.35; color: var(--summary); overflow-wrap: anywhere; }
 .loadout { margin-top: 10px; display: grid; gap: 5px; font-size: 11px; line-height: 1.5; }.loadout div { display: grid; grid-template-columns: auto 1fr; gap: 6px; }.loadout dt { color: var(--summary); }.loadout dd { margin: 0; overflow-wrap: anywhere; }.loadout-wait { font-size: 11px; margin-top: 8px; }
 .pool-tools { padding: 4px 16px 6px; display: grid; gap: 10px; }

@@ -34,6 +34,7 @@ Node.js 22.13+，SQLite 持久化，默认监听 `127.0.0.1:8787`。生产构建
 - 通用火影赛封盘后，举办方可通过 actions 的 `cup-set-times` 一次提交所有未完成对阵的 `times:[{teamMatchId,scheduledAt}]`，跳过轮空、跳过场次和外部补赛。时间为 Unix 毫秒。空数组恢复默认顺序。首次设置和清空仅限举办方，有排期后裁判也可批量更新或使用 `cup-adjust-time` 提交单个 `teamMatchId,scheduledAt`。旧排期版本会被拒绝。
 - `cup.fixedTimes` 表示有手动时间，`cup.plannedRooms` 标识旧版固定双场预排。时间和场地分别存于 `cup.teamMatches[].scheduledAt` 和 `room`。时间不触发自动开赛，也不限制提前开赛。
 
+
 Snapshot 结构：
 
 ```text
@@ -152,6 +153,7 @@ Snapshot 结构：
 bpConfig: {
   mode:'arena-v1',
   pool:[{id,name,quality?:'S'|'A'|'B'|'C'}],
+  poolAdditions?:[{id,name,quality,releaseDate}],
   confirmedAt:number|null, confirmedBy:userId|null,
   source:'builtin'|'custom', sourceCatalog:string,
   publicBans:string[], canConfigure:boolean,
@@ -190,6 +192,7 @@ bp: {
 | type | 参数 | 权限与结果 |
 | --- | --- | --- |
 | `bp-configure-pool` | `names:string[]` | 裁判／举办方，仅大厅未封盘；1–600 个完整名称、每项 1–80 字符。替换本届池、清空确认，需要再次核对。旧大厅可由此升级新版。 |
+| `bp-refresh-pool` | `expectedIds:string[]` | 仅限未封盘大厅的举办方和裁判。按 `bpConfig.poolAdditions` 的顺序传入全部新增 ID。服务端按北京时间重新核验，差异不符时返回 `BP_CATALOG_CHANGED`。保留禁用设置，清除确认。自定义池不支持此操作。尚未启用新版 BP 的旧大厅可不传 ID，直接启用内置名单，随后核对。 |
 | `bp-confirm-pool` | 无 | 裁判／举办方，仅大厅未封盘；扣除公共／技术禁用后须达到 `bpConfig.minimumPoolSize`。旧大厅直接调用采用内置官方池和原公共禁用。 |
 | `bp-select` | `ninjaId:string` | 仅当前小局且轮到行动的本人；一次提交一个忍者，服务端推导 BAN 或 PICK，不能由客户端指定跳步。 |
 | `bp-configure-public-bans` | `names:string[]` | 只用于启用 BP 的通用赛事。裁判赛前设置 0–32 项公共禁用，保存后重新核对忍者池。 |
