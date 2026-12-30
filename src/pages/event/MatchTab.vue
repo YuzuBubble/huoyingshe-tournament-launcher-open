@@ -12,7 +12,7 @@ import VersusCard from '../../components/event/VersusCard.vue';
 import { push } from '../../nav/navigator';
 import { action, snapshot } from '../../stores/event';
 import { controllerLabel, controllerTone } from '../../stores/controller';
-import { active, bpReady, currentPlayer, finished, isCup, lobby, manualEvent, match, playerName, ready, round, roundLabel, soloEvent, staff } from '../../stores/round';
+import { active, bpReady, currentPlayer, finished, independentStaff, isCup, lobby, manualEvent, match, playerName, ready, round, roundLabel, soloEvent, staff } from '../../stores/round';
 import { user } from '../../stores/session';
 import Card from '../../ui/Card.vue';
 import Cell from '../../ui/Cell.vue';
@@ -86,7 +86,7 @@ const myExternalFixture = computed(() => {
 
         <template v-if="isCup">
           <DeskSide :order="2"><TeamMatchCard /></DeskSide>
-          <template v-if="!soloEvent && !showRefereeForms">
+          <template v-if="!soloEvent && !independentStaff">
             <OrdersCard />
             <ResultConfirmCard />
           </template>

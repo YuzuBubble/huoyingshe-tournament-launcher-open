@@ -24,6 +24,15 @@ Node.js 22.13+，SQLite 持久化，默认监听 `127.0.0.1:8787`。生产构建
 | GET `/api/events/:id?since=version` | 版本变化返回 snapshot；未变化返回精简摘要，按 `pollAfterMs` 刷新 |
 | POST `/api/events/:id/actions` | `{type,version,roundId,...参数}` -> snapshot |
 | GET `/api/events/:id/audit` | 裁判导出完整记录 `{eventId,name,audit}` |
+| POST `/api/events/:id/referee-room` | 裁判或举办方提交 `{operation:'claim'|'release',teamMatchId,claimId?}`，释放时校验原认领 ID。返回本场 snapshot。 |
+| GET `/api/parallel` | 旧版举办方调度页。自动模式返回空候选列表，固定双场预排返回 `slots`。 |
+| POST `/api/events/:id/parallel` | 旧版手动分配或撤回 B 场。已按人数自动分场和已有固定预排的赛事不接受此操作。 |
+
+火影对局按已加入的工作人员数自动分场，席位包含举办方。每场由一名独立裁判执裁。开赛、赛中新增裁判、结算后根据前置赛果与队伍占用状态填补空位。全场共享签表、审计、暂停和总版本，各场独立维护执裁人、对局、BP、设备和指令。
+
+- `GET /api/events?combined=1` 每项赛事返回一条记录，已认领时返回本人所在场次入口。旧端默认列表对工作人员展开主 ID 和 `-B`、`-C` 等入口。选手使用主 ID 自动定位自身对阵。工作人员快照的 `refereeRooms[]` 包含 `room,eventId,teamMatchId,code,teams,status,refereeName,claimId,mine,canClaim,canRelease`。
+- 通用火影赛封盘后，举办方可通过 actions 的 `cup-set-times` 一次提交所有未完成对阵的 `times:[{teamMatchId,scheduledAt}]`，跳过轮空、跳过场次和外部补赛。时间为 Unix 毫秒。空数组恢复默认顺序。首次设置和清空仅限举办方，有排期后裁判也可批量更新或使用 `cup-adjust-time` 提交单个 `teamMatchId,scheduledAt`。旧排期版本会被拒绝。
+- `cup.fixedTimes` 表示有手动时间，`cup.plannedRooms` 标识旧版固定双场预排。时间和场地分别存于 `cup.teamMatches[].scheduledAt` 和 `room`。时间不触发自动开赛，也不限制提前开赛。
 
 Snapshot 结构：
 

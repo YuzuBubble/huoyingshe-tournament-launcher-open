@@ -520,6 +520,8 @@ test('通用团队擂台：选手轮流BP、刷新恢复、裁判后置取码与
     await expect(visible(judge, '.versus')).toContainText('木叶乙二');
     await judge.screenshot({ path: resolve(screenshots, 'desktop-cup-kof-swap.png') });
     await tab(judge, '赛程');
+    await expect(judge.locator('.sequence .live')).toContainText('木叶乙二');
+    await judge.getByRole('radio', { name: '晋级签表' }).click();
     await expect(judge.getByRole('heading', { name: '队际对阵表', exact: true })).toBeVisible();
     await expect(visible(judge, '.cup-bracket-row')).toHaveCount(3);
     await judge.setViewportSize({ width: 390, height: 844 });
@@ -721,6 +723,57 @@ test('电脑版：侧边栏、双栏、右侧抽屉、Esc 关闭、居中对话�
   }
 });
 
+test('个人模拟支持胜负路线、撤销、切换屏幕和正式结果刷新，始终不提交赛果', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 844 });
+  await register(page, `sim_${Date.now().toString(36)}`, '赛程裁判');
+  const created = await api(page, '/events', { name: '模拟对阵测试赛', format: 'tournament', tournament: {
+    entrantType: 'solo', schedule: 'single', matchMode: 'manual', thirdPlace: true,
+  } });
+  const id = created.event.id;
+  for (const name of ['甲队', '乙队', '丙队', '丁队']) await apiAction(page, id, 'tournament-add-participant', { name });
+  const state = await apiAction(page, id, 'start-event');
+  await page.evaluate(id => localStorage.setItem('hys-event', id), id);
+  const actions: string[] = [];
+  page.on('request', req => { if (req.method() === 'POST' && req.url().endsWith('/actions')) actions.push(req.url()); });
+  const open = async () => {
+    await hostRetry(() => page.reload());
+    await tab(page, '赛程');
+    await page.getByRole('radio', { name: '模拟对阵' }).click();
+  };
+  await open();
+  const panel = page.locator('.sim .panel');
+  await expect(panel).toContainText('可能遇到 丙队、丁队');
+  await expect(panel).toContainText('M3 · 季军赛');
+  await expect(page.locator('.sim .choice.chosen')).toHaveCount(0);
+  await page.getByRole('button', { name: '模拟 M1 甲队 获胜' }).click();
+  await page.getByRole('button', { name: '模拟 M2 丁队 获胜' }).click();
+  await expect(panel.locator('.rival')).toContainText('对阵 丁队');
+  await page.getByRole('button', { name: '随机补齐' }).click();
+  await expect(panel).toContainText('模拟冠军');
+  await assertNoOverflow(page);
+  await page.getByRole('button', { name: '撤销', exact: true }).click();
+  await expect(page.locator('.sim .choice.chosen')).toHaveCount(2);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await open();
+  await expect(panel.locator('.rival')).toContainText('对阵 丁队');
+  await assertNoOverflow(page);
+  expect(actions).toEqual([]);
+  const official = await api(page, `/events/${id}`);
+  expect(official.version).toBe(state.version);
+  const m1 = official.cup.teamMatches[0];
+  await apiAction(page, id, 'cup-record-result', { teamMatchId: m1.id, scores: [0, 1], expectedTeamIds: m1.teams });
+  await open();
+  await expect(panel.locator('.rival')).toContainText('季军赛');
+  await expect(panel.locator('.rival')).toContainText('对阵 丙队');
+  await expect(page.locator('.sim .choice.chosen')).toHaveCount(1);
+  await page.getByRole('button', { name: '重置', exact: true }).click();
+  await expect(page.locator('.sim .choice.chosen')).toHaveCount(0);
+  await page.getByRole('radio', { name: '对战顺序' }).click();
+  await page.getByLabel('搜索赛程').fill('M1');
+  await expect(page.locator('.sequence .line')).toHaveCount(1);
+  await expect(page.locator('.sequence .line')).toContainText('0 : 1');
+});
+
 test('窄屏赛程完整显示 64 人双败及 16 人单败季军场次', async ({ browser }) => {
   const context = await browser.newContext({ viewport: { width: 320, height: 844 }, isMobile: true, hasTouch: true, reducedMotion: 'reduce' });
   const page = await context.newPage();
@@ -743,6 +796,9 @@ test('窄屏赛程完整显示 64 人双败及 16 人单败季军场次', async 
     await page.evaluate(id => localStorage.setItem('hys-event', id), state.event.id);
     await hostRetry(() => page.reload());
     await tab(page, '赛程');
+    await expect(page.getByRole('radio', { name: '对战顺序' })).toHaveAttribute('aria-checked', 'true');
+    await assertNoOverflow(page);
+    await page.getByRole('radio', { name: '晋级签表' }).click();
   }
 
   try {
@@ -758,6 +814,7 @@ test('窄屏赛程完整显示 64 人双败及 16 人单败季军场次', async 
       }))).toBe(true);
       expect(await bracket.locator('.rounds').evaluateAll(groups => groups.every(group => group.scrollWidth <= group.clientWidth + 1))).toBe(true);
     }
+    await page.locator('summary').filter({ hasText: '线下录分' }).click();
     await expect(page.getByRole('button', { name: /录入 M\d+ 比分/ })).toHaveCount(4);
     await page.getByRole('button', { name: '查看其余 28 场录分', exact: true }).click();
     await expect(page.getByRole('button', { name: /录入 M\d+ 比分/ })).toHaveCount(32);
@@ -892,4 +949,46 @@ test('裁判处理锁定顺序、BP 事故和外部补赛并回填正式结果',
   expect(state.cup.teamMatches[0]).toMatchObject({ status: 'complete', reportedScores: [1, 0], winnerId: teams[0].id });
   expect(state.event.status).toBe('finished');
   await expect(page.getByText('备用房间裁判和双方截图核对一致', { exact: true })).toBeVisible();
+});
+
+test('同一赛事分场认领，裁判修改开场时间后选手自动看到', async ({ browser }) => {
+  const { setupRooms } = await import('./parallel-fixture.mjs');
+  const f = await setupRooms({ count: 8, size: 1, bpEnabled: false, referees: ['referee','third'], staticDir: resolve('dist') });
+  const contexts = await Promise.all([1366,320,390].map(width => browser.newContext({ viewport: { width, height: 830 }, timezoneId: 'UTC' })));
+  try {
+    await f.act(f.A,'host','start-event');
+    const [host, third, player] = await Promise.all(contexts.map(async (context,i) => {
+      const page = await context.newPage();
+      await page.addInitScript(([id, account]) => {
+        localStorage.setItem('hys-event',id);
+        localStorage.setItem('hys-token',account);
+      },[f.A, ['host','third','p1-1'][i]]);
+      await page.goto(f.base);
+      return page;
+    }));
+    await Promise.all([tab(host,'裁判'),tab(third,'裁判'),tab(player,'赛程')]);
+    await Promise.all([host.getByRole('button',{ name:/认领并进入 A 场 M1/ }).click(),
+      third.getByRole('button',{ name:/认领并进入 C 场 M3/ }).click()]);
+    await expect(third.getByText('我执裁 C 场 M3',{exact:true})).toBeVisible();
+    await expect(host.getByText('我执裁 A 场 M1',{exact:true})).toBeVisible();
+    await tab(host,'赛程');
+    await host.getByRole('button',{name:/设置比赛时间/}).click();
+    const inputs = visible(host,'input[type=datetime-local]');
+    await expect(inputs).toHaveCount(8);
+    for (let i = 0; i < 8; i++) await inputs.nth(i).fill('2030-12-20T' + (13+i) + ':00');
+    await clickSuccess(host,/保存时间/);
+    await expect(player.locator('.sequence')).toContainText('16:00');
+    await expect(player.getByRole('button',{name:/修改比赛时间/})).toHaveCount(0);
+    await tab(third,'赛程');
+    await third.getByRole('button',{name:/修改比赛时间/}).click();
+    await third.getByLabel('M4 预计开赛时间（北京时间）',{exact:true}).fill('2030-12-20T15:30');
+    await clickSuccess(third,/保存时间/);
+    await expect(player.locator('.sequence')).toContainText('15:30');
+    await expect(player.locator('.sequence')).not.toContainText('16:00');
+    await assertNoOverflow(third);
+    await assertNoOverflow(player);
+  } finally {
+    await Promise.all(contexts.map(c => c.close()));
+    await f.close();
+  }
 });

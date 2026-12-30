@@ -1,4 +1,6 @@
-import { check, id, isStaff, requireStaff, text } from './domain.mjs';
+import { check, id, isStaff, requireOwner, requireStaff, text } from './domain.mjs';
+import { bindRoomPlan, createRooms, queuePlannedBlock, timeLabel } from './room-plan.mjs';
+import { currentRoom, emptyRoom, inRoom, roomFixtures, roomName } from './room-state.mjs';
 
 export function createCup({ rosterSize = null, lineupSize = null, regularBestOf = 1, finalBestOf = 3 } = {}) {
   return { rosterSize, lineupSize, teams: [], teamMatches: [], currentTeamMatchId: null,
@@ -204,7 +206,36 @@ function finishTournament(event) {
   event.status = 'finished'; event.championId = solo(event) ? cup.championTeamId : null;
 }
 
-function nextTeamMatch(event, now) {
+function queueFixture(event, next, now, reservations) {
+  next.status = 'lineups';
+  event.cup.currentTeamMatchId = next.id;
+  if (event.parallel) next.room = currentRoom(event);
+  if (solo(event)) {
+    const saved = reservations?.get(next.id);
+    if (saved) {
+      next.status = 'active';
+      event.currentMatchId = saved.duel.id;
+      event.round = saved.round;
+      reservations.delete(next.id);
+      return;
+    }
+    for (const teamId of next.teams) {
+      next.orders[teamId] = [teamId]; next.orderSubmitted[teamId] = true;
+    }
+    beginDuel(event, next, now);
+  }
+}
+
+// One desk per distinct staff account, never one per open browser or device.
+// Existing manual allocations and saved timetables retain their scheduling rules.
+function deskCount(event) {
+  if (event.tournament?.matchMode !== 'naruto' || (event.parallel && !event.parallel.dynamic)) return 1;
+  return Object.keys(event.members).filter(id => isStaff(event, id)).length;
+}
+
+export function nextTeamMatch(event, now, reservations) {
+  // Resolve bracket sources and fill idle desks once, from the canonical view.
+  if (currentRoom(event) !== 'A') return;
   const cup = event.cup;
   for (const match of cup.teamMatches) {
     if (match.status !== 'pending' || match.teams.every(Boolean)) continue;
@@ -219,29 +250,117 @@ function nextTeamMatch(event, now) {
       match.status = 'bye'; match.winnerId = teams.find(Boolean) ?? null; match.loserId = null;
     }
   }
-  // An independently reported fixture can unlock later rounds while a different room is playing.
-  if (cup.currentTeamMatchId) return;
-  const externalTeams = new Set(cup.teamMatches.filter((match) => match.status === 'external').flatMap((match) => match.teams));
-  const pending = cup.teamMatches.filter((match) => match.status === 'pending' && match.teams.every((id) => id && !externalTeams.has(id)));
-  if (!pending.length) {
-    if (custom(event) || externalTeams.size) return;
+  if (event.roomPlan && !event.parallel && !event.roomPlanIgnored) {
+    if (!bindRoomPlan(event)) event.roomPlanIgnored = true;
+  }
+  if (event.parallel?.planned) {
+    if (cup.teamMatches.every(finished)) finishTournament(event);
+    else queuePlannedBlock(event);
+    return;
+  }
+  const limit = deskCount(event);
+  const active = new Set(Object.values(roomFixtures(event)).filter(Boolean));
+  const busy = new Set(cup.teamMatches.filter(m => active.has(m.id) || m.status === 'external').flatMap(m => m.teams));
+  const pending = cup.teamMatches.filter(m => m.status === 'pending' && m.teams.every(Boolean));
+  if (!pending.length && !custom(event) && !busy.size) {
     check(cup.teamMatches.every(finished), '赛程尚有未解决的前置场次');
     finishTournament(event);
     return;
   }
   if (manual(event)) return;
+  if (limit > 1 && !event.parallel) {
+    event.parallel = { ...createRooms(event.revision), dynamic: true, autoReferee: true };
+    if (cup.currentTeamMatchId) currentTeamMatch(event).room = 'A';
+  }
   // Interleave upper and lower rounds so losing teams need not wait until the entire upper bracket ends.
   const priority = (match) => match.bracket === 'upper' ? match.stage * 2 - 1
     : match.bracket === 'lower' ? match.stage + 1 : 100 + match.stage;
-  pending.sort((a, b) => priority(a) - priority(b) || Number(a.code.slice(1)) - Number(b.code.slice(1)));
-  const next = pending[0];
-  next.status = 'lineups'; cup.currentTeamMatchId = next.id;
-  if (solo(event)) {
-    for (const teamId of next.teams) {
-      next.orders[teamId] = [teamId]; next.orderSubmitted[teamId] = true;
-    }
-    beginDuel(event, next, now);
+  pending.sort((a, b) => (cup.fixedTimes ? a.scheduledAt - b.scheduledAt : 0)
+    || priority(a) - priority(b) || Number(a.code.slice(1)) - Number(b.code.slice(1)));
+  const occupied = roomFixtures(event);
+  let cursor = 0;
+  for (let index = 0; index < limit; index++) {
+    const side = roomName(index);
+    if (occupied[side]) continue;
+    // Round-robin fixtures can name a team more than once. Reserve both
+    // entrants immediately so the next desk cannot queue either one again.
+    while (cursor < pending.length && pending[cursor].teams.some(id => busy.has(id))) cursor++;
+    const next = pending[cursor++];
+    if (!next) break;
+    if (!(side in occupied)) (event.parallel.extra ??= {})[side] = emptyRoom();
+    inRoom(event, side, () => queueFixture(event, next, now, reservations));
+    for (const id of next.teams) busy.add(id);
   }
+}
+
+// A timetable only ranks eligible fixtures. It never starts a game or blocks
+// an available desk while waiting for a clock or another room to finish.
+function setFixtureTimes(event, user, input, now) {
+  const cup = event.cup;
+  const single = input.type === 'cup-adjust-time';
+  requireStaff(event, user.id);
+  if (!cup.fixedTimes || (!single && !input.times?.length)) requireOwner(event, user.id);
+  check(event.status === 'active' && event.tournament?.matchMode === 'naruto' && !event.parallel?.planned,
+    '只可为已生成常规签表的火影对局排期');
+  const fixtures = cup.teamMatches.filter(m => !finished(m) && m.status !== 'external');
+  const target = single && fixtures.find(m => m.id === input.teamMatchId);
+  if (single) check(cup.fixedTimes && target, '尚未排期或该场已结束', 'STALE_TEAM_MATCH');
+  const times = single ? fixtures.map(m => ({ teamMatchId: m.id, scheduledAt: m === target ? input.scheduledAt : m.scheduledAt })) : input.times;
+  check(Array.isArray(times) && (!times.length || times.length === fixtures.length),
+    '请填写每场比赛的时间，或清空全部时间', 'INVALID_INPUT', 400);
+  const byId = new Map();
+  for (const item of times) {
+    check(Number.isSafeInteger(item?.scheduledAt) && item.scheduledAt > 0 && item.scheduledAt < 253402300800000,
+      '开场时间无效', 'INVALID_INPUT', 400);
+    byId.set(item.teamMatchId, item.scheduledAt);
+  }
+  if (times.length) for (const match of fixtures) {
+    check(byId.has(match.id), '排期中有重复或已变更的场次', 'STALE_TEAM_MATCH');
+    check(match.sources.every(s => !byId.has(s.matchId) || byId.get(s.matchId) <= byId.get(match.id)),
+      match.code + ' 的时间不能早于前置对阵', 'INVALID_INPUT', 400);
+  }
+  for (const match of fixtures) {
+    if (times.length) match.scheduledAt = byId.get(match.id);
+    else delete match.scheduledAt;
+  }
+  cup.fixedTimes = times.length > 0;
+  cup.timeRevision = event.revision + 1;
+  // Keep all accepted assignments, orders, ready players, and game records.
+  // Only untouched automatic reservations can be replaced by an earlier match.
+  if (!event.parallel || event.parallel.dynamic) {
+    const reservations = new Map();
+    for (const [side, key] of Object.entries(roomFixtures(event))) {
+      if (!key || event.parallel?.referees?.[key]) continue;
+      inRoom(event, side, () => {
+        const match = currentTeamMatch(event);
+        if (match.rulings.length) return;
+        if (solo(event)) {
+          const duel = currentDuel(event);
+          const round = event.round;
+          if (match.status !== 'active' || match.duelIds.length !== 1 || duel?.games.length !== 0
+            || round?.status !== 'waiting_ready' || round.ready.length || round.bp || round.preparation
+            || round.invite || event.commands.some(c => c.roundId === round.id)) return;
+          reservations.set(match.id, { match, duel, round });
+          event.currentMatchId = null;
+          event.round = null;
+        } else if (match.status !== 'lineups' || Object.keys(match.orders).length || match.duelIds.length) return;
+        match.status = 'pending';
+        delete match.room;
+        cup.currentTeamMatchId = null;
+      });
+    }
+    nextTeamMatch(event, now, reservations);
+    // Preserve the round ID of a solo match that remains in the new draw.
+    // Discard only unused, pristine placeholder duels.
+    for (const { match, duel } of reservations.values()) {
+      event.matches = event.matches.filter(m => m !== duel);
+      match.duelIds = [];
+      match.orders = {};
+      match.orderSubmitted = {};
+    }
+  }
+  if (single) return target.code + ' 调整为 ' + timeLabel(target.scheduledAt);
+  return times.length ? '更新了 ' + times.length + ' 场开赛时间' : '举办方已清空未完成场次的排期';
 }
 
 export function startCup(event, now) {
@@ -276,6 +395,8 @@ export function startCup(event, now) {
   if (event.tournament?.schedule === 'round_robin') buildRoundRobin(cup);
   else if (!custom(event)) buildBracket(cup, event.tournament);
   cup.locked = true; cup.lockedAt = now; event.status = 'active'; nextTeamMatch(event, now);
+  if (event.parallel?.planned) return '裁判已锁定名单，签表已按预排时间与场地分组，等待双方提交出场顺序';
+  if (event.roomPlanIgnored) return '签位或赛制与预排不符，已生成常规签表，请举办方核对分场';
   if (event.tournament) return manual(event) ? '裁判已锁定名单，可在赛程登记对阵比分'
     : '裁判已锁定名单，赛程已生成';
   return '木叶杯已封盘，双败签表已公开；等待首场双方提交出场顺序';
@@ -284,7 +405,7 @@ export function startCup(event, now) {
 function beginDuel(event, teamMatch, now) {
   const players = teamMatch.teams.map((teamId, side) => teamMatch.orders[teamId].find((playerId) => !teamMatch.eliminated[side].includes(playerId)));
   check(players.every(Boolean), '本场已无可出场选手');
-  const match = { id: id(), stage: teamMatch.stage, index: event.matches.length + 1,
+  const match = { id: id(), stage: teamMatch.stage, index: (event.matches.at(-1)?.index ?? 0) + 1,
     players, sources: [], scores: [0, 0], winnerId: null, status: 'active', bestOf: teamMatch.bestOf,
     teamMatchId: teamMatch.id, teamIds: [...teamMatch.teams], duelNumber: teamMatch.duelIds.length + 1,
     games: [], invalidStreak: 0, createdAt: now };
@@ -360,7 +481,8 @@ function recordStandaloneResult(event, user, input, now) {
   const match = event.cup.teamMatches.find((entry) => entry.id === input.teamMatchId);
   const external = match?.status === 'external';
   check((event.tournament || external) && event.status === 'active', '只有已开赛的通用赛事或已转出的场次可以直接录分');
-  const untouched = match?.status === 'lineups' && !event.round && Object.keys(match.orders).length === 0;
+  const untouched = match?.status === 'lineups' && match.id === event.cup.currentTeamMatchId
+    && !event.round && Object.keys(match.orders).length === 0;
   check(match?.teams.every(Boolean) && (external || match.status === 'pending' || untouched),
     '该场次尚未就绪、已经结算或已进入房间流程，不能直接录分', 'FIXTURE_NOT_RECORDABLE');
   if (external || input.expectedTeamIds !== undefined) requireFixtureTeams(match, input.expectedTeamIds);
@@ -394,7 +516,8 @@ function moveFixtureExternal(event, user, input, now) {
   check(input.clearConfirmed === true, '请确认该场次尚未开打，或已停止对战并清空选手席');
   const round = current ? event.round : null;
   check(round?.startedAt == null || round.endedAt != null, '请先在裁判工作区确认当前小局结束');
-  const busyFixtures = cup.teamMatches.filter((entry) => entry !== match && (entry.id === cup.currentTeamMatchId || entry.status === 'external'));
+  const active = new Set(Object.values(roomFixtures(event)));
+  const busyFixtures = cup.teamMatches.filter(entry => entry !== match && (active.has(entry.id) || entry.status === 'external'));
   check(busyFixtures.every((entry) => !entry.teams.some((id) => match.teams.includes(id))), '有参赛方正在处理其他场次，请等待该场次结束', 'FIXTURE_TEAM_BUSY');
   const source = text(input.source, '外部赛事或房间来源', 2, 160);
   const note = reason(input);
@@ -492,8 +615,10 @@ export function applyCupAction(event, user, input, now) {
   check(event.cup, '当前赛事不支持此赛程操作');
   const cup = event.cup;
   if (event.paused) check(['cup-replay', 'cup-dispute-result', 'cup-resolve-dispute', 'cup-forfeit-duel', 'cup-forfeit-team',
-    'cup-move-external', 'cup-reopen-orders'].includes(input.type), '赛事已暂停，请先恢复', 'PAUSED');
+    'cup-move-external', 'cup-reopen-orders', 'cup-set-times', 'cup-adjust-time'].includes(input.type), '赛事已暂停，请先恢复', 'PAUSED');
   switch (input.type) {
+    case 'cup-set-times':
+    case 'cup-adjust-time': return inRoom(event, 'A', () => setFixtureTimes(event, user, input, now));
     case 'cup-configure': {
       lobby(event, user);
       check(input.preset !== 'muye-53', '木叶杯预设已下架，请使用通用赛事模板', 'FORMAT_RETIRED', 400);
@@ -632,6 +757,7 @@ export function applyCupAction(event, user, input, now) {
 export function snapshotCup(event, user) {
   if (!event.cup) return null;
   const cup = structuredClone(event.cup);
+  if (event.parallel?.planned) cup.plannedRooms = true;
   if (hasStandings(event)) cup.standings = tournamentStandings(event);
   for (const match of cup.teamMatches) {
     for (const ruling of match.rulings ?? []) {

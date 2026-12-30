@@ -2,9 +2,15 @@
 import { computed, ref, useId, watch } from 'vue';
 import { desktop } from '../../stores/appearance';
 import { snapshot } from '../../stores/event';
-import { cup } from '../../stores/round';
+import { cup, teamName } from '../../stores/round';
+import { known, project, routeLabel, routes } from './schedule-model';
 import FixtureTile from './FixtureTile.vue';
 
+const entries = computed(() => cup.value && project(cup.value).byId);
+const links = computed(() => routes(entries.value ?? new Map()));
+function names(id: string) {
+  return entries.value?.get(id)?.sides.map(side => known(side) ? teamName(known(side)) : '');
+}
 const sections = computed(() => {
   const matches = cup.value?.teamMatches ?? [];
   const byStage = (bracket: string) => {
@@ -48,8 +54,8 @@ const visibleSections = computed(() => {
       <h3 class="section-title">{{ section.title }}</h3>
       <div class="rounds" :data-no-swipe-back="desktop ? '' : undefined">
         <div v-for="round in section.rounds" :key="round.stage" class="round">
-          <h4 v-if="section.key !== 'final'" class="round-label">第 {{ round.stage }} 轮</h4>
-          <FixtureTile v-for="item in round.matches" :key="item.id" :item="item" :show-kind="section.key === 'final'" />
+          <h4 v-if="section.key !== 'final'" class="round-label">第 {{ round.stage }} 轮 <span>{{ round.matches.length }} 场</span></h4>
+          <FixtureTile v-for="item in round.matches" :key="item.id" :item="item" :show-kind="section.key === 'final'" :destination="routeLabel(item, links)" :names="names(item.id)" />
         </div>
       </div>
     </section>
@@ -66,7 +72,9 @@ const visibleSections = computed(() => {
 .section-title { font-size: var(--t-body2); font-weight: var(--w-bold); color: var(--section); padding: 8px 28px; }
 .rounds { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 0 var(--page-margin) 4px; }
 .round { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; }
-.round-label { margin: 0; font-size: var(--t-footnote1); font-weight: var(--w-medium); color: var(--summary); padding: 0 4px; }
+.round-label { display: flex; justify-content: space-between; align-items: center; margin: 0; font-size: var(--t-footnote1); font-weight: var(--w-medium); color: var(--summary); padding: 0 4px; }
 [data-layout="desktop"] .rounds { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; overscroll-behavior-x: contain; }
-[data-layout="desktop"] .round { flex: 1 0 260px; max-width: 340px; scroll-snap-align: start; }
+[data-layout="desktop"] .round + .round .round-label::before { content: '→'; margin-right: 6px; color: var(--primary-text); }
+[data-layout="desktop"] .round-label span { margin-left: auto; }
+[data-layout="desktop"] .round { flex: 1 0 224px; max-width: 340px; scroll-snap-align: start; }
 </style>

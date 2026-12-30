@@ -5,7 +5,7 @@ import { act, action, connected, eventId, refresh, snapshot } from '../../stores
 import { serverNow } from '../../stores/clock';
 import { controllerReady } from '../../stores/controller';
 import { busy, run, toast } from '../../stores/feedback';
-import { active, currentPlayer, independentStaff, isCup, paused, round, staff } from '../../stores/round';
+import { active, canOfficiate, currentPlayer, paused, round } from '../../stores/round';
 import { server, token } from '../../stores/session';
 import Card from '../../ui/Card.vue';
 import MiButton from '../../ui/MiButton.vue';
@@ -14,7 +14,6 @@ import TextField from '../../ui/TextField.vue';
 const invite = computed(() => round.value?.spectatorInvite);
 const left = computed(() => Math.max(0, Math.floor(((invite.value?.expiresAt || 0) - serverNow.value) / 1000)));
 const permitted = computed(() => !!snapshot.value?.capabilities.canSpectate && connected.value && !paused.value);
-const manager = computed(() => staff.value && (!isCup.value || independentStaff.value));
 const eligible = computed(() => permitted.value && left.value >= 10 && !!invite.value?.raw);
 const pending = computed(() => ['pending', 'executing'].includes(round.value?.spectatorInviteRequest?.status || ''));
 const cooldown = computed(() => Math.max(0, Math.ceil((Math.max(round.value?.invite?.renewAfter || 0, invite.value?.renewAfter || 0) - serverNow.value) / 1000)));
@@ -24,6 +23,7 @@ const preparedUntil = ref(0);
 const manual = ref(false);
 const raw = ref('');
 const age = ref('');
+watch([() => round.value?.id, canOfficiate], () => { manual.value = false; raw.value = ''; age.value = ''; });
 function reset() { copied.value = false; preparedUntil.value = 0; }
 watch([identity, eligible], reset, { flush: 'sync' });
 onMounted(() => document.addEventListener('visibilitychange', reset));
@@ -53,7 +53,7 @@ async function submit() {
 </script>
 
 <template>
-  <Card v-if="round?.seatedConfirmed && !round.endedAt && !currentPlayer && (permitted || manager)" pad class="spectator-card">
+  <Card v-if="round?.seatedConfirmed && !round.endedAt && !currentPlayer && (permitted || canOfficiate)" pad class="spectator-card">
     <h2>房间观战</h2>
     <p>裁判已确认两名选手入席。其他参赛者复制邀请码后手动打开游戏，由游戏安排观战席；观战席满时需等待空位。</p>
     <template v-if="eligible">
@@ -63,7 +63,7 @@ async function submit() {
       <p v-if="copied" role="status">已复制，请立即手动打开游戏观战。</p>
     </template>
     <p v-else>观战码尚未就绪或即将过期，请等待裁判提供新码。</p>
-    <template v-if="manager">
+    <template v-if="canOfficiate">
       <MiButton v-if="!round.startedAt" :disabled="!active || !controllerReady || pending || cooldown > 0 || round.status !== 'seated'" @click="action('request-spectator-invite')">{{ pending ? '房主正在获取观战码' : cooldown ? `${cooldown} 秒后可重新取码` : '请求房主获取观战码' }}</MiButton>
       <p v-else>切磋开始后不自动点击取码。若需新码，可手动取得后提交；否则等待下一局。</p>
       <MiButton :disabled="!active" @click="manual = !manual">手动提交观战码</MiButton>

@@ -4,6 +4,7 @@ import OrdersCard from '../../components/cup/OrdersCard.vue';
 import ResultConfirmCard from '../../components/cup/ResultConfirmCard.vue';
 import RoundPrepCard from '../../components/cup/RoundPrepCard.vue';
 import EventBanners from '../../components/event/EventBanners.vue';
+import RefereeRooms from '../../components/event/RefereeRooms.vue';
 import FlowSteps from '../../components/referee/FlowSteps.vue';
 import SpectatorCard from '../../components/event/SpectatorCard.vue';
 import { timeLabel } from '../../lib/format';
@@ -13,7 +14,7 @@ import { desktop } from '../../stores/appearance';
 import { act, action, connected, snapshot } from '../../stores/event';
 import { controllerLabel, controllerReady, controllerTone } from '../../stores/controller';
 import { busy, run, toast } from '../../stores/feedback';
-import { active, bothReady, bpReady, canRequestInvite, countdown, currentBestOf, independentStaff, inviteRequestLabel, isCup, manualEvent, match, paused, playerName, remaining, renewWait,
+import { active, bothReady, bpReady, canOfficiate, canRequestInvite, countdown, currentBestOf, currentDesk, independentStaff, inPrimaryRoom, inviteRequestLabel, isCup, manualEvent, match, myDesk, paused, playerName, remaining, renewWait,
   round, roundLabel, soloEvent, staff } from '../../stores/round';
 import Banner from '../../ui/Banner.vue';
 import BottomSheet from '../../ui/BottomSheet.vue';
@@ -43,7 +44,10 @@ const inviteAge = ref('');
 const pauseOpen = ref(false);
 const pauseReason = ref('');
 // Round-scoped drafts clear only when the round changes, never on a poll.
-watch(() => round.value?.id, () => { selectedWinner.value = ''; editingResult.value = false; uncertainChecked.value = false; manualInvite.value = ''; inviteAge.value = ''; });
+watch([() => round.value?.id, canOfficiate], () => {
+  selectedWinner.value = ''; editingResult.value = false; uncertainChecked.value = false;
+  manualOpen.value = false; manualInvite.value = ''; inviteAge.value = '';
+});
 
 const players = computed(() => (match.value?.players ?? []).filter((id): id is string => !!id).map(id => ({ value: id, label: playerName(id) })));
 const requestState = computed(() => round.value?.inviteRequest?.status ?? '');
@@ -52,6 +56,8 @@ const recentAudit = computed(() => snapshot.value?.audit.slice(0, 4) ?? []);
 const preparationReady = computed(() => !snapshot.value?.cupRules || !!snapshot.value.roundPreparation?.canStart);
 const pendingExternal = computed(() => snapshot.value?.cup?.teamMatches.filter(item => item.status === 'external').length ?? 0);
 const waitingExternal = computed(() => pendingExternal.value > 0 && !snapshot.value?.cup?.currentTeamMatchId);
+const rooms = computed(() => snapshot.value?.refereeRooms ?? []);
+const pauseLabel = computed(() => (paused.value ? '恢复' : '暂停') + (rooms.value.length > 1 ? `全部 ${rooms.value.length} 场` : '赛事'));
 
 function recordResult() { void run(async () => { await act('record-result', { winnerId: selectedWinner.value }); editingResult.value = false; }); }
 function cancelStart() { void run(async () => { await act('cancel-start', { acknowledgeUncertain: uncertainChecked.value }); uncertainChecked.value = false; }); }
@@ -70,14 +76,20 @@ async function pause() { if (await action('pause', { reason: pauseReason.value.t
 
 <template>
   <Scaffold title="裁判工作区">
-    <template #subtitle><Tag :tone="paused ? 'warning' : 'primary'">{{ waitingExternal && !paused ? '等待外部赛果' : roundLabel }}</Tag></template>
+    <template #subtitle>
+      <Tag v-if="currentDesk" tone="solid">{{ currentDesk.room }} 场 · {{ currentDesk.code }}</Tag>
+      <Tag :tone="paused ? 'warning' : 'primary'">{{ waitingExternal && !paused ? '等待外部赛果' : roundLabel }}</Tag>
+    </template>
     <template #actions>
-      <MiButton v-if="snapshot?.event.status === 'active'" small :variant="paused ? 'primary' : 'default'" :icon="paused ? 'play' : 'pause'" :disabled="busy || !connected"
-        @click="paused ? action('resume') : (pauseOpen = true)">{{ paused ? '恢复赛事' : '暂停赛事' }}</MiButton>
+      <MiButton v-if="snapshot?.event.status === 'active'" class="pause-action" small :variant="paused ? 'primary' : 'default'" :icon="paused ? 'play' : 'pause'" :disabled="busy || !connected"
+        @click="paused ? action('resume') : (pauseOpen = true)">{{ pauseLabel }}</MiButton>
     </template>
     <template v-if="snapshot && staff">
       <EventBanners />
-      <Banner v-if="isCup && !independentStaff" tone="warning" title="请回避本场">本场有你所在的队伍，请由其他裁判执行禁选确认、代确认和判罚。</Banner>
+      <RefereeRooms v-if="snapshot.event.status === 'active' && (rooms.length || !inPrimaryRoom)" :rooms="rooms" />
+      <Card v-if="isCup && !independentStaff">
+        <Cell icon="match" title="进入我的对局" summary="你是本场参赛选手，请由其他裁判执裁。" arrow @click="$emit('navigate', 'match')" />
+      </Card>
 
       <Card v-if="manualEvent">
         <Cell icon="list" title="赛程与录分" summary="选择双方已确定的场次，录入现场比分" arrow @click="$emit('navigate', 'schedule')" />
@@ -96,7 +108,9 @@ async function pause() { if (await action('pause', { reason: pauseReason.value.t
         <Cell v-else-if="snapshot.event.status === 'lobby' && isCup" icon="team" title="录入并锁定选手名单" summary="前往报名与规则，核对后封盘" arrow @click="$emit('navigate', 'teams')" />
       </Card>
 
-      <template v-if="round && match">
+      <Banner v-if="currentDesk?.claimId && !currentDesk.mine">当前由 {{ currentDesk.refereeName }} 执裁 {{ currentDesk.code }}。请先交接再操作。</Banner>
+      <Banner v-else-if="currentDesk && myDesk && !currentDesk.mine">你已认领 {{ myDesk.room }} 场 {{ myDesk.code }}，请返回该场执裁或先释放。</Banner>
+      <template v-if="canOfficiate && round && match">
         <RoundPrepCard v-if="snapshot.cupRules && (snapshot.bpConfig || snapshot.roundPreparation?.canReferee)" />
         <template v-if="!round.startedAt && !round.seatedConfirmed">
           <SmallTitle text="裁判决定取码时机" />
@@ -154,7 +168,7 @@ async function pause() { if (await action('pause', { reason: pauseReason.value.t
         </Card>
       </template>
 
-      <DeskSide v-if="isCup && !manualEvent && !soloEvent" :order="1">
+      <DeskSide v-if="isCup && !manualEvent && !soloEvent && (canOfficiate || !independentStaff)" :order="1">
         <OrdersCard />
         <ResultConfirmCard />
       </DeskSide>
@@ -162,7 +176,7 @@ async function pause() { if (await action('pause', { reason: pauseReason.value.t
       <DeskSide :order="2">
         <SmallTitle text="记录与异常" />
         <Card>
-          <Cell v-if="isCup && !manualEvent && independentStaff && snapshot.event.status === 'active'" icon="shield" title="异常处理与判罚" summary="重交出场顺序、BP 事故、重开与判负" arrow @click="push('rulings')" />
+          <Cell v-if="isCup && !manualEvent && canOfficiate && snapshot.event.status === 'active'" icon="shield" title="异常处理与判罚" summary="重交出场顺序、BP 事故、重开与判负" arrow @click="push('rulings')" />
           <Cell v-if="pendingExternal && !waitingExternal" icon="bracket" title="查看待登记的外部赛果" :summary="`${pendingExternal} 场`" arrow @click="$emit('navigate', 'schedule')" />
           <ol v-if="desktop && recentAudit.length" class="recent" aria-label="最近记录">
             <li v-for="item in recentAudit" :key="item.id"><span class="recent-time tabular">{{ timeLabel(item.at) }}</span><span class="recent-text">{{ item.message }}</span></li>
@@ -181,11 +195,12 @@ async function pause() { if (await action('pause', { reason: pauseReason.value.t
       </form>
       <template #actions>
         <MiButton @click="manualOpen = false">取消</MiButton>
-        <MiButton type="submit" form="manual-invite" variant="primary" :disabled="!active || !bothReady || !bpReady || !!round?.startedAt">提交给本轮选手</MiButton>
+        <MiButton type="submit" form="manual-invite" variant="primary" :disabled="!canOfficiate || !active || !bothReady || !bpReady || !!round?.startedAt">提交给本轮选手</MiButton>
       </template>
     </BottomSheet>
 
     <BottomSheet v-model:open="pauseOpen" title="暂停赛事">
+      <p v-if="rooms.length > 1" class="sheet-text">这会同时暂停全部 {{ rooms.length }} 场比赛。</p>
       <p class="sheet-text">暂停后停止发码、准备、开赛授权和房主命令；已开始的小局仍可录分和清场。恢复后继续原小局，倒计时扣除暂停时长。</p>
       <TextField v-model="pauseReason" label="暂停原因（可选）" maxlength="200" help="会显示给所有参与者" />
       <template #actions>
@@ -197,6 +212,10 @@ async function pause() { if (await action('pause', { reason: pauseReason.value.t
 </template>
 
 <style scoped>
+@media (max-width: 390px) {
+  .pause-action { font-size: var(--t-footnote1); padding-inline: 8px; }
+  .pause-action :deep(svg) { display: none; }
+}
 .duel { margin: 4px var(--page-margin) var(--card-gap); border-radius: var(--r-card); background: var(--card); padding: 16px 4px 4px; display: grid; justify-items: center; gap: 4px; }
 .duel-names { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; width: 100%; padding: 0 12px; }
 .duel-names strong { font-size: var(--t-main); font-weight: var(--w-bold); overflow-wrap: anywhere; }

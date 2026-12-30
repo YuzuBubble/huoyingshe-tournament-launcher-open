@@ -4,12 +4,11 @@ import type { Match } from '../types';
 import FixtureExternalForm from '../components/cup/FixtureExternalForm.vue';
 import FixtureResultForm from '../components/cup/FixtureResultForm.vue';
 import OrdersCard from '../components/cup/OrdersCard.vue';
-import { acceptsExternalMove, acceptsScore, fixtureState } from '../components/cup/schedule-fixture';
+import { acceptsExternalMove, acceptsScore, fixtureState, fixtureTime, liveFixture } from '../components/cup/schedule-fixture';
 import { bracketName, deadlineLabel } from '../lib/format';
 import { back, type PageEntry } from '../nav/navigator';
 import { action, snapshot } from '../stores/event';
-import { active, cup, paused, playerName, staff, teamById, teamLineupSize, teamName } from '../stores/round';
-import { user } from '../stores/session';
+import { active, canManageFixture, cup, inPrimaryRoom, paused, playerName, staff, teamById, teamLineupSize, teamName } from '../stores/round';
 import Banner from '../ui/Banner.vue';
 import Card from '../ui/Card.vue';
 import Dialog from '../ui/Dialog.vue';
@@ -27,12 +26,7 @@ const config = computed(() => snapshot.value?.event.tournament);
 const manual = computed(() => config.value?.matchMode === 'manual');
 const solo = computed(() => config.value?.entrantType === 'solo');
 const allowDraw = computed(() => ['round_robin', 'custom'].includes(config.value?.schedule ?? ''));
-const independent = computed(() => {
-  const fixture = item.value;
-  const userId = user.value?.id;
-  return !!fixture && !!userId && staff.value && snapshot.value?.event.status === 'active'
-    && !fixture.teams.some(id => teamById(id)?.playerIds.includes(userId));
-});
+const independent = computed(() => !!item.value && canManageFixture(item.value));
 const mayRecord = computed(() => independent.value && !!item.value && (config.value || item.value.status === 'external')
   && acceptsScore(item.value, cup.value?.currentTeamMatchId));
 const mayMove = computed(() => independent.value && !manual.value && !!item.value
@@ -43,7 +37,7 @@ const moveBlockReason = computed(() => {
   const currentId = cup.value?.currentTeamMatchId;
   const round = fixture.id === currentId ? snapshot.value?.round : null;
   if (round?.startedAt != null && round.endedAt == null) return '请先在裁判工作区确认当前小局结束。';
-  if (cup.value?.teamMatches.some(other => other.id !== fixture.id && (other.id === currentId || other.status === 'external')
+  if (cup.value?.teamMatches.some(other => other.id !== fixture.id && (liveFixture(other) || other.status === 'external')
     && other.teams.some(id => id && fixture.teams.includes(id)))) return '有参赛方正在处理其他场次，请等待该场次结算。';
   return undefined;
 });
@@ -93,6 +87,8 @@ async function removeFixture() {
 <template>
   <Scaffold :title="item ? `${item.code} · ${config?.schedule === 'single' && item.bracket === 'upper' ? '淘汰赛' : bracketName(item.bracket)}` : '场次详情'" backable :bottom-inset="false">
     <template v-if="item" #subtitle>
+      <span v-if="item.scheduledAt">{{ fixtureTime.format(item.scheduledAt) }}</span>
+      <Tag v-if="item.room" tone="primary">{{ item.room }} 场</Tag>
       <Tag :tone="item.status === 'disputed' ? 'error' : item.status === 'external' ? 'warning' : 'primary'">{{ fixtureState(item, manual) }}</Tag>
       <span v-if="!manual">个人对决 BO{{ item.bestOf }}</span>
     </template>
@@ -103,6 +99,8 @@ async function removeFixture() {
       </Card>
       <Banner v-if="item.dispute" tone="error" title="异议">{{ item.dispute }}</Banner>
       <Banner v-if="item.resolution" tone="info" title="裁判复核">{{ item.resolution }}</Banner>
+      <Banner v-if="staff && item.room && liveFixture(item) && item.id !== cup?.currentTeamMatchId">请在裁判工作区切换到 {{ item.room }} 场处理这场比赛。</Banner>
+      <Banner v-else-if="staff && !inPrimaryRoom && acceptsScore(item)">待赛对阵和外部补赛由 A 场管理，请在裁判工作区切换到 A 场。</Banner>
       <template v-if="item.external">
         <SmallTitle text="外部补赛记录" />
         <Card>

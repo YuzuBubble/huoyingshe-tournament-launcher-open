@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>双场调度 · 火影社赛事</title>
+  <link rel="icon" href="/icon.svg">
+  <link rel="stylesheet" href="/parallel.css">
+  <script defer src="/parallel.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <a href="/"><img src="/icon.svg" width="28" height="28" alt="">火影社赛事</a>
+      <span>举办方专用</span>
+    </header>
+    <div class="heading">
+      <h1>双场调度</h1>
+      <div class="sync">
+        <span id="time"></span>
+        <button id="refresh" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+            <path d="M20.5 10a8.7 8.7 0 1 0-.4 5M21 4v6h-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>刷新
+        </button>
+      </div>
+    </div>
+    <p id="notice" role="status" aria-live="polite">正在读取赛事…</p>
+    <a id="login" class="primary" href="/" target="_blank" rel="noopener" hidden>前往登录</a>
+    <noscript>请开启浏览器的 JavaScript 后刷新。</noscript>
+
+    <div id="board" hidden>
+      <section class="event">
+        <div class="row">
+          <label for="event">我举办的团体赛</label>
+          <span id="status"></span>
+        </div>
+        <select id="event" aria-label="选择赛事"></select>
+      </section>
+      <section class="rooms" aria-label="当前场次">
+        <article>
+          <div class="row">
+            <h2><b>A</b>主场</h2>
+            <span id="a-host" class="host"></span>
+          </div>
+          <div id="a-match"></div>
+          <p id="a-state"></p>
+        </article>
+        <article>
+          <div class="row">
+            <h2><b>B</b>分场</h2>
+            <span id="b-host" class="host"></span>
+          </div>
+          <div id="b-match"></div>
+          <p id="b-state"></p>
+        </article>
+      </section>
+      <section class="assign" aria-labelledby="pick">
+        <div class="row">
+          <h2 id="pick">为 B 场选择对阵</h2>
+          <span id="count"></span>
+        </div>
+        <p id="reason"></p>
+        <table id="timetable" hidden>
+          <thead><tr><th scope="col">预计开赛（北京时间）</th><th scope="col">A 场</th><th scope="col">B 场</th></tr></thead>
+          <tbody id="slot-rows"></tbody>
+        </table>
+        <div id="options" role="radiogroup" aria-labelledby="pick"></div>
+        <button type="button" class="primary" id="review" disabled>核对分场信息</button>
+        <button type="button" id="withdraw" hidden>撤回本次分配</button>
+      </section>
+    </div>
+
+    <section class="guide">
+      <h2>双场怎么开</h2>
+      <ol>
+        <li id="how">先在原赛事正常开赛。A 场按赛程自动接下一场，B 场每次结束后回到这里选择新对阵。</li>
+        <li>分场后，举办方和裁判可在「我的赛事」看到 A、B 两个入口。两名裁判各进对应场次。</li>
+        <li>两场都要自动取码和开赛时，用两台安卓房主设备登录同一举办方账号，分别进入 A 场和 B 场开启房主控制。</li>
+        <li>普通选手照常进入原赛事，系统按队伍自动分场，无需更新客户端或重新报名。兼任选手的工作人员请自行选择本队所在场次。</li>
+      </ol>
+      <p>暂停赛事会同时暂停 A、B 两场。</p>
+    </section>
+  </main>
+
+  <dialog id="confirm" aria-labelledby="question" aria-describedby="summary effect">
+    <h2 id="question">确认分配到 B 场？</h2>
+    <div id="summary"></div>
+    <p id="effect">确认后双方队长即可提交出场顺序，A 场照常进行。请核对赛事、场次和两支队伍。</p>
+    <div class="actions">
+      <button type="button" id="cancel" autofocus>返回修改</button>
+      <button type="button" class="primary" id="submit">确认分配到 B 场</button>
+    </div>
+  </dialog>
+</body>
+</html>

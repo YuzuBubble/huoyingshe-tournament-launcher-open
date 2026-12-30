@@ -2,7 +2,7 @@ import { ref, shallowRef } from 'vue';
 import { ApiError, request } from '../api';
 import { GameControl, isNative } from '../native';
 import { forget, store, stored } from '../lib/storage';
-import type { EventListItem, Snapshot, TournamentConfig, UnchangedSnapshot, User } from '../types';
+import type { EventListItem, RefereeRoom, Snapshot, TournamentConfig, UnchangedSnapshot, User } from '../types';
 import { syncServerTime } from './clock';
 import { busy, run, setRecovery, toast } from './feedback';
 import { forgetToken, normaliseServer, registrationCodeRequired, rememberServer, rememberToken, server, token, user } from './session';
@@ -15,6 +15,8 @@ export const snapshot = shallowRef<Snapshot | null>(null);
 export const eventId = ref(stored('hys-event'));
 export const connected = ref(false);
 export const pollAfterMs = ref(5000);
+// Room A has the original event ID. Other rooms use an uppercase spreadsheet-style suffix.
+export const primaryEventId = (id: string) => id.replace(/-[A-Z]+$/, '');
 
 let pollTimer: ReturnType<typeof setTimeout> | undefined;
 let refreshTask: Promise<void> | null = null;
@@ -57,7 +59,7 @@ export async function refresh(force = false) {
           }
         } else adopt(value);
       } else {
-        const value = await request<{ events: EventListItem[] }>(server.value, '/events', requestedToken);
+        const value = await request<{ events: EventListItem[] }>(server.value, '/events?combined=1', requestedToken);
         if (!eventId.value && token.value === requestedToken) {
           events.value = value.events; eventsLoaded.value = true; connected.value = true; pollAfterMs.value = 15000;
         }
@@ -129,6 +131,35 @@ export function logout() {
 
 export function openEvent(id: string) {
   return run(async () => { const value = await request<Snapshot>(server.value, `/events/${id}`, token.value); setEvent(id); adopt(value); });
+}
+
+// Claim and enter in one operation. Releasing a different room never moves the current desk.
+export function refereeRoom(room: RefereeRoom, operation: 'claim' | 'release' | 'enter') {
+  return run(async () => {
+    const from = eventId.value;
+    const auth = token.value;
+    const current = snapshot.value?.refereeRooms?.find(item => item.eventId === room.eventId);
+    if (!current || current.teamMatchId !== room.teamMatchId || current.claimId !== room.claimId) {
+      throw new Error('场次或执裁人已变化，请重新核对');
+    }
+    const path = `/events/${room.eventId}`;
+    const result = operation === 'enter'
+      ? await request<Snapshot>(server.value, path, auth)
+      : await request<Snapshot>(server.value, path + '/referee-room', auth, {
+        operation, teamMatchId: room.teamMatchId, claimId: room.claimId,
+      });
+    if (auth !== token.value || from !== eventId.value) return;
+    if (operation === 'enter' && !result.refereeRooms?.some(item => item.teamMatchId === room.teamMatchId && item.eventId === room.eventId)) {
+      await refresh(true);
+      throw new Error('场次已经变更，请重新选择');
+    }
+    if (operation === 'release' && from !== room.eventId) await refresh(true);
+    else {
+      setEvent(room.eventId);
+      adopt(result);
+    }
+    if (operation !== 'enter') toast(`${room.room} 场 ${room.code} ${operation === 'claim' ? '已认领' : '已释放'}`, 'success');
+  });
 }
 
 /** Leaves the event view for the list. Callers check that the host controller is stopped first. */

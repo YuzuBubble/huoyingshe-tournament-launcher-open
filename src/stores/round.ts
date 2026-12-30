@@ -1,7 +1,7 @@
 import { computed } from 'vue';
-import type { CupTeam } from '../cup-types';
+import type { CupTeam, CupTeamMatch } from '../cup-types';
 import { serverNow } from './clock';
-import { connected, snapshot } from './event';
+import { connected, primaryEventId, snapshot } from './event';
 import { busy } from './feedback';
 import { user } from './session';
 
@@ -84,3 +84,17 @@ export const currentTeamMatch = computed(() => cup.value?.teamMatches.find(item 
 export const currentTeams = computed(() => (currentTeamMatch.value?.teams || []).map(teamById).filter((team): team is CupTeam => !!team));
 /** Staff who play in the current team match must not referee it or see the opponent's private submissions. */
 export const independentStaff = computed(() => staff.value && !currentTeams.value.some(team => team.playerIds.includes(user.value?.id || '')));
+export const currentDesk = computed(() => snapshot.value?.refereeRooms?.find(room => room.eventId === snapshot.value?.event.id));
+export const myDesk = computed(() => snapshot.value?.refereeRooms?.find(room => room.mine));
+// An unclaimed desk accepts the first referee action, unless that referee is already covering another match.
+export const canOfficiate = computed(() => independentStaff.value && (!snapshot.value?.refereeRooms || !!currentDesk.value?.mine || !!currentDesk.value?.canClaim));
+export const inPrimaryRoom = computed(() => {
+  const id = snapshot.value?.event.id;
+  return !!id && primaryEventId(id) === id;
+});
+/** The selected fixture belongs to its referee. Independent reports go through room A. */
+export function canManageFixture(item: CupTeamMatch) {
+  if (!staff.value || snapshot.value?.event.status !== 'active') return false;
+  if (item.id === cup.value?.currentTeamMatchId) return canOfficiate.value;
+  return inPrimaryRoom.value && !item.teams.some(id => teamById(id)?.playerIds.includes(user.value?.id ?? ''));
+}

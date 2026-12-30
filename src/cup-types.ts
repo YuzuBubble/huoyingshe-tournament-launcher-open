@@ -33,6 +33,8 @@ export interface CupRuling {
 export interface CupTeamMatch {
   id: string;
   code: string;
+  scheduledAt?: number;
+  room?: string;
   stage: number;
   index: number;
   bracket: CupBracket;
@@ -51,6 +53,7 @@ export interface CupTeamMatch {
   resolution: string | null;
   external?: CupExternalMatch;
   rulings?: CupRuling[];
+  completedAt?: number;
   reportedScores?: [number, number];
   technicalRestarts?: Record<string, number>;
 }
@@ -68,6 +71,8 @@ export interface CupStanding {
 }
 
 export interface CupState {
+  fixedTimes?: boolean;
+  plannedRooms?: boolean;
   preset?: 'muye-53' | null;
   teamSizeMode?: 'uniform' | 'per-team';
   regularBestOf?: number;

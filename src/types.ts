@@ -78,7 +78,12 @@ export interface ControllerSummary {
   deviceId: string | null; lastSeen: number | null; online: boolean;
   warmupUntil?: number; warmupRemainingSeconds?: number; ready?: boolean;
 }
+export interface RefereeRoom {
+  room: string; eventId: string; teamMatchId: string; code: string; teams: string[]; status: string;
+  refereeName: string; claimId: string; mine: boolean; canClaim: boolean; canRelease: boolean;
+}
 export interface Snapshot {
+  refereeRooms?: RefereeRoom[];
   cup?: CupState | null;
   cupRules?: CupRulesState;
   roundPreparation?: RoundPreparation | null;

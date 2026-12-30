@@ -8,7 +8,7 @@ import TeamsTab from './event/TeamsTab.vue';
 import TabbedPage from '../nav/TabbedPage.vue';
 import { back, guardPage, type PageEntry } from '../nav/navigator';
 import { controllerRunning } from '../stores/device';
-import { snapshot } from '../stores/event';
+import { primaryEventId, snapshot } from '../stores/event';
 import { currentPlayer, isCup, lobby, manualEvent, owner, roundLabel, soloEvent, staff } from '../stores/round';
 import { useInviteAlert } from '../components/invite-alert';
 import type { Destination } from '../ui/FloatingDock.vue';
@@ -29,7 +29,11 @@ const tabs = computed<Destination[]>(() => {
   return list;
 });
 // A fresh event opens on its first tab; only identity changes reset it, never a poll.
-watch(() => snapshot.value?.event.id, (id, previous) => { if (id && previous && id !== previous) tab.value = 'match'; });
+watch(() => snapshot.value?.event.id, (id, previous) => {
+  if (!id || !previous || id === previous) return;
+  if (staff.value && primaryEventId(id) === primaryEventId(previous)) return;
+  tab.value = 'match';
+});
 function go(key: string) { if (tabs.value.some(item => item.key === key)) tab.value = key; }
 useInviteAlert();
 </script>

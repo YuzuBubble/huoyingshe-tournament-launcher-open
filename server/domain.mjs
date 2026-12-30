@@ -3,6 +3,7 @@ import { createCup, applyCupAction, startCup, completeCupDuel, snapshotCup, arch
 import { applyCupRules, cupRulesSnapshot, canStartCupRound } from './cup-rules.mjs';
 import { initBpConfig, fixedCupRules, isArena, applyBpAction, advanceBpTime, startBpIfReady, resumeBp, bpComplete, bpSnapshot, requireBpPool } from './bp.mjs';
 import { applyTournamentAction, tournamentConfig, usesRoomControl } from './tournament.mjs';
+import { otherStates } from './room-state.mjs';
 
 export class HttpError extends Error {
   constructor(status, code, message) { super(message); this.status = status; this.code = code; }
@@ -218,9 +219,13 @@ export function applyAction(event, user, input, now, ttlMs) {
   check(typeof input.type === 'string' && input.type.length > 0 && input.type.length <= 80, '请提供有效操作类型', 'INVALID_INPUT', 400);
   // An external score belongs to the named fixture and its two entrants, independently of the live room.
   const fixtureScore = input.type === 'cup-record-result' && Array.isArray(input.expectedTeamIds);
+  // Other rooms can change BP or claim a desk while the organizer is typing.
+  // Validate all affected fixture IDs again and never overwrite a newer timetable.
+  const timeEdit = input.type === 'cup-set-times' || input.type === 'cup-adjust-time';
   check(Number.isInteger(input.version) && (input.version === event.revision
+    || (timeEdit && input.version >= (event.cup?.timeRevision ?? 1) && input.version < event.revision)
     || (fixtureScore && input.version > 0 && input.version < event.revision)), '赛事状态已经更新，请刷新后重试', 'STALE_VERSION');
-  if (event.round && !fixtureScore) check(input.roundId === event.round.id, '当前小局已变化，请刷新后重试', 'STALE_ROUND');
+  if (event.round && !fixtureScore && !timeEdit) check(input.roundId === event.round.id, '当前小局已变化，请刷新后重试', 'STALE_ROUND');
   const round = event.round;
   const match = currentMatch(event);
   const staff = isStaff(event, user.id);
@@ -359,6 +364,8 @@ export function heartbeatController(event, userId, deviceId, now, warmupRemainin
   requireOwner(event, userId);
   check(usesRoomControl(event), '手工录分赛事无需房主设备', 'CONTROLLER_DISABLED');
   const device = text(deviceId, '设备标识', 8, 100);
+  check(!otherStates(event.parallel).some(other => other.controller.deviceId === device && controllerStatus(other, now).online),
+    '同一台房主设备不能同时控制两场比赛，请使用另一台设备', 'CONTROLLER_BUSY');
   check(Number.isInteger(warmupRemainingSeconds) && warmupRemainingSeconds >= 0 && warmupRemainingSeconds <= 65,
     '预热剩余时间须为0至65的整数秒', 'INVALID_INPUT', 400);
   check(!event.controller.deviceId || event.controller.deviceId === device || now - event.controller.lastSeen > 20_000,

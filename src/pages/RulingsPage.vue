@@ -3,7 +3,7 @@ import { computed, reactive, watch } from 'vue';
 import { push } from '../nav/navigator';
 import { action, connected, snapshot } from '../stores/event';
 import { busy } from '../stores/feedback';
-import { cup, currentTeamMatch as teamMatch, independentStaff, match as duel, paused, playerName, round, soloEvent, teamName } from '../stores/round';
+import { canOfficiate, cup, currentTeamMatch as teamMatch, independentStaff, match as duel, paused, playerName, round, soloEvent, teamName } from '../stores/round';
 import Banner from '../ui/Banner.vue';
 import Card from '../ui/Card.vue';
 import Cell from '../ui/Cell.vue';
@@ -16,7 +16,7 @@ import SmallTitle from '../ui/SmallTitle.vue';
 import Tag from '../ui/Tag.vue';
 import TextField from '../ui/TextField.vue';
 
-const available = computed(() => connected.value && !busy.value && snapshot.value?.event.status === 'active' && independentStaff.value);
+const available = computed(() => connected.value && !busy.value && snapshot.value?.event.status === 'active' && canOfficiate.value);
 const canForfeitDuel = computed(() => teamMatch.value?.status === 'active' && duel.value?.status === 'active');
 const canReplay = computed(() => canForfeitDuel.value && round.value?.endedAt != null && !round.value.resultRecorded);
 const canForfeitTeam = computed(() => !!teamMatch.value && ['lineups', 'active'].includes(teamMatch.value.status));
@@ -113,6 +113,7 @@ function submitTeam() {
   <Scaffold title="异常处理与判罚" backable :bottom-inset="false">
     <template #subtitle><Tag v-if="teamMatch" tone="primary">{{ teamMatch.code }}</Tag><span>独立裁判操作</span></template>
     <Banner v-if="!independentStaff" tone="warning">本场有你所在的队伍或你不是裁判，请由其他裁判执行判罚。</Banner>
+    <Banner v-else-if="!canOfficiate" tone="warning">当前无法执裁此场，请返回裁判工作区核对认领状态。</Banner>
     <Banner v-if="paused" tone="warning" icon="pause">赛事暂停中，仍可登记本页处理。处理后继续保持暂停，恢复赛事后才能准备和开赛。</Banner>
     <Banner v-if="!connected" tone="error">连接已断开，恢复连接并核对当前场次后才能提交。</Banner>
     <p class="lead">先核实游戏状态和证据。需要重开或判负时，请先在游戏内停止比赛并清场。</p>

@@ -1,10 +1,12 @@
 import { bpComplete } from './bp.mjs';
+import { setReferee } from './referee-rooms.mjs';
 import express from 'express';
 import { DatabaseSync } from 'node:sqlite';
 import { dirname, resolve } from 'node:path';
 import { existsSync, mkdirSync } from 'node:fs';
 import { randomBytes, scryptSync, timingSafeEqual } from 'node:crypto';
-import { HttpError, fail, check, id, hash, text, createEvent, isStaff, applyAction, advanceTime, snapshot, heartbeatController, pollController, acknowledge, controllerStatus, pollAfterMs, compactControllerState, compactStoredCommands, captureInviteAllowed } from './domain.mjs';
+import { HttpError, fail, check, id, hash, text, createEvent, isStaff, heartbeatController, pollController, acknowledge, controllerStatus, pollAfterMs, compactControllerState, compactStoredCommands, captureInviteAllowed } from './domain.mjs';
+import { assignRoomB, clientInterval, clientSnapshot, dispatchInfo, markChanged, masterId, onStaffJoin, roomAction, roomMessage, selectRoom, serializeEvent, staffEntries, tickRooms } from './parallel.mjs';
 import { jsonCompression, requestLimiter, staticCacheHeaders, staticCompression } from './http.mjs';
 
 const SESSION_LIFETIME = 30 * 24 * 60 * 60 * 1000;
@@ -65,28 +67,26 @@ export function createApp({ dbPath = resolve('data/ninja.sqlite'), clock = Date.
   function userPublic(row) { return { id: row.id, username: row.username, displayName: row.display_name }; }
   function save(event) {
     compactStoredCommands(event);
-    const body = JSON.stringify(event);
+    const body = serializeEvent(event);
     check(Buffer.byteLength(body) <= 4 * 1024 * 1024, '本场赛事数据已达到容量上限，请结束并创建新赛事', 'EVENT_CAPACITY');
     db.prepare('UPDATE events SET body = ? WHERE id = ?').run(body, event.id);
   }
   function audit(event, actor, type, message) {
-    if (message) db.prepare('INSERT INTO audit (event_id,at,actor_name,type,message) VALUES (?,?,?,?,?)').run(event.id, clock(), actor, type, message);
+    if (message) db.prepare('INSERT INTO audit (event_id,at,actor_name,type,message) VALUES (?,?,?,?,?)')
+      .run(event.id, clock(), actor, type, type.startsWith('parallel-') ? message : roomMessage(event, message));
   }
   function read(eventId, userId) {
-    const row = db.prepare('SELECT body FROM events WHERE id = ?').get(eventId);
+    const row = db.prepare('SELECT body FROM events WHERE id = ?').get(masterId(eventId));
     if (!row) fail(404, 'NOT_FOUND', '赛事不存在');
     const event = JSON.parse(row.body);
     if (!event.members[userId]) fail(403, 'FORBIDDEN', '请先使用入场码加入赛事');
-    const messages = advanceTime(event, clock());
-    if (messages.length) {
-      event.revision += 1; save(event);
-      for (const message of messages) audit(event, '系统', 'timer', message);
-    }
+    if (tickRooms(event, clock(), message => audit(event, '系统', 'timer', message))) save(event);
+    selectRoom(event, userId, eventId);
     return event;
   }
-  function result(event, user) {
+  function result(event, user, requestedId = event.id) {
     const auditRows = isStaff(event, user.id) ? db.prepare('SELECT id,at,actor_name AS actorName,type,message FROM audit WHERE event_id = ? ORDER BY id DESC LIMIT 30').all(event.id) : [];
-    return snapshot(event, user, clock(), auditRows);
+    return clientSnapshot(event, user, clock(), auditRows, requestedId);
   }
   function issueSession(user) {
     const token = randomBytes(32).toString('base64url');
@@ -142,12 +142,34 @@ export function createApp({ dbPath = resolve('data/ninja.sqlite'), clock = Date.
   app.get('/api/events', (req, res) => {
     const events = db.prepare(`SELECT e.id, json_extract(e.body, '$.name') AS name,
       json_extract(e.body, '$.format') AS format, json_extract(e.body, '$.bestOf') AS bestOf,
-      json_extract(e.body, '$.tournament') AS tournament,
+      json_extract(e.body, '$.tournament') AS tournament, json_type(e.body, '$.parallel') AS parallel,
+      json_extract(e.body, '$.parallel.referees') AS referees,
+      json_extract(e.body, '$.cup.currentTeamMatchId') AS fixtureA,
+      json_extract(e.body, '$.parallel.other.currentTeamMatchId') AS fixtureB,
+      json_extract(e.body, '$.parallel.dynamic') AS dynamic,
+      (SELECT json_group_object(r.key, json_extract(r.value, '$.currentTeamMatchId'))
+        FROM json_each(e.body, '$.parallel.extra') r) AS extra,
       json_extract(e.body, '$.status') AS status, member.value AS role,
       json_array_length(e.body, '$.players') AS playerCount
       FROM events e, json_each(e.body, '$.members') member WHERE member.key = ? ORDER BY e.rowid DESC`).all(req.user.id)
-      .map(({ tournament, ...event }) => tournament ? { ...event, tournament: JSON.parse(tournament) } : event);
+      .map(({ tournament, ...event }) => tournament ? { ...event, tournament: JSON.parse(tournament) } : event)
+      .flatMap(entry => staffEntries(entry, req.user.id, req.query.combined === '1'));
     res.json({ events, pollAfterMs: 15000 });
+  });
+  function dispatchList(user) {
+    const events = db.prepare("SELECT body FROM events WHERE json_extract(body, '$.ownerId') = ? ORDER BY rowid DESC")
+      .all(user.id).map(row => dispatchInfo(JSON.parse(row.body), clock())).filter(Boolean);
+    return { events };
+  }
+  app.get('/api/parallel', (req, res) => res.json(dispatchList(req.user)));
+  app.post('/api/events/:eventId/parallel', (req, res) => {
+    transaction(() => {
+      const event = read(req.params.eventId, req.user.id);
+      check(event.id === req.params.eventId, '请从主赛事分配场次');
+      const message = assignRoomB(event, req.user, req.body, clock());
+      save(event); audit(event, req.user.displayName, req.body.operation === 'withdraw' ? 'parallel-withdraw' : 'parallel-assign', message);
+    });
+    res.json(dispatchList(req.user));
   });
   app.post('/api/events', (req, res) => {
     const event = createEvent(req.body, req.user, clock());
@@ -175,7 +197,8 @@ export function createApp({ dbPath = resolve('data/ninja.sqlite'), clock = Date.
         event.players.push({ id: req.user.id, name: req.user.displayName, seed: event.players.length + 1 });
       }
       if (already !== 'owner' && !(already === 'referee' && role === 'player')) event.members[req.user.id] = role;
-      event.revision += 1; save(event); audit(event, req.user.displayName, 'join', `${req.user.displayName} 以${role === 'referee' ? '裁判' : '选手'}身份加入`);
+      if (role === 'referee') onStaffJoin(event, clock());
+      markChanged(event, true); save(event); audit(event, req.user.displayName, 'join', `${req.user.displayName} 以${role === 'referee' ? '裁判' : '选手'}身份加入`);
       return event;
     });
     res.json(result(event, req.user));
@@ -183,16 +206,27 @@ export function createApp({ dbPath = resolve('data/ninja.sqlite'), clock = Date.
   app.get('/api/events/:eventId', (req, res) => {
     const event = transaction(() => read(req.params.eventId, req.user.id));
     if (typeof req.query.since === 'string' && /^\d+$/.test(req.query.since) && Number(req.query.since) === event.revision) {
-      res.json({ unchanged: true, serverTime: clock(), version: event.revision, controller: controllerStatus(event, clock()), pollAfterMs: pollAfterMs(event) });
-    } else res.json(result(event, req.user));
+      res.json({ unchanged: true, serverTime: clock(), version: event.revision, controller: controllerStatus(event, clock()), pollAfterMs: clientInterval(event, req.user.id) });
+    } else res.json(result(event, req.user, req.params.eventId));
+  });
+  app.post('/api/events/:eventId/referee-room', (req, res) => {
+    const event = transaction(() => {
+      const event = read(req.params.eventId, req.user.id);
+      const message = setReferee(event, req.user, req.body, clock());
+      markChanged(event);
+      save(event);
+      audit(event, req.user.displayName, 'referee-' + req.body.operation, message);
+      return event;
+    });
+    res.json(result(event, req.user, req.params.eventId));
   });
   app.post('/api/events/:eventId/actions', (req, res) => {
     const event = transaction(() => {
       const event = read(req.params.eventId, req.user.id);
-      const message = applyAction(event, req.user, req.body, clock(), inviteTtlMs);
-      event.revision += 1; save(event); audit(event, req.user.displayName, req.body.type, message); return event;
+      const message = roomAction(event, req.user, req.body, clock(), inviteTtlMs);
+      save(event); audit(event, req.user.displayName, req.body.type, message); return event;
     });
-    res.json(result(event, req.user));
+    res.json(result(event, req.user, req.params.eventId));
   });
   app.post('/api/events/:eventId/controller/heartbeat', (req, res) => {
     const event = transaction(() => {
@@ -208,22 +242,22 @@ export function createApp({ dbPath = resolve('data/ninja.sqlite'), clock = Date.
       const event = read(req.params.eventId, req.user.id);
       const command = pollController(event, req.user.id, req.body.deviceId, clock());
       if (command) {
-        event.revision += 1;
+        markChanged(event);
         audit(event, req.user.displayName, 'command-claimed', `控制设备已领取${command.type === 'start_match' ? '开赛' : '取码'}指令`);
       }
       save(event); return { event, command };
     });
     const common = { serverTime: clock(), command, pollAfterMs: pollAfterMs(event, true) };
-    res.json(req.body.compact === true ? { ...common, state: compactControllerState(event) } : { ...common, snapshot: result(event, req.user) });
+    res.json(req.body.compact === true ? { ...common, state: compactControllerState(event) } : { ...common, snapshot: result(event, req.user, req.params.eventId) });
   });
   app.post('/api/events/:eventId/controller/ack', (req, res) => {
     const event = transaction(() => {
       const event = read(req.params.eventId, req.user.id);
       const ack = acknowledge(event, req.user.id, req.body, clock(), inviteTtlMs);
-      if (!ack.duplicate) { event.revision += 1; save(event); audit(event, req.user.displayName, 'command-ack', ack.message); }
+      if (!ack.duplicate) { markChanged(event); save(event); audit(event, req.user.displayName, 'command-ack', ack.message); }
       return event;
     });
-    res.json(req.body.compact === true ? { ok: true, serverTime: clock() } : result(event, req.user));
+    res.json(req.body.compact === true ? { ok: true, serverTime: clock() } : result(event, req.user, req.params.eventId));
   });
   app.post('/api/events/:eventId/controller/release', (req, res) => {
     transaction(() => {
@@ -243,7 +277,7 @@ export function createApp({ dbPath = resolve('data/ninja.sqlite'), clock = Date.
         }
       }
       if (round?.status === 'countdown') { round.status = 'seated'; round.startAt = null; }
-      event.controller = { deviceId: null, lastSeen: 0 }; event.revision += 1; save(event);
+      event.controller = { deviceId: null, lastSeen: 0 }; markChanged(event); save(event);
       audit(event, req.user.displayName, 'controller-release', '举办方停止房主设备并释放控制权');
     });
     res.json({ ok: true, serverTime: clock() });
@@ -263,8 +297,11 @@ export function createApp({ dbPath = resolve('data/ninja.sqlite'), clock = Date.
     res.json(value);
   });
   app.get('/api/events/:eventId/audit', (req, res) => {
-    const event = read(req.params.eventId, req.user.id);
-    check(isStaff(event, req.user.id), '只有裁判可以导出操作记录', 'FORBIDDEN', 403);
+    const event = transaction(() => {
+      const value = read(req.params.eventId, req.user.id);
+      check(isStaff(value, req.user.id), '只有裁判可以导出操作记录', 'FORBIDDEN', 403);
+      return value;
+    });
     const rows = db.prepare('SELECT id,at,actor_name AS actorName,type,message FROM audit WHERE event_id = ? ORDER BY id').all(event.id);
     res.json({ eventId: event.id, name: event.name, audit: rows });
   });
