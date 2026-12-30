@@ -1,0 +1,46 @@
+火影社赛事服务 · Linux 快速开始
+
+适用于使用 systemd 的 64 位 Ubuntu、Debian 等服务器。安装包内含网页、服务端、数据库引擎和 Node.js，无需安装 npm 或上传源码。
+
+一、选一个包，上传到服务器
+
+在服务器终端输入 uname -m。根据输出选择下方对应的包，进入上传目录，执行对应的一行命令。
+
+x86_64（常见的 Intel / AMD 服务器）
+sudo bash hys-linux-x64.run
+
+aarch64（ARM 服务器）
+sudo bash hys-linux-arm64.run
+
+已用 root 登录时可以省略 sudo。安装完成后会自动启动并设置开机运行，终端显示访问地址和本机生成的注册邀请码。
+
+二、进入比赛
+
+同一局域网内，用浏览器打开终端显示的网卡地址。云服务器可能只显示内网地址，请用控制台里的公网 IP 替换地址中的 IP，端口默认是 8787。访问示例为 http://服务器IP:8787。
+
+连接不上时先执行 sudo hys-server status，再检查云安全组和系统防火墙是否允许参赛网络访问对应的 TCP 端口。安装包不会更改防火墙或其他网站。
+
+首次使用时，举办方和选手分别注册账号。把注册地址和注册邀请码发给参与者。创建比赛后，选手使用选手加入码，工作人员使用裁判加入码。
+
+HTTP 不加密。公网正式办赛请使用受信任的 HTTPS 域名。已有网站或反向代理时，首次安装可在命令末尾加 --local，只监听本机，将反向代理指向 http://127.0.0.1:8787。
+
+三、日常管理
+
+查看状态、地址和注册邀请码    sudo hys-server status
+在线备份数据库                sudo hys-server backup
+查看近期日志                  sudo hys-server logs
+停止服务                      sudo hys-server stop
+启动服务                      sudo hys-server start
+重启服务                      sudo hys-server restart
+
+首次安装时可在命令末尾加 --port 8788 更换端口，或加 --open 开放注册。安装后可执行 sudo nano /etc/hys-server/server.env 修改设置，再重启服务。PUBLIC_REGISTRATION_CODE 留空即开放注册。
+
+请在没有进行中对局时升级。上传新版安装包，再次执行第一步的安装命令即可。升级会短暂重启服务，保留配置及数据，已有数据库会先备份。若新版本启动验证失败，安装程序会尝试切回原版。
+
+数据文件       /var/lib/hys-server/ninja.sqlite
+备份目录       /var/backups/hys-server/
+配置文件       /etc/hys-server/server.env
+
+请定期将备份下载到其他设备。备份包含账号和赛事数据，请妥善保管。
+
+仅解包查看时，可用 bash hys-linux-x64.run --extract ./hys，ARM 版本请替换文件名。目标目录须为空，这一步不会安装或启动服务。
